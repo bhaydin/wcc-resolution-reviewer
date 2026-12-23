@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Citizen Resolution Reviewer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="notice" role="note">
+    Independent volunteer project. Not affiliated with, reviewed by, or endorsed by the Wisconsin Conservation Congress or the Wisconsin DNR.
+  </div>
+  <main>
+    <h1>Citizen Resolution Reviewer</h1>
+    <p class="lede">Paste the resolution you plan to submit for the spring hearings. You'll get feedback on how likely it is to advance, what to fix, which rules apply, and a suggested rewrite.</p>
+
+    <form id="form">
+      <label for="text">Your resolution</label>
+      <textarea id="text" rows="14" maxlength="12000" required
+        placeholder="Title&#10;&#10;WHEREAS ...&#10;&#10;WHEREAS ...&#10;&#10;THEREFORE, the Wisconsin Conservation Congress requests that ..."></textarea>
+      <div class="row">
+        <label class="file">Or load a .txt file <input id="file" type="file" accept=".txt,text/plain"></label>
+        <span id="count">0 / 12,000</span>
+      </div>
+      <p class="privacy">Don't include personal contact details. Your text is sent to an AI model for review and isn't stored by this site.</p>
+      <button id="submit" type="submit">Review my resolution</button>
+    </form>
+
+    <section id="status" aria-live="polite"></section>
+    <section id="result" hidden></section>
+  </main>
+  <footer>
+    AI-generated feedback can be wrong. Check every rule it cites before you rely on it, and follow the official WCC submission instructions.
+    Independent volunteer project, not an official WCC or DNR tool.
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
