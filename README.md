@@ -6,12 +6,14 @@ An independent volunteer tool that helps Wisconsin residents improve a citizen r
 
 ## What it does
 
-An author pastes a draft resolution and gets back:
+An author fills in the same four fields as the 2027 online submittal form (title, issue, proposed Yes/No question, supporting data) and gets back:
 
-- a likely outcome: likely to advance, needs work, or likely to be rejected
+- a likely outcome: likely to be accepted, needs work, or likely to be rejected
+- form checks: character limits, Yes/No question, no "whereas" wording
+- any WCC position on the same issue in the last five years, which the WCC treats as grounds for rejection
 - the most important improvements, with why each matters and how to fix it
 - the Wisconsin statutes and administrative code sections that apply, with links to the primary source
-- a suggested rewrite in the standard WHEREAS / RESOLVED format
+- a suggested rewrite split into the four form fields, within the form's limits
 - questions only the author can answer
 
 ## How it works
@@ -21,24 +23,31 @@ Browser (Static Web App)
    │  POST /api/review
    ▼
 Azure Function (linked backend)
-   ├─ checks: kill switch, daily spend cap, per-IP hourly limit, length limit
+   ├─ guards: kill switch, daily spend cap, per-IP hourly limit, size limit
+   ├─ 0. Checks     code            form limits, Yes/No question, "whereas" wording
    ├─ 1. Intake     small model     pulls out the facts, flags missing parts
-   ├─ 2. Rubric fit strong model    judges the draft against the rubric   ┐ run in
-   ├─ 3. Research   grounded model  web search on Wisconsin gov sites     ┘ parallel
-   └─ 4. Writer     mid model       merges 2 and 3 into feedback + rewrite
+   ├─ 2. Rubric fit strong model    judges against the rubric             ┐
+   ├─ 3. Positions  mid model       matches prior WCC positions (5 years) ├ parallel
+   ├─ 4. Research   grounded model  web search on Wisconsin gov sites     ┘
+   └─ 5. Writer     mid model       feedback + four-field rewrite
    ▼
 Claude models in Microsoft Foundry (managed identity, no API keys)
 ```
 
-Each step's model is an app setting (`MODEL_INTAKE`, `MODEL_FIT`, `MODEL_RESEARCH`, `MODEL_WRITER`), so models can be swapped in Foundry without code changes. Prompts live in [`api/prompts/`](api/prompts) as Markdown so they can be edited without touching code.
+Each step's model is an app setting (`MODEL_INTAKE`, `MODEL_FIT`, `MODEL_POSITIONS`, `MODEL_RESEARCH`, `MODEL_WRITER`), so models can be swapped in Foundry without code changes. Prompts live in [`api/prompts/`](api/prompts) as Markdown so they can be edited without touching code.
 
 | Folder | Contents |
 |---|---|
+| `sources/` | The WCC documents the rules come from, versioned: originals, text, positions CSV |
 | `web/` | Static front end (plain HTML/CSS/JS, no build step) |
 | `api/` | Azure Functions v4 app in TypeScript; the review pipeline |
 | `api/prompts/` | System prompts and the rubric |
 | `infra/` | Bicep for every Azure resource plus the budget |
 | `docs/` | Plan, deployment steps, spend controls |
+
+## What it's built against
+
+The rubric and prompts come from the documents in [`sources/`](sources): the 2027 submission process, the 2027 submittal form, the WCC Code of Procedures, the WCC positions list for 2021-2026, and an earlier evaluation prompt. [`sources/README.md`](sources/README.md) lists the version of each and how to update them. When the WCC publishes new versions, replace them there and the history shows exactly what changed.
 
 ## Spend controls
 
@@ -52,7 +61,8 @@ Requires Node 20, Azure Functions Core Tools v4 and Azurite.
 cd api
 cp local.settings.sample.json local.settings.json   # set FOUNDRY_RESOURCE and FOUNDRY_API_KEY
 npm install
-npm run build && npm start
+npm run build && npm start   # build copies sources/*.csv into api/data
+npm test                      # form checks and positions loader
 ```
 
 Serve `web/` with the Static Web Apps CLI so `/api` proxies to the Function:

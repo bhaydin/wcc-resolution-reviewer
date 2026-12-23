@@ -9,9 +9,10 @@
     "MODEL_FIT": "claude-opus-5-5",
     "MODEL_RESEARCH": "claude-sonnet-5-6",
     "MODEL_WRITER": "claude-sonnet-5-6",
+    "MODEL_POSITIONS": "claude-sonnet-5-6",
+    "HEARING_YEAR": "2027",
     "DAILY_SPEND_LIMIT_USD": "10",
     "PER_IP_REVIEWS_PER_HOUR": "5",
-    "MAX_RESOLUTION_CHARS": "12000",
     "KILL_SWITCH": "false",
     "TABLES_CONNECTION": "UseDevelopmentStorage=true"
   }

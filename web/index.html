@@ -12,17 +12,35 @@
   </div>
   <main>
     <h1>Citizen Resolution Reviewer</h1>
-    <p class="lede">Paste the resolution you plan to submit for the spring hearings. You'll get feedback on how likely it is to advance, what to fix, which rules apply, and a suggested rewrite.</p>
+    <p class="lede">Check your resolution before you submit it on the 2027 online form. The fields below match the form. You'll get feedback on how likely it is to be accepted, any prior WCC position on the same issue, the rules that apply, and a suggested rewrite that fits the form's limits.</p>
+    <p class="lede">Online submissions are due by midnight, February 8, 2027. You or a designee must present the resolution at your county Spring Hearing on April 12, 2027.</p>
 
     <form id="form">
-      <label for="text">Your resolution</label>
-      <textarea id="text" rows="14" maxlength="12000" required
-        placeholder="Title&#10;&#10;WHEREAS ...&#10;&#10;WHEREAS ...&#10;&#10;THEREFORE, the Wisconsin Conservation Congress requests that ..."></textarea>
-      <div class="row">
-        <label class="file">Or load a .txt file <input id="file" type="file" accept=".txt,text/plain"></label>
-        <span id="count">0 / 12,000</span>
+      <div class="field">
+        <label for="title">Resolution title</label>
+        <p class="hint">Names the issue without steering the reader to a conclusion.</p>
+        <input id="title" data-max="250" required>
+        <span class="count" data-for="title"></span>
       </div>
-      <p class="privacy">Don't include personal contact details. Your text is sent to an AI model for review and isn't stored by this site.</p>
+      <div class="field">
+        <label for="issue">Issue</label>
+        <p class="hint">The concern, why it has statewide impact, the current rule and why it should change, and your supporting facts. Plain statements, no "whereas".</p>
+        <textarea id="issue" rows="10" data-max="2000" required></textarea>
+        <span class="count" data-for="issue"></span>
+      </div>
+      <div class="field">
+        <label for="question">Proposed resolution</label>
+        <p class="hint">One Yes or No question. If it needs a new law, start with "Would you support legislation to".</p>
+        <textarea id="question" rows="3" data-max="1000" required></textarea>
+        <span class="count" data-for="question"></span>
+      </div>
+      <div class="field">
+        <label for="supporting_data">Supporting data <span class="optional">(optional)</span></label>
+        <p class="hint">Links to facts, studies or data.</p>
+        <textarea id="supporting_data" rows="2" data-max="500"></textarea>
+        <span class="count" data-for="supporting_data"></span>
+      </div>
+      <p class="privacy">Don't include your name or contact details here; those go on the official form. Your text is sent to an AI model for review and isn't stored by this site.</p>
       <button id="submit" type="submit">Review my resolution</button>
     </form>
 

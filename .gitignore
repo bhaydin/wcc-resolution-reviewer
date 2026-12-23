@@ -3,3 +3,4 @@ dist/
 local.settings.json
 *.log
 infra/main.parameters.json
+api/data/

@@ -4,10 +4,12 @@
   "private": true,
   "main": "dist/src/functions/*.js",
   "scripts": {
+    "prebuild": "node scripts/copy-sources.js",
     "build": "tsc",
     "watch": "tsc -w",
     "start": "func start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test dist/test/*.test.js"
   },
   "dependencies": {
     "@anthropic-ai/foundry-sdk": "^1.2.3",

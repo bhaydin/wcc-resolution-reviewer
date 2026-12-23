@@ -10,6 +10,7 @@ In Microsoft Foundry, create a project and deploy the models named in the app se
 |---|---|---|
 | Intake | `claude-haiku-5-5` | Small and cheap |
 | Rubric fit | `claude-opus-5-5` | Strongest reasoning; Hosted on Azure |
+| Prior positions | `claude-sonnet-5-6` | Reads the positions list |
 | Research | `claude-sonnet-5-6` | Uses the web search tool |
 | Writer | `claude-sonnet-5-6` | Same deployment as research is fine |
 

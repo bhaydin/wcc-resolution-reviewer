@@ -2,11 +2,11 @@ import { z } from "zod";
 
 export const IntakeSchema = z.object({
   title: z.string().describe("Short title for the resolution, or empty if none given"),
-  county: z.string().describe("County the author named, or empty"),
   topic_area: z.string().describe("e.g. fisheries, wildlife, outdoor heritage, law enforcement, land/water access"),
   species_or_resource: z.string().describe("Species, water body or resource involved, or empty"),
   problem_statement: z.string().describe("The problem the author describes, in one or two sentences"),
-  requested_action: z.string().describe("What the author asks the WCC/DNR/Legislature to do, in one or two sentences"),
+  requested_action: z.string().describe("The change the author asks for, in one or two sentences"),
+  likely_change_route: z.enum(["administrative_rule", "legislation", "dnr_policy_or_program", "unclear"]),
   missing_elements: z.array(z.string()).describe("Required parts of a resolution that are absent or empty"),
   is_resolution: z.boolean().describe("False if the text is not an attempt at a citizen resolution at all"),
 });
@@ -44,10 +44,30 @@ export const FeedbackSchema = z.object({
       relevance: z.string(),
     }),
   ),
-  suggested_rewrite: z.string().describe("A full improved version of the resolution in the standard WHEREAS / RESOLVED format"),
+  suggested: z.object({
+    title: z.string(),
+    issue: z.string(),
+    question: z.string(),
+    supporting_data: z.string(),
+  }).describe("Improved resolution in the four parts of the 2027 online form"),
   open_questions: z.array(z.string()).describe("Facts only the author can supply"),
+  process_reminders: z.array(z.string()),
 });
 export type Feedback = z.infer<typeof FeedbackSchema>;
+
+export const PositionsSchema = z.object({
+  matches: z.array(
+    z.object({
+      year: z.number().int(),
+      question_no: z.string(),
+      position: z.string(),
+      question: z.string(),
+      similarity: z.enum(["same", "similar", "related"]),
+      explanation: z.string(),
+    }),
+  ),
+});
+export type Positions = z.infer<typeof PositionsSchema>;
 
 export interface StepCost {
   step: string;

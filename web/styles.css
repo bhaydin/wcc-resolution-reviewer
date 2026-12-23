@@ -24,3 +24,16 @@ ol, ul { padding-left:1.2rem; }
 li { margin-bottom:.5rem; }
 pre { white-space:pre-wrap; font:inherit; background:var(--bg); padding:.8rem; border-radius:8px; }
 footer { max-width:760px; margin:0 auto; padding:1rem; font-size:.8rem; color:var(--muted); border-top:1px solid var(--line); }
+.field { margin-bottom:1.1rem; }
+.hint { margin:.1rem 0 .4rem; font-size:.88rem; color:var(--muted); }
+.optional { font-weight:400; color:var(--muted); }
+input { width:100%; padding:.6rem .75rem; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+.count { display:block; text-align:right; font-size:.82rem; color:var(--muted); }
+.count.over { color:var(--bad); font-weight:600; }
+.check { margin:.2rem 0; }
+.check.fail { color:var(--bad); }
+.part { margin-bottom:1rem; }
+.part h3 { font-size:1rem; margin:.2rem 0; display:flex; justify-content:space-between; align-items:center; }
+.part button { padding:.3rem .7rem; font-size:.85rem; }
+.prior { border-left:3px solid var(--line); padding-left:.7rem; margin-bottom:.7rem; }
+.prior.blocking { border-color:var(--bad); }

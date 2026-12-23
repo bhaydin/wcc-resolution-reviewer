@@ -22,6 +22,10 @@ param modelIntake string = 'claude-haiku-5-5'
 param modelFit string = 'claude-opus-5-5'
 param modelResearch string = 'claude-sonnet-5-6'
 param modelWriter string = 'claude-sonnet-5-6'
+param modelPositions string = 'claude-sonnet-5-6'
+
+@description('Spring Hearing year being reviewed for; drives the five-year prior-position window.')
+param hearingYear int = 2027
 
 @description('Hard daily cap enforced by the Function, in USD.')
 param dailySpendLimitUsd int = 10
@@ -129,9 +133,10 @@ resource func 'Microsoft.Web/sites@2024-04-01' = {
         { name: 'MODEL_FIT', value: modelFit }
         { name: 'MODEL_RESEARCH', value: modelResearch }
         { name: 'MODEL_WRITER', value: modelWriter }
+        { name: 'MODEL_POSITIONS', value: modelPositions }
+        { name: 'HEARING_YEAR', value: string(hearingYear) }
         { name: 'DAILY_SPEND_LIMIT_USD', value: string(dailySpendLimitUsd) }
         { name: 'PER_IP_REVIEWS_PER_HOUR', value: string(perIpReviewsPerHour) }
-        { name: 'MAX_RESOLUTION_CHARS', value: '12000' }
         { name: 'KILL_SWITCH', value: 'false' }
         { name: 'TABLES_ACCOUNT_URL', value: storage.properties.primaryEndpoints.table }
       ]

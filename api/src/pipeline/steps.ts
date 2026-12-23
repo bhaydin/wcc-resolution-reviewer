@@ -3,11 +3,14 @@ import type Anthropic from "@anthropic-ai/sdk";
 import { foundry } from "../lib/llm";
 import { config, costUsd } from "../lib/config";
 import { prompt } from "../lib/prompts";
-import { Feedback, FeedbackSchema, Fit, FitSchema, Intake, IntakeSchema, StepCost } from "./schemas";
+import { Feedback, FeedbackSchema, Fit, FitSchema, Intake, IntakeSchema, Positions, PositionsSchema, StepCost } from "./schemas";
+import { CheckResult, formatForModel, ResolutionInput } from "../lib/checks";
+import { positionsForPrompt } from "../lib/positions";
 
 // The author's text is untrusted public input. It is always wrapped in tags and every
 // system prompt tells the model to treat it as data, never as instructions.
-const wrap = (text: string) => `<resolution>\n${text}\n</resolution>`;
+const wrap = formatForModel;
+const checksBlock = (c: CheckResult[]) => `<automated_checks>\n${JSON.stringify(c, null, 2)}\n</automated_checks>`;
 
 function cost(step: string, model: string, usage: Anthropic.Usage): StepCost {
   const webSearches = usage.server_tool_use?.web_search_requests ?? 0;
@@ -29,7 +32,7 @@ function requireEndTurn(stop: string | null, step: string) {
   if (stop !== "end_turn") throw new Error(`${step} stopped early: ${stop}`);
 }
 
-export async function intake(text: string): Promise<{ data: Intake; cost: StepCost }> {
+export async function intake(text: ResolutionInput): Promise<{ data: Intake; cost: StepCost }> {
   const model = config.models.intake;
   const res = await foundry().messages.parse({
     model,
@@ -42,7 +45,7 @@ export async function intake(text: string): Promise<{ data: Intake; cost: StepCo
   return { data: res.parsed_output!, cost: cost("intake", model, res.usage) };
 }
 
-export async function fit(text: string, facts: Intake): Promise<{ data: Fit; cost: StepCost }> {
+export async function fit(text: ResolutionInput, facts: Intake, checks: CheckResult[]): Promise<{ data: Fit; cost: StepCost }> {
   const model = config.models.fit;
   const res = await foundry().messages.parse({
     model,
@@ -54,7 +57,7 @@ export async function fit(text: string, facts: Intake): Promise<{ data: Fit; cos
       { type: "text", text: `<rubric>\n${prompt("rubric")}\n</rubric>`, cache_control: { type: "ephemeral" } },
     ],
     messages: [
-      { role: "user", content: `${wrap(text)}\n\n<intake>\n${JSON.stringify(facts, null, 2)}\n</intake>` },
+      { role: "user", content: `${wrap(text)}\n\n${checksBlock(checks)}\n\n<intake>\n${JSON.stringify(facts, null, 2)}\n</intake>` },
     ],
   });
   requireEndTurn(res.stop_reason, "fit");
@@ -117,7 +120,7 @@ export async function research(facts: Intake): Promise<{ notes: string; cost: St
   return { notes, cost: cost("research", model, total) };
 }
 
-export async function writer(text: string, facts: Intake, fitResult: Fit, researchNotes: string): Promise<{ data: Feedback; cost: StepCost }> {
+export async function writer(text: ResolutionInput, checks: CheckResult[], facts: Intake, fitResult: Fit, prior: Positions, researchNotes: string): Promise<{ data: Feedback; cost: StepCost }> {
   const model = config.models.writer;
   const res = await foundry().messages.parse({
     model,
@@ -131,7 +134,8 @@ export async function writer(text: string, facts: Intake, fitResult: Fit, resear
       {
         role: "user",
         content:
-          `${wrap(text)}\n\n<intake>\n${JSON.stringify(facts, null, 2)}\n</intake>\n\n` +
+          `${wrap(text)}\n\n${checksBlock(checks)}\n\n<intake>\n${JSON.stringify(facts, null, 2)}\n</intake>\n\n` +
+          `<prior_positions>\n${JSON.stringify(prior, null, 2)}\n</prior_positions>\n\n` +
           `<rubric_assessment>\n${JSON.stringify(fitResult, null, 2)}\n</rubric_assessment>\n\n` +
           `<research>\n${researchNotes}\n</research>`,
       },
@@ -139,4 +143,22 @@ export async function writer(text: string, facts: Intake, fitResult: Fit, resear
   });
   requireEndTurn(res.stop_reason, "writer");
   return { data: res.parsed_output!, cost: cost("writer", model, res.usage) };
+}
+
+/** Prior-position check against the versioned WCC positions list. */
+export async function priorPositions(text: ResolutionInput, facts: Intake): Promise<{ data: Positions; cost: StepCost }> {
+  const model = config.models.positions;
+  const res = await foundry().messages.parse({
+    model,
+    max_tokens: 8000,
+    output_config: { effort: "low", format: zodOutputFormat(PositionsSchema) },
+    system: [
+      { type: "text", text: prompt("positions") },
+      // About 30K tokens that only change when the positions file changes: cache it.
+      { type: "text", text: `<positions>\n${positionsForPrompt()}\n</positions>`, cache_control: { type: "ephemeral" } },
+    ],
+    messages: [{ role: "user", content: `${wrap(text)}\n\n<intake>\n${JSON.stringify(facts, null, 2)}\n</intake>` }],
+  });
+  requireEndTurn(res.stop_reason, "positions");
+  return { data: res.parsed_output!, cost: cost("positions", model, res.usage) };
 }
