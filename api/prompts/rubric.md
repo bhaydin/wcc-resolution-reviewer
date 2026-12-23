@@ -1,5 +1,5 @@
 <!--
-PLACEHOLDER. Replace this whole file with Brian's WCC resolution rubric.
+PLACEHOLDER. Replace this whole file with the project's WCC resolution rubric.
 The criteria below are a stand-in so the pipeline runs end to end; they are not the official rubric.
 -->
 

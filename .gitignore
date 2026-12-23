@@ -2,3 +2,4 @@ node_modules/
 dist/
 local.settings.json
 *.log
+infra/main.parameters.json
