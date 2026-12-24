@@ -108,7 +108,7 @@ function render({ feedback: fb, checks, suggestedChecks, priorPositions }) {
   const blocking = priorPositions.filter((p) => p.similarity !== "related");
   if (blocking.length) {
     r.append(card("Prior WCC positions",
-      el("p", { className: "hint", textContent: "The WCC rejects a resolution on an issue it has taken a position on within the last five years." }),
+      el("p", { className: "hint", textContent: "The WCC rejects a resolution on the same issue it has taken a position on within the last five years. Similar questions don't block yours, and one it supported elsewhere can help your case." }),
       ...blocking.map((p) => el("div", { className: `prior ${p.similarity === "same" && p.within_five_years ? "blocking" : ""}` },
         el("strong", { textContent: `${p.year}, question ${p.question_no}: ${p.position}` }),
         el("div", { textContent: p.question }),

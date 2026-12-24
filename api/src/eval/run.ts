@@ -28,7 +28,7 @@ interface Case {
   note?: string;
 }
 
-const WORST_CASE_USD_PER_CASE = 0.35;
+const WORST_CASE_USD_PER_CASE = 0.75; // highest seen on the live site so far: $0.73
 
 function arg(name: string, fallback?: string) {
   const i = process.argv.indexOf(name);
@@ -90,6 +90,8 @@ async function main() {
         gate: r.gate,
         summary: r.feedback?.summary,
         prior: r.priorPositions.filter((p) => p.similarity !== "related"),
+        steps: costs,
+        rules: r.feedback?.applicable_rules,
         failedChecks: r.checks.filter((x) => !x.ok),
       });
       console.log(`${agrees ? "ok  " : "MISS"} ${c.id} ${c.outcome.padEnd(8)} -> ${verdict.padEnd(17)} $${r.totalUsd.toFixed(3)}`);

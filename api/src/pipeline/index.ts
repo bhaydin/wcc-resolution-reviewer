@@ -1,18 +1,8 @@
 import { fit, gate, intake, priorPositions, research, writer } from "./steps";
-import type { Feedback, Gate, Intake, Positions, StepCost } from "./schemas";
+import type { Feedback, Gate, Intake, Positions, PriorMatch, StepCost } from "./schemas";
 import { CheckResult, LIMITS, ResolutionInput, runChecks } from "../lib/checks";
 import { withinFiveYears } from "../lib/positions";
 import { checkModelSettings } from "../models";
-
-export interface PriorMatch {
-  year: number;
-  question_no: string;
-  position: string;
-  question: string;
-  similarity: "same" | "similar" | "related";
-  explanation: string;
-  within_five_years: boolean;
-}
 
 export interface ReviewResult {
   feedback: Feedback | null;
@@ -71,9 +61,14 @@ export async function reviewResolution(input: ResolutionInput, costs: StepCost[]
   };
 }
 
-function annotate(p: Positions): PriorMatch[] {
+/** Adds the five-year window, and holds "same" to its definition: a position on another lake isn't a position on this one. */
+export function annotate(p: Positions): PriorMatch[] {
   return p.matches
-    .map((m) => ({ ...m, within_five_years: withinFiveYears(m.year) }))
+    .map(({ place, ...m }) => ({
+      ...m,
+      similarity: m.similarity === "same" && place !== "same_place" ? ("similar" as const) : m.similarity,
+      within_five_years: withinFiveYears(m.year),
+    }))
     .sort((a, b) => rank(a.similarity) - rank(b.similarity) || b.year - a.year);
 }
 const rank = (s: string) => ({ same: 0, similar: 1, related: 2 })[s] ?? 3;

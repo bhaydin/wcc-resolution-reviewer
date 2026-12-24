@@ -77,12 +77,24 @@ export const PositionsSchema = z.object({
       question_no: z.string(),
       position: z.string(),
       question: z.string(),
+      place: z.enum(["same_place", "different_place", "statewide_and_local"]),
       similarity: z.enum(["same", "similar", "related"]),
       explanation: z.string(),
     }),
   ),
 });
 export type Positions = z.infer<typeof PositionsSchema>;
+
+/** A prior position as the writer and the author see it. */
+export interface PriorMatch {
+  year: number;
+  question_no: string;
+  position: string;
+  question: string;
+  similarity: "same" | "similar" | "related";
+  explanation: string;
+  within_five_years: boolean;
+}
 
 export interface StepCost {
   step: string;

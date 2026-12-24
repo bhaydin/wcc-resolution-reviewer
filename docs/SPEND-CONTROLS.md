@@ -8,7 +8,7 @@ An Azure budget sends alerts; it does not stop resources, and cost data can lag 
 | Daily dollar cap | Function, `DAILY_SPEND_LIMIT_USD` | Each review's token and search cost is added to a per-day total in Table Storage; once the total reaches the cap, reviews are refused until midnight UTC | $10 |
 | Per-visitor limit | Function, `PER_IP_REVIEWS_PER_HOUR` | Hashed IP counter per hour | 5 |
 | Input size | Function | Rejects submissions more than twice the form's combined limits before any model call | 7,500 characters |
-| Output size | Code | `max_tokens` per step; web search limited to 6 searches | |
+| Output size | Code | `max_tokens` per step; web search limited to 3 searches | |
 | Instance cap | Bicep, `maxFunctionInstances`; `batchSize` in `host.json` | At most 5 worker instances with 2 reviews each, so 10 reviews at once. That bounds how far reviews already running can overshoot the daily cap | 5 |
 | Model quota | Foundry deployment | Set a low TPM on each deployment as a burst brake | set in Foundry |
 | Budget alerts | Bicep, `monthlyBudgetUsd` | Email at 50%, 80%, 100% actual and 100% forecast | $150/month |

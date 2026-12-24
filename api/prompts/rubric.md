@@ -21,7 +21,7 @@ A6. Clear solution and further action desired (SP 7, COP XI.A.3), supported by l
 
 A7. Length. Issue text is 2,000 characters or less, excluding title and contact information (SP 8, COP XI.A.6). Title 250 and question 1,000 characters (FORM).
 
-A8. No WCC position on the same issue within the last five years, or the resolution is rejected (SP, FORM).
+A8. No WCC position on the same issue within the last five years, or the resolution is rejected (SP, FORM). For a rule set place by place, the same change on a different named water or property is not the same issue: the positions list shows the WCC advancing 10-panfish limits for different lakes every year from 2022 to 2026.
 
 ## B. Format and content rules
 

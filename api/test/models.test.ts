@@ -4,7 +4,7 @@ import { z } from "zod";
 import { config, costUsd } from "../src/lib/config";
 import { ModelAdapter, modelFor, parseModelRef, registerAdapter, StructuredRequest } from "../src/models";
 import { parseAnswer, toOutcome } from "../src/models/anthropic";
-import { reviewResolution } from "../src/pipeline";
+import { annotate, reviewResolution } from "../src/pipeline";
 import type { StepCost } from "../src/pipeline/schemas";
 
 const usage = { inputTokens: 100, cacheWriteTokens: 0, cacheReadTokens: 0, outputTokens: 10, webSearches: 0 };
@@ -96,6 +96,20 @@ test("a review that fails partway still reports what it spent", async () => {
   const costs: StepCost[] = [];
   await assert.rejects(reviewResolution(input, costs), /fit gave no usable answer: refused/);
   assert.deepEqual(costs.map((c) => c.step).sort(), ["fit", "gate", "intake", "positions", "research"]);
+});
+
+const match = (place: string, similarity: string) => ({
+  year: 2025, question_no: "1", position: "Advance", question: "10 panfish on Fox Lake", place, similarity, explanation: "",
+});
+
+test("the same change in another place is precedent, not a repeat", async () => {
+  const matches = [match("different_place", "same"), match("statewide_and_local", "same"), match("same_place", "same")];
+  assert.deepEqual(annotate({ matches } as Parameters<typeof annotate>[0]).map((m) => m.similarity), ["same", "similar", "similar"]);
+
+  registerAdapter("fake", fake({ positions: { matches: [matches[0]] } }));
+  assert.equal((await reviewResolution(input)).feedback?.verdict, "needs_work");
+  registerAdapter("fake", fake({ positions: { matches: [matches[2]] } }));
+  assert.equal((await reviewResolution(input)).feedback?.verdict, "likely_rejected");
 });
 
 test("Claude stop reasons and answers map to outcomes", () => {

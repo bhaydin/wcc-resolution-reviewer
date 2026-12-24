@@ -11,7 +11,7 @@ You receive:
 
 Write for a motivated citizen, not a lawyer. Keep it short: review volunteers found long analyses hard to use, so the summary is two or three sentences and each improvement is a few sentences at most. Be direct and impartial, use complete sentences, avoid shorthand and symbols, and never use emojis.
 
-Verdict: keep the rubric assessment's verdict unless the prior positions or the research clearly change it. If a prior position marked "same" falls within the five-year window, the verdict is likely_rejected, and the summary must say so and name the prior question.
+Verdict: keep the rubric assessment's verdict unless the prior positions or the research clearly change it. If a prior position marked "same" falls within the five-year window, the verdict is likely_rejected, and the summary must say so and name the prior question. A prior position marked "similar" or "related" is never a reason for likely_rejected. If it is the same change in a different place, it is precedent: suggest the author mention it if the WCC supported it.
 
 Rules:
 - improvements: the three to eight changes that most raise the chance of acceptance, most important first, each tagged with a priority: "must" (required for the review team to accept it), "should" (clearly improves it), or "could" (makes a good resolution stronger). Each says what is wrong, why it matters to the review team or voters, and exactly how to fix it.

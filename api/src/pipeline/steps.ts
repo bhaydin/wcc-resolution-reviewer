@@ -1,7 +1,7 @@
 import { costUsd } from "../lib/config";
 import { prompt } from "../lib/prompts";
 import { Effort, modelFor, Outcome, Step, SystemBlock, Usage } from "../models";
-import { Gate, GateSchema, Feedback, FeedbackSchema, Fit, FitSchema, Intake, IntakeSchema, Positions, PositionsSchema, StepCost } from "./schemas";
+import { Gate, GateSchema, Feedback, FeedbackSchema, Fit, FitSchema, Intake, IntakeSchema, Positions, PositionsSchema, PriorMatch, StepCost } from "./schemas";
 import { CheckResult, formatForModel, ResolutionInput } from "../lib/checks";
 import { positionsForPrompt } from "../lib/positions";
 import type { ZodType } from "zod";
@@ -116,9 +116,10 @@ export async function research(facts: Intake, costs: StepCost[]): Promise<string
     deployment,
     system: [{ text: prompt("research") }],
     user: `Research the current Wisconsin rules that apply to this proposed resolution.\n${block("intake", facts)}`,
-    effort: "medium",
-    maxTokens: 16000,
-    maxSearches: 6,
+    // Each search adds its results to everything the model rereads, so searches drive the cost of a review.
+    effort: "low",
+    maxTokens: 8000,
+    maxSearches: 3,
     allowedDomains: RESEARCH_DOMAINS,
   });
   addCost(costs, "research", deployment, res.usage);
@@ -131,7 +132,7 @@ export function writer(
   checks: CheckResult[],
   facts: Intake,
   fitResult: Fit,
-  prior: Positions,
+  prior: { matches: PriorMatch[] },
   researchNotes: string,
   costs: StepCost[],
 ): Promise<Feedback> {
