@@ -22,7 +22,7 @@ Give any Wisconsin resident a free, public tool that reviews a draft WCC citizen
 | Decision | Choice | Why |
 |---|---|---|
 | Hosting | Azure Static Web Apps (Standard) + linked Function App (Flex Consumption) | Managed identity to Foundry and storage, so no keys anywhere |
-| Models | Claude in Microsoft Foundry, one model per step | Right-sized model per job; swappable by app setting |
+| Models | Claude, GPT and Microsoft models in Microsoft Foundry, one model per step | Right-sized model per job; swappable by app setting |
 | Orchestration | Fixed pipeline in Function code, not autonomous agents | Cheaper, predictable, easy to cap; can move to Foundry Agent Service later |
 | Rules source | Versioned WCC documents in `sources/` | Reviewers can see exactly what the app judges against |
 | Research grounding | Claude web search restricted to Wisconsin government domains | Citations must be real and checkable |

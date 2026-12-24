@@ -31,7 +31,7 @@ Azure Functions (linked backend)
    ├─ repeats       code            seen this before? show the earlier review or the own-AI prompt first
    ├─ queue: the review runs in the background, since Static Web Apps ends any request at 45 seconds
    ├─ 0. Checks     code            form limits, Yes/No question, "whereas" wording
-   ├─ G. Gate       small model     is this a resolution at all? no or unsure = stop
+   ├─ G. Gate       decision model is this a resolution at all? no or unsure = stop
    ├─ 1. Intake     small model     pulls out the facts, flags missing parts (must agree)
    ├─ 2. Rubric fit strong model    judges against the rubric             ┐
    ├─ 3. Positions  mid model       prior WCC positions, county votes    ├ parallel
@@ -39,7 +39,7 @@ Azure Functions (linked backend)
    ├─ 5. Writer     mid model       feedback + four-field rewrite
    └─ record: response saved with the request, then sent to the browser (see docs/RECORDS.md)
    ▼
-Claude models in Microsoft Foundry (managed identity, no API keys)
+Models in Microsoft Foundry (managed identity, no API keys)
 ```
 
 Each step's model is an app setting (`MODEL_GATE`, `MODEL_INTAKE`, `MODEL_FIT`, `MODEL_POSITIONS`, `MODEL_RESEARCH`, `MODEL_WRITER`), so models can be swapped in Foundry without code changes. The value is `<provider>:<deployment>`, or just the deployment name for Claude. Prompts live in [`api/prompts/`](api/prompts) as Markdown so they can be edited without touching code.
@@ -58,7 +58,7 @@ Every model call goes to one Microsoft Foundry resource, whoever made the model.
 
 Research needs a web search that can be limited to Wisconsin government sites. In Foundry, only Claude and GPT have one. A decision model picks a category and says how sure it is, but writes nothing, so it can only be the gate. It passes a draft at 90% sure or more (`GATE_MIN_PROBABILITY`), and the intake step must still agree.
 
-**The live site runs on Claude.** The other adapters are there so the [evals](samples/README.md) can compare models. To change a step's model:
+The live site runs the gate on Microsoft's Decision-1.1, the rubric and prior positions on GPT-5.6 Terra, and intake, research and writing on Claude. Each was picked by comparing models on past resolutions. To change a step's model:
 
 1. Deploy the model in Foundry. For the live site, use a US Data Zone deployment named `<model>-us`, so the 10% surcharge is counted.
 2. Check that the model is in `PRICES` in `api/src/lib/config.ts`. Unlisted models count against the daily limit at a high fallback price.

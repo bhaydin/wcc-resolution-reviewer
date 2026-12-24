@@ -14,12 +14,12 @@ export const config = {
   foundryApiKey: process.env.FOUNDRY_API_KEY ?? "",
   // One setting per step: "<provider>:<deployment>", or just "<deployment>" for Claude. Providers: models/index.ts.
   models: {
-    gate: process.env.MODEL_GATE ?? "claude-haiku-5-5",
+    gate: process.env.MODEL_GATE ?? "microsoft:Decision-1.1",
     intake: process.env.MODEL_INTAKE ?? "claude-haiku-5-5",
-    fit: process.env.MODEL_FIT ?? "claude-opus-5-5",
+    fit: process.env.MODEL_FIT ?? "openai:gpt-5.6-terra",
     research: process.env.MODEL_RESEARCH ?? "claude-sonnet-5-6",
     writer: process.env.MODEL_WRITER ?? "claude-sonnet-5-6",
-    positions: process.env.MODEL_POSITIONS ?? "claude-sonnet-5-6",
+    positions: process.env.MODEL_POSITIONS ?? "openai:gpt-5.6-terra",
   },
   // When a decision model runs the gate: how sure it must be that the text is a citizen resolution, 0 to 1.
   gateMinProbability: num("GATE_MIN_PROBABILITY", 0.9),

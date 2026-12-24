@@ -4,14 +4,14 @@ Target: the Data and AI subscription. Run steps 1 to 4 to stand it up. Step 5 ma
 
 ## 1. Foundry
 
-In Microsoft Foundry, create a project and deploy the models named in the app settings (deployment names must match):
+In Microsoft Foundry, create a project and deploy the models named in the app settings. The deployment name is the part after the colon, or the whole setting for Claude, and it must match:
 
-| Step | Default deployment name | Notes |
+| Step | Default model setting | Notes |
 |---|---|---|
-| Gate | `claude-haiku-5-5` | Decides only whether the text is a resolution; nothing else runs on a no |
-| Intake | `claude-haiku-5-5` | Small and cheap; same deployment as the gate |
-| Rubric fit | `claude-opus-5-5` | Strongest reasoning; Hosted on Azure |
-| Prior positions | `claude-sonnet-5-6` | Reads the positions list |
+| Gate | `microsoft:Decision-1.1` | Decides only whether the text is a resolution; nothing else runs on a no |
+| Intake | `claude-haiku-5-5` | Small and cheap; has to agree with the gate |
+| Rubric fit | `openai:gpt-5.6-terra` | Works out the problems that decide the verdict |
+| Prior positions | `openai:gpt-5.6-terra` | Reads the positions list; same deployment as the rubric |
 | Research | `claude-sonnet-5-6` | Uses the web search tool |
 | Writer | `claude-sonnet-5-6` | Same deployment as research is fine |
 

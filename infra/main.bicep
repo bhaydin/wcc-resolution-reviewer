@@ -27,12 +27,12 @@ param swaLocation string = 'centralus'
 param foundryResourceName string
 
 @description('Deployment names for each pipeline step, as created in the Foundry project.')
-param modelGate string = 'claude-haiku-5-5'
+param modelGate string = 'microsoft:Decision-1.1'
 param modelIntake string = 'claude-haiku-5-5'
-param modelFit string = 'claude-opus-5-5'
+param modelFit string = 'openai:gpt-5.6-terra'
 param modelResearch string = 'claude-sonnet-5-6'
 param modelWriter string = 'claude-sonnet-5-6'
-param modelPositions string = 'claude-sonnet-5-6'
+param modelPositions string = 'openai:gpt-5.6-terra'
 
 @description('Spring Hearing year being reviewed for; drives the five-year prior-position window.')
 param hearingYear int = 2027
