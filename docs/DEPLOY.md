@@ -19,17 +19,17 @@ Set a low tokens-per-minute limit on each deployment.
 
 ## 2. Infrastructure
 
-The subscription's policies require three tags on the resource group and its resources: `PrimaryOwner`, `DeleteAfterDate` and `Client`. Check the names against the assigned policies first, because tag names are case-sensitive:
+The subscription's tag policies expect these tags on the resource group: `Client`, `PrimaryOwner`, `ExpectedDeleteDate`, `CreatedDate` and `ExpectedEndDate`. Values are free text. On resources, `Client`, `PrimaryOwner` and `ExpectedDeleteDate` must not be empty and should match the group's, so the template copies those three from the group. To see the current rules:
 
 ```bash
-az policy assignment list --query "[].{name:displayName, params:parameters}" -o jsonc
+az policy assignment list --disable-scope-strict-match --query "[].{name:displayName, params:parameters}" -o jsonc
 ```
 
-Then create the group with the tags. The template puts the same tags on every resource; set `primaryOwner` in your parameters file.
+Create the group with the tags:
 
 ```bash
 az group create -n rg-wcc-reviewer -l centralus \
-  --tags PrimaryOwner=<you@example.com> DeleteAfterDate=never Client=WCC
+  --tags PrimaryOwner=<you@example.com> ExpectedDeleteDate=never Client=WCC CreatedDate=<yyyy-mm-dd> ExpectedEndDate=never
 cp infra/main.parameters.sample.json infra/main.parameters.json   # fill in values; do not commit
 az deployment group create -g rg-wcc-reviewer -f infra/main.bicep -p @infra/main.parameters.json
 ```

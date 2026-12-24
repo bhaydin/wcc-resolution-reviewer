@@ -10,14 +10,13 @@ param namePrefix string = 'wccrev'
 @description('Region for the Function App, storage and monitoring.')
 param location string = resourceGroup().location
 
-@description('Required by the subscription\'s tag policies. Pass the owner at deploy time; keep it out of the repo.')
-param primaryOwner string
-
-@description('Tags on every resource. Names must match the subscription\'s tag policies.')
-param tags object = {
-  PrimaryOwner: primaryOwner
-  DeleteAfterDate: 'never'
-  Client: 'WCC'
+// The subscription's policies require Client, PrimaryOwner and ExpectedDeleteDate on every resource, matching
+// the resource group's values, so copy them from the group. Create the group with those tags first (docs/DEPLOY.md).
+var rgTags = resourceGroup().tags
+var tags = {
+  Client: rgTags.Client
+  PrimaryOwner: rgTags.PrimaryOwner
+  ExpectedDeleteDate: rgTags.ExpectedDeleteDate
 }
 
 @description('Static Web Apps is only offered in a few regions.')
