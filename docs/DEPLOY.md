@@ -1,6 +1,6 @@
 # Deploy
 
-Target: the Data and AI subscription. Run once to stand up the resources, then GitHub Actions deploys on every push to `main`.
+Target: the Data and AI subscription. Run steps 1 to 4 to stand it up. Step 5 makes GitHub deploy every push to `main`.
 
 ## 1. Foundry
 
@@ -17,7 +17,7 @@ In Microsoft Foundry, create a project and deploy the models named in the app se
 
 Set a low tokens-per-minute limit on each deployment.
 
-**Global or US Data Zone.** Global Standard can process a request in any Azure region. Data Zone Standard (US) keeps processing in the US and costs 10% more. Either works with the app.
+**Global or US Data Zone.** Global Standard can process a request in any Azure region. Data Zone Standard (US) keeps processing in the US and costs 10% more. The live site uses US Data Zone deployments, named `<model>-us` so the app adds the 10% to its spend count. The sample parameters file points each step at them. With Global deployments, drop the `-us` lines from your parameters file.
 
 ## 2. Infrastructure
 
@@ -47,7 +47,22 @@ az role assignment create \
   --scope $(az cognitiveservices account show -g <foundry-rg> -n <foundry-resource> --query id -o tsv)
 ```
 
-## 4. GitHub Actions
+## 4. Publish the code
+
+From a machine with the Azure CLI and Node 24:
+
+```bash
+cd api && npm ci && npm run build && npm prune --omit=dev
+tar -a -c -f ../api.zip host.json package.json prompts data dist/src node_modules
+cd ..
+az functionapp deployment source config-zip -g rg-wcc-reviewer -n <functionAppName output> --src api.zip
+export SWA_CLI_DEPLOYMENT_TOKEN=$(az staticwebapp secrets list -n <staticWebAppName output> --query properties.apiKey -o tsv)   # secret: don't print it
+npx -y @azure/static-web-apps-cli deploy ./web --env production
+```
+
+Then check that calling the Function App's own hostname directly is refused. Linking it to the static site should allow only traffic that comes through the site.
+
+## 5. GitHub Actions (optional)
 
 Create an Entra app registration with a federated credential for this repo's `main` branch, and give it **Website Contributor** on the resource group. Then set:
 
@@ -59,4 +74,4 @@ Create an Entra app registration with a federated credential for this repo's `ma
 | Secret | `AZURE_STATIC_WEB_APPS_API_TOKEN` | `az staticwebapp secrets list -n <swa> --query properties.apiKey -o tsv` |
 | Variable | `FUNCTION_APP_NAME` | `functionAppName` output |
 
-Push to `main` to deploy.
+With these set, each push to `main` deploys.

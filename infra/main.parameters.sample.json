@@ -3,6 +3,12 @@
   "contentVersion": "1.0.0.0",
   "parameters": {
     "foundryResourceName": { "value": "<your-foundry-resource>" },
+    "modelGate": { "value": "claude-haiku-5-5-us" },
+    "modelIntake": { "value": "claude-haiku-5-5-us" },
+    "modelFit": { "value": "claude-opus-5-5-us" },
+    "modelPositions": { "value": "claude-sonnet-5-6-us" },
+    "modelResearch": { "value": "claude-sonnet-5-6-us" },
+    "modelWriter": { "value": "claude-sonnet-5-6-us" },
     "budgetAlertEmails": { "value": ["<you@example.com>"] },
     "dailySpendLimitUsd": { "value": 10 },
     "monthlyBudgetUsd": { "value": 150 }

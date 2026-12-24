@@ -42,7 +42,8 @@ interface Price {
   cacheRead?: number;
 }
 
-// USD per 1M tokens, by deployment name. These are Global Standard prices; US Data Zone deployments cost 10% more.
+// USD per 1M tokens, by deployment name. These are Global Standard prices.
+// A US Data Zone deployment costs 10% more: name it "<model>-us" and the surcharge is added.
 // Keep in sync with Foundry/Marketplace pricing for the deployed models.
 // Unknown names fall back to a high price so the cap errs on the safe side.
 export const PRICES: Record<string, Price> = {
@@ -52,15 +53,17 @@ export const PRICES: Record<string, Price> = {
   "claude-opus-5-5": { input: 4, output: 20 },
   "claude-opus-5-6": { input: 4, output: 20 },
 };
+const US_DATA_ZONE = 1.1;
 const FALLBACK_PRICE: Price = { input: 10, output: 50 };
 export const WEB_SEARCH_USD_PER_CALL = 0.01;
 
 export function costUsd(deployment: string, u: Usage): number {
-  const p = PRICES[deployment] ?? FALLBACK_PRICE;
+  const us = PRICES[deployment] === undefined && deployment.endsWith("-us");
+  const p = PRICES[us ? deployment.slice(0, -3) : deployment] ?? FALLBACK_PRICE;
   const tokens =
     u.inputTokens * p.input +
     u.cacheWriteTokens * (p.cacheWrite ?? p.input * 1.25) +
     u.cacheReadTokens * (p.cacheRead ?? p.input * 0.1) +
     u.outputTokens * p.output;
-  return tokens / 1_000_000 + u.webSearches * WEB_SEARCH_USD_PER_CALL;
+  return (tokens / 1_000_000) * (us ? US_DATA_ZONE : 1) + u.webSearches * WEB_SEARCH_USD_PER_CALL;
 }

@@ -113,4 +113,6 @@ test("cached tokens bill at their own rates and unknown models at the high fallb
   const u = { inputTokens: 1e6, cacheWriteTokens: 1e6, cacheReadTokens: 1e6, outputTokens: 0, webSearches: 2 };
   assert.ok(Math.abs(costUsd("claude-opus-5-5", u) - (4 + 5 + 0.4 + 0.02)) < 1e-9);
   assert.ok(costUsd("something-new", u) > costUsd("claude-opus-5-5", u));
+  // US Data Zone deployments: 10% more on tokens, none on searches.
+  assert.ok(Math.abs(costUsd("claude-opus-5-5-us", u) - ((4 + 5 + 0.4) * 1.1 + 0.02)) < 1e-9);
 });
