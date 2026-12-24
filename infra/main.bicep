@@ -10,6 +10,16 @@ param namePrefix string = 'wccrev'
 @description('Region for the Function App, storage and monitoring.')
 param location string = resourceGroup().location
 
+@description('Required by the subscription\'s tag policies. Pass the owner at deploy time; keep it out of the repo.')
+param primaryOwner string
+
+@description('Tags on every resource. Names must match the subscription\'s tag policies.')
+param tags object = {
+  PrimaryOwner: primaryOwner
+  DeleteAfterDate: 'never'
+  Client: 'WCC'
+}
+
 @description('Static Web Apps is only offered in a few regions.')
 @allowed(['centralus', 'eastus2', 'westus2', 'westeurope', 'eastasia'])
 param swaLocation string = 'centralus'
@@ -54,6 +64,7 @@ var deployContainer = 'deployments'
 resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageName
   location: location
+  tags: tags
   sku: { name: 'Standard_LRS' }
   kind: 'StorageV2'
   properties: {
@@ -88,6 +99,7 @@ resource deployBlob 'Microsoft.Storage/storageAccounts/blobServices/containers@2
 resource logs 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
   name: '${namePrefix}-logs-${suffix}'
   location: location
+  tags: tags
   properties: {
     sku: { name: 'PerGB2018' }
     retentionInDays: 30
@@ -98,6 +110,7 @@ resource logs 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
 resource insights 'Microsoft.Insights/components@2020-02-02' = {
   name: '${namePrefix}-ai-${suffix}'
   location: location
+  tags: tags
   kind: 'web'
   properties: {
     Application_Type: 'web'
@@ -108,6 +121,7 @@ resource insights 'Microsoft.Insights/components@2020-02-02' = {
 resource plan 'Microsoft.Web/serverfarms@2024-04-01' = {
   name: '${namePrefix}-plan-${suffix}'
   location: location
+  tags: tags
   kind: 'functionapp'
   sku: { name: 'FC1', tier: 'FlexConsumption' }
   properties: { reserved: true }
@@ -116,6 +130,7 @@ resource plan 'Microsoft.Web/serverfarms@2024-04-01' = {
 resource func 'Microsoft.Web/sites@2024-04-01' = {
   name: '${namePrefix}-api-${suffix}'
   location: location
+  tags: tags
   kind: 'functionapp,linux'
   identity: { type: 'SystemAssigned' }
   properties: {
@@ -178,6 +193,7 @@ resource storageRoles 'Microsoft.Authorization/roleAssignments@2022-04-01' = [fo
 resource swa 'Microsoft.Web/staticSites@2024-04-01' = {
   name: '${namePrefix}-web-${suffix}'
   location: swaLocation
+  tags: tags
   sku: { name: 'Standard', tier: 'Standard' }
   properties: {
     // Code is deployed by the GitHub Actions workflow, not linked here,
@@ -201,6 +217,7 @@ resource backend 'Microsoft.Web/staticSites/linkedBackends@2024-04-01' = {
 resource alerts 'Microsoft.Insights/actionGroups@2023-01-01' = {
   name: '${namePrefix}-budget-ag'
   location: 'global'
+  tags: tags
   properties: {
     groupShortName: 'wccbudget'
     enabled: true
