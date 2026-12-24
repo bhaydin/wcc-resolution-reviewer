@@ -8,7 +8,7 @@ An Azure budget sends alerts; it does not stop resources, and cost data can lag 
 | Daily dollar cap | Function, `DAILY_SPEND_LIMIT_USD` | Each review's token and search cost is added to a per-day total in Table Storage; once the total reaches the cap, reviews are refused until midnight UTC | $10 |
 | Per-visitor limit | Function, `PER_IP_REVIEWS_PER_HOUR` | Hashed IP counter per hour | 5 |
 | Repeat check | Function, `REVIEWS_PER_RESOLUTION_PER_DAY` | A resolution close to one already reviewed gets a notice instead of a review: open the earlier feedback, use the own-AI prompt, or confirm another full review. One person can run at most this many reviews of one resolution in 24 hours, the first included. Uses word overlap, not a model, so it costs nothing | 3 |
-| Input size | Function | Rejects submissions more than twice the form's combined limits before any model call | 7,500 characters |
+| Input size | Function | Rejects submissions more than four times the form's combined limits before any model call. Longer drafts than the form allows are welcome; the longest adds a few cents to a review | 15,000 characters |
 | Output size | Code | `max_tokens` per step; web search limited to 3 searches | |
 | Instance cap | Bicep, `maxFunctionInstances`; `batchSize` in `host.json` | At most 5 worker instances with 2 reviews each, so 10 reviews at once. That bounds how far reviews already running can overshoot the daily cap | 5 |
 | Model quota | Foundry deployment | Set a low TPM on each deployment as a burst brake | set in Foundry |

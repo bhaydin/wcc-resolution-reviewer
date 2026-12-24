@@ -131,10 +131,12 @@ export async function submit(req: HttpRequest, ctx: InvocationContext): Promise<
     return finish("invalid_input", 400, { error: "Fill in the title, the issue and the proposed question. Supporting data is optional." });
   }
   if (input.issue.length < 80) return finish("invalid_input", 400, { error: "The issue is too short to review. Describe the concern and why it matters." });
-  // Allow some slack over the form limits so authors can get help trimming, but refuse anything far larger.
+  // Drafts well over the form limits are welcome, since the rewrite brings them down to size. This only stops pasted books.
   const total = input.title.length + input.issue.length + input.question.length + input.supporting_data.length;
-  const ceiling = 2 * (LIMITS.title + LIMITS.issue + LIMITS.question + LIMITS.supporting_data);
-  if (total > ceiling) return finish("invalid_input", 413, { error: "That's far longer than the form allows. Trim it closer to the limits and try again." });
+  const ceiling = 4 * (LIMITS.title + LIMITS.issue + LIMITS.question + LIMITS.supporting_data);
+  if (total > ceiling) {
+    return finish("invalid_input", 413, { error: `That's ${total.toLocaleString("en-US")} characters. This site can review up to ${ceiling.toLocaleString("en-US")}, so please shorten it and try again.` });
+  }
 
   // A repeat costs as much as a first review, so say so and offer the free ways on before running another.
   try {

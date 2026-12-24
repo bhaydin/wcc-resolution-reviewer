@@ -98,6 +98,13 @@ test("invalid input is answered at once and never queued", async () => {
   assert.equal(only().status, "invalid_input");
 });
 
+test("a draft far over the form's limits is still reviewed, up to a point", async () => {
+  assert.equal((await submit(post({ ...good, issue: "Panfish are small. ".repeat(270) }), ctx().c)).status, 202);
+  const { c, jobs } = ctx();
+  assert.equal((await submit(post({ ...good, issue: "Deer are many. ".repeat(1100) }), c)).status, 413);
+  assert.equal(jobs.length, 0);
+});
+
 test("no record on file means no review", async () => {
   mock.method(audit, "writeAudit", async () => { throw new Error("storage down"); });
   const { c, jobs } = ctx();

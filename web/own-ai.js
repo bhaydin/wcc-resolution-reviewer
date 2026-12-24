@@ -2,6 +2,8 @@
 
 // Chat boxes cut off or refuse very long pastes; ChatGPT's limit is reported to be about 25,000 characters.
 const MAX_PROMPT = 24_000;
+// A very long draft still gets the closest positions, even if that makes the prompt too long to paste. It can be attached.
+const MIN_POSITIONS = 5_000;
 const PARTS = [
   ["title", "Title"],
   ["issue", "Issue"],
@@ -49,7 +51,7 @@ export function buildPrompt(kit, draft, positionsUrl) {
       .replace("{{POSITIONS}}", () => list.join("\n") || "(none)")
       .replace("{{RESOLUTION}}", () => resolution);
 
-  let room = MAX_PROMPT - filled([]).length;
+  let room = Math.max(MAX_PROMPT - filled([]).length, MIN_POSITIONS);
   const list = [];
   for (const p of closestPositions(kit.positions, draft)) {
     room -= p.length + 1;

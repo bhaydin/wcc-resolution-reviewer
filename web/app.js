@@ -24,8 +24,9 @@ function updateCount(id) {
   const f = $(id);
   const max = Number(f.dataset.max);
   const c = document.querySelector(`.count[data-for="${id}"]`);
-  c.textContent = `${f.value.length.toLocaleString()} / ${max.toLocaleString()}`;
-  c.classList.toggle("over", f.value.length > max);
+  const over = f.value.length > max;
+  c.textContent = `${over ? "Longer than the official form allows. You can still get it reviewed, and the suggested rewrite will fit. " : ""}${f.value.length.toLocaleString()} / ${max.toLocaleString()}`;
+  c.classList.toggle("over", over);
 }
 for (const id of FIELDS) {
   $(id).addEventListener("input", () => updateCount(id));

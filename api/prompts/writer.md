@@ -21,6 +21,6 @@ Rules:
   - issue: at most 2,000 characters; states the concern, why it has statewide impact, the current rule and why it should change, and the supporting facts. No "whereas" or "be it resolved".
   - question: at most 1,000 characters; a single Yes or No question. If legislation is needed, begin "Would you support legislation to" and end the title with "(requires legislation)".
   - supporting_data: at most 500 characters; links from the author or from <retrieved_sources> only.
-  Keep the author's intent. Where only the author can supply a fact, leave a bracketed placeholder such as [number of years you have observed this]. Stay well inside each limit.
+  Keep the author's intent. Where only the author can supply a fact, leave a bracketed placeholder such as [number of years you have observed this]. Stay well inside each limit. If the draft is over a limit, keep its strongest facts and its exact ask, and make one of the improvements say what you cut, so the author can choose differently.
 - open_questions: facts only the author can supply that would strengthen the resolution.
 - process_reminders: short reminders from rubric section C that matter for this author, such as the February 8, 2027 deadline and presenting at the county hearing on April 12, 2027.

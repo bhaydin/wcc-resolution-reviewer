@@ -21,4 +21,5 @@ test("the own-AI prompt carries the draft, the rubric and the closest prior posi
 test("the prompt fits a chat box at the form's limits, and works with nothing typed yet", () => {
   assert.ok(build({ title: "t".repeat(250), issue: "panfish lake limit ".repeat(105), question: "bag limit? ".repeat(90), supporting_data: "s".repeat(500) }).length <= 24_000);
   assert.match(build({}), /I'll describe my idea here/);
+  assert.match(build({ title: "Panfish on Fox Lake", issue: "Too many panfish. ".repeat(800), question: "Limit panfish on Fox Lake?" }), /2026 \| 29 \| Advance/);
 });
