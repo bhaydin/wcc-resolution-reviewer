@@ -102,6 +102,7 @@ async function main() {
         seconds: (Date.now() - started) / 1000,
         gate: r.gate,
         summary: r.feedback?.summary,
+        improvements: r.feedback?.improvements,
         prior: r.priorPositions.filter((p) => p.similarity !== "related"),
         steps: costs,
         rules: r.feedback?.applicable_rules,
