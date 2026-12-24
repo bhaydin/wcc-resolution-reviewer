@@ -1,16 +1,17 @@
 /**
  * Scores the reviewer against resolutions with known review outcomes.
  *
- *   node dist/src/eval/run.js <cases.jsonl> [--sample N] [--limit N] [--max-usd 3] [--out results.jsonl] [--yes]
+ *   node dist/src/eval/run.js <cases.jsonl> [--sample N] [--limit N] [--max-usd 3] [--out results.jsonl] [--prior-only] [--yes]
  *
  * Each line: {id, year, outcome: "approved"|"rejected"|"not_resolution", title, issue, question, supporting_data}.
  * "not_resolution" cases test the gate: they must be stopped before any analysis.
  * The real test set holds citizens' resolutions, so it lives outside this public repo.
- * Calls Foundry for real and costs money: roughly $0.20 to $0.35 per case.
+ * Calls Foundry for real and costs money: about $0.50 per case, or about $0.12 with --prior-only.
  *
  * Cost guards, so evals don't run casually:
  * - Without --yes it only prints the plan and the worst-case cost, and calls nothing.
  * - --sample N picks N cases spread evenly across the outcomes, for a cheap smoke run.
+ * - --prior-only runs just the gate, intake and prior-positions steps, and reports what they found without a verdict.
  * - --max-usd (default 3) is a hard cap: the run stops before a case that could pass it.
  * - It refuses to run in CI. Run it by hand when prompts, rubric or models change.
  */
@@ -28,7 +29,9 @@ interface Case {
   note?: string;
 }
 
-const WORST_CASE_USD_PER_CASE = 0.75; // highest seen on the live site so far: $0.73
+const PRIOR_ONLY = process.argv.includes("--prior-only");
+// Full review: the highest seen so far is $0.73. Prior only: about 32K uncached tokens in, plus the 8K output limit.
+const WORST_CASE_USD_PER_CASE = PRIOR_ONLY ? 0.2 : 0.75;
 
 function arg(name: string, fallback?: string) {
   const i = process.argv.indexOf(name);
@@ -37,7 +40,7 @@ function arg(name: string, fallback?: string) {
 
 async function main() {
   const file = process.argv[2];
-  if (!file) throw new Error("usage: node dist/src/eval/run.js <cases.jsonl> [--sample N] [--limit N] [--max-usd 3] [--out file] [--yes]");
+  if (!file) throw new Error("usage: node dist/src/eval/run.js <cases.jsonl> [--sample N] [--limit N] [--max-usd 3] [--out file] [--prior-only] [--yes]");
   if (process.env.CI) throw new Error("Evals call paid models and are run by hand, never in CI.");
   const all: Case[] = readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
   const sample = arg("--sample");
@@ -59,7 +62,8 @@ async function main() {
   const years = new Set(cases.map((c) => c.year));
   if (years.size !== 1) throw new Error("Run one hearing year per file.");
   process.env.HEARING_YEAR = String([...years][0]);
-  const { reviewResolution, totalUsd } = await import("../pipeline");
+  const { annotate, reviewResolution, totalUsd } = await import("../pipeline");
+  const { gate, intake, priorPositions } = await import("../pipeline/steps");
 
   let spent = 0;
   const rows: Record<string, unknown>[] = [];
@@ -71,6 +75,15 @@ async function main() {
     const started = Date.now();
     const costs: StepCost[] = [];
     try {
+      if (PRIOR_ONLY) {
+        const g = await gate(c, costs);
+        const facts = g.decision === "resolution" ? await intake(c, costs) : null;
+        const prior = facts?.is_resolution ? annotate(await priorPositions(c, facts, costs)) : [];
+        const found = !facts?.is_resolution ? "gated" : prior.some((p) => p.similarity === "same" && p.within_five_years) ? "blocked" : "not_blocked";
+        rows.push({ id: c.id, outcome: c.outcome, found, prior, steps: costs });
+        console.log(`${c.id} ${c.outcome.padEnd(8)} -> ${found.padEnd(11)} $${totalUsd(costs).toFixed(3)}`);
+        continue;
+      }
       const r = await reviewResolution(c, costs);
       const verdict = r.notAResolution ? "not_a_resolution" : r.feedback!.verdict;
       // Agreement: non-resolutions must be gated; a real resolution must never be gated; an approved case
@@ -103,6 +116,11 @@ async function main() {
     }
   }
   writeFileSync(out, rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
+
+  if (PRIOR_ONLY) {
+    console.log(`$${spent.toFixed(2)} spent, details: ${out}`);
+    return;
+  }
 
   const scored = rows.filter((r) => "verdict" in r);
   const tally = (o: string, v: string) => scored.filter((r) => r.outcome === o && r.verdict === v).length;

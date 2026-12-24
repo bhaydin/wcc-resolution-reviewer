@@ -109,8 +109,8 @@ const RESEARCH_DOMAINS = [
   "wisconsin.gov",
 ];
 
-/** Grounded research on the current rules. Returns the notes plus the pages the search really returned. */
-export async function research(facts: Intake, costs: StepCost[]): Promise<string> {
+/** Grounded research on the current rules: the notes for the writer, and the pages the search really returned. */
+export async function research(facts: Intake, costs: StepCost[]): Promise<{ notes: string; urls: string[] }> {
   const { adapter, deployment } = modelFor("research");
   const res = await adapter.search!({
     deployment,
@@ -124,7 +124,8 @@ export async function research(facts: Intake, costs: StepCost[]): Promise<string
   });
   addCost(costs, "research", deployment, res.usage);
   if (res.outcome !== "complete") throw new Error(`research gave no usable answer: ${res.outcome}`);
-  return `${res.text}\n\n${block("retrieved_sources", res.sources.map((s) => `${s.title} | ${s.url}`).join("\n"))}`;
+  const list = res.sources.map((s) => `${s.title} | ${s.url}`).join("\n");
+  return { notes: `${res.text}\n\n${block("retrieved_sources", list)}`, urls: res.sources.map((s) => s.url) };
 }
 
 export function writer(

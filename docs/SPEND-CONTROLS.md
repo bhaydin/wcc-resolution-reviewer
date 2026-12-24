@@ -14,9 +14,9 @@ An Azure budget sends alerts; it does not stop resources, and cost data can lag 
 | Budget alerts | Bicep, `monthlyBudgetUsd` | Email at 50%, 80%, 100% actual and 100% forecast | $150/month |
 | Log cap | Bicep | Log Analytics daily ingestion cap of 1 GB | 1 GB |
 
-## Cost per review (estimate)
+## Cost per review (measured)
 
-Rough, at list prices, for a typical resolution: intake (Haiku) under $0.01, rubric fit (Opus) about $0.05 to $0.10, prior positions (Sonnet reading about 30K tokens of positions) about $0.07 uncached and under $0.02 when the cache is warm, research (Sonnet plus up to 6 searches) about $0.05 to $0.12, writer (Sonnet) about $0.03 to $0.06. Call it **$0.20 to $0.35 per review**, so a $10 daily cap covers roughly 30 to 50 reviews a day. Measure real numbers from the `review <id> status=reviewed usd=` log lines after launch and adjust.
+Five live tests on December 23, 2026: a full review cost $0.51 to $0.73 with six searches, and a submission stopped at the gate cost $0.0002. With research held to three searches, the first retest cost **$0.49**: research $0.23, prior positions $0.12 (about $0.03 when the cached positions list is reused within minutes), rubric fit $0.08, writer $0.07, gate and intake under $0.001. These use the US Data Zone deployments, which cost 10% more than Global. At about $0.50 a review, the $10 daily cap covers roughly 20 reviews a day and the $150 monthly budget roughly 300 a month. Real numbers are in the `review <id> status=reviewed usd=` log lines.
 
 Keep the price table in `api/src/lib/config.ts` in step with the models actually deployed. Unknown model names are priced at a deliberately high fallback so the cap errs on the safe side.
 
