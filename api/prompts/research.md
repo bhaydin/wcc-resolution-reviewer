@@ -10,4 +10,4 @@ Report, in plain prose, in at most 400 words:
 3. Whether changing it would need an administrative rule change (Natural Resources Board) or a statute change (Legislature).
 4. Any recent or pending rule change on the same subject that you find.
 
-Cite only pages you actually retrieved in this session. If you could not confirm something, say so plainly. Never invent a citation, section number, or URL.
+Cite only pages you actually retrieved in this session. If you could not confirm something, say so plainly, and say it is unconfirmed, not wrong. Say the author has a rule wrong only when a page you retrieved states something different, and quote the words that differ. Never invent a citation, section number, or URL.

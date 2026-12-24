@@ -11,7 +11,7 @@ A1. Statewide impact. The concern must be of statewide impact (SP 2, FORM). COP 
 
 A2. Practical, achievable and reasonable (SP 3, COP XI.A.2).
 
-A3. Within the mission and vision of the WCC (SP 4, COP III-IV, XI.A.2). The WCC advises the Natural Resources Board and the DNR on all matters under the NRB's jurisdiction: how to responsibly manage Wisconsin's natural resources, including natural resource policy, research, education and conservation. A resolution about how the WCC itself conducts business as an organization is rejected (EP).
+A3. Within the mission and vision of the WCC (SP 4, COP III-IV, XI.A.2). The WCC advises the Natural Resources Board and the DNR on all matters under the NRB's jurisdiction: how to responsibly manage Wisconsin's natural resources, including natural resource policy, research, education and conservation. A resolution about how the WCC itself conducts business as an organization is rejected (EP). In practice, a proposal to recognize a wild species as a state symbol has been accepted, even though the Legislature sets state symbols (RP).
 
 A4. Concise title that specifically defines the concern (SP 5, FORM, COP XI.A.3). The title states the issue and does not steer citizens to a conclusion (EP).
 
