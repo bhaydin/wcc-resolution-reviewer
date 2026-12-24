@@ -37,7 +37,18 @@ Azure Function (linked backend)
 Claude models in Microsoft Foundry (managed identity, no API keys)
 ```
 
-Each step's model is an app setting (`MODEL_GATE`, `MODEL_INTAKE`, `MODEL_FIT`, `MODEL_POSITIONS`, `MODEL_RESEARCH`, `MODEL_WRITER`), so models can be swapped in Foundry without code changes. Prompts live in [`api/prompts/`](api/prompts) as Markdown so they can be edited without touching code.
+Each step's model is an app setting (`MODEL_GATE`, `MODEL_INTAKE`, `MODEL_FIT`, `MODEL_POSITIONS`, `MODEL_RESEARCH`, `MODEL_WRITER`), so models can be swapped in Foundry without code changes. The value is `<provider>:<deployment>`, or just the deployment name for Claude. Prompts live in [`api/prompts/`](api/prompts) as Markdown so they can be edited without touching code.
+
+### Using models from other providers
+
+The steps don't know which provider they run on. They call one small interface, [`ModelAdapter`](api/src/models/types.ts), which covers two things: an answer that fits a schema, and a web search limited to given domains. Version 1 ships one adapter, for Claude ([`anthropic.ts`](api/src/models/anthropic.ts)). To add another provider:
+
+1. Write an adapter for its API in `api/src/models/`. It translates requests, answers, stop reasons and token usage. It holds no prompts or review rules. Leave out `search` if the provider can't limit searches to the given domains.
+2. Register it in [`api/src/models/index.ts`](api/src/models/index.ts).
+3. Add its models to `PRICES` in `api/src/lib/config.ts`. Unlisted models are charged against the daily limit at a high fallback price.
+4. Point one step at it, for example `MODEL_FIT=openai:<deployment>`, and run the [evals](samples/README.md) before changing the live setting.
+
+A setting that names a provider with no adapter fails before any model is called.
 
 | Folder | Contents |
 |---|---|

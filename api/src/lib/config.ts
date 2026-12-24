@@ -1,3 +1,5 @@
+import type { Usage } from "../models/types";
+
 // All tunables come from app settings so models and limits change without a redeploy of code.
 
 function num(name: string, fallback: number): number {
@@ -10,6 +12,7 @@ export const config = {
   foundryResource: process.env.FOUNDRY_RESOURCE ?? "",
   // Leave empty to use managed identity (recommended in Azure).
   foundryApiKey: process.env.FOUNDRY_API_KEY ?? "",
+  // One setting per step: "<provider>:<deployment>", or just "<deployment>" for Claude. Providers: models/index.ts.
   models: {
     gate: process.env.MODEL_GATE ?? "claude-haiku-5-5",
     intake: process.env.MODEL_INTAKE ?? "claude-haiku-5-5",
@@ -31,19 +34,32 @@ export const config = {
   tablesConnection: process.env.TABLES_CONNECTION ?? process.env.AzureWebJobsStorage ?? "",
 };
 
-// USD per 1M tokens. Keep in sync with Foundry/Marketplace pricing for the deployed models.
-// Unknown models fall back to the most expensive row so the cap errs on the safe side.
-export const PRICES: Record<string, { input: number; output: number }> = {
+interface Price {
+  input: number;
+  output: number;
+  /** Default 1.25x and 0.1x the input price, which is at or above what Claude models charge. */
+  cacheWrite?: number;
+  cacheRead?: number;
+}
+
+// USD per 1M tokens, by deployment name. Keep in sync with Foundry/Marketplace pricing for the deployed models.
+// Unknown names fall back to a high price so the cap errs on the safe side.
+export const PRICES: Record<string, Price> = {
   "claude-haiku-5-5": { input: 0.1, output: 0.5 },
   "claude-sonnet-5-6": { input: 2, output: 10 },
   "claude-sonnet-5-5": { input: 2, output: 10 },
   "claude-opus-5-5": { input: 4, output: 20 },
   "claude-opus-5-6": { input: 4, output: 20 },
 };
-const FALLBACK_PRICE = { input: 10, output: 50 };
+const FALLBACK_PRICE: Price = { input: 10, output: 50 };
 export const WEB_SEARCH_USD_PER_CALL = 0.01;
 
-export function costUsd(model: string, inputTokens: number, outputTokens: number, webSearches = 0): number {
-  const p = PRICES[model] ?? FALLBACK_PRICE;
-  return (inputTokens * p.input + outputTokens * p.output) / 1_000_000 + webSearches * WEB_SEARCH_USD_PER_CALL;
+export function costUsd(deployment: string, u: Usage): number {
+  const p = PRICES[deployment] ?? FALLBACK_PRICE;
+  const tokens =
+    u.inputTokens * p.input +
+    u.cacheWriteTokens * (p.cacheWrite ?? p.input * 1.25) +
+    u.cacheReadTokens * (p.cacheRead ?? p.input * 0.1) +
+    u.outputTokens * p.output;
+  return tokens / 1_000_000 + u.webSearches * WEB_SEARCH_USD_PER_CALL;
 }

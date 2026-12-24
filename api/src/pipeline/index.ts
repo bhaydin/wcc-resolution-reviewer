@@ -2,6 +2,7 @@ import { fit, gate, intake, priorPositions, research, writer } from "./steps";
 import type { Feedback, Gate, Intake, Positions, StepCost } from "./schemas";
 import { CheckResult, LIMITS, ResolutionInput, runChecks } from "../lib/checks";
 import { withinFiveYears } from "../lib/positions";
+import { checkModelSettings } from "../models";
 
 export interface PriorMatch {
   year: number;
@@ -28,32 +29,33 @@ export interface ReviewResult {
 /**
  * Fixed pipeline: checks -> gate -> intake -> (rubric fit || prior positions || rules research) -> writer.
  * The gate and intake must both agree the text is a resolution before any analysis runs.
- * Each step's model is set by app settings; see lib/config.ts.
+ * Each step's provider and model are set by app settings; see lib/config.ts and models/index.ts.
+ * Pass your own `costs` array to see what was spent even when this throws.
  */
-export async function reviewResolution(input: ResolutionInput): Promise<ReviewResult> {
-  const costs: StepCost[] = [];
+export async function reviewResolution(input: ResolutionInput, costs: StepCost[] = []): Promise<ReviewResult> {
+  checkModelSettings();
   const checks = runChecks(input);
 
-  const g = await gate(input);
-  if (g.cost) costs.push(g.cost);
+  const g = await gate(input, costs);
   const stop = (intakeData: Intake | null): ReviewResult => ({
-    feedback: null, checks, suggestedChecks: [], priorPositions: [], gate: g.data, intake: intakeData, notAResolution: true, costs, totalUsd: sum(costs),
+    feedback: null, checks, suggestedChecks: [], priorPositions: [], gate: g, intake: intakeData, notAResolution: true, costs, totalUsd: totalUsd(costs),
   });
-  if (g.data.decision !== "resolution") return stop(null);
+  if (g.decision !== "resolution") return stop(null);
 
-  const i = await intake(input);
-  costs.push(i.cost);
-  if (!i.data.is_resolution) return stop(i.data);
+  const i = await intake(input, costs);
+  if (!i.is_resolution) return stop(i);
 
-  const [f, p, r] = await Promise.all([fit(input, i.data, checks), priorPositions(input, i.data), research(i.data)]);
-  costs.push(f.cost, p.cost, r.cost);
-  const prior = annotate(p.data);
+  // Wait for all three even if one fails, so the cost of the others is counted.
+  const [f, p, r] = await Promise.allSettled([fit(input, i, checks, costs), priorPositions(input, i, costs), research(i, costs)]);
+  if (f.status === "rejected") throw f.reason;
+  if (p.status === "rejected") throw p.reason;
+  if (r.status === "rejected") throw r.reason;
+  const prior = annotate(p.value);
 
-  const w = await writer(input, checks, i.data, f.data, { matches: prior }, r.notes);
-  costs.push(w.cost);
+  const written = await writer(input, checks, i, f.value, { matches: prior }, r.value, costs);
 
   // A WCC position on the same issue within five years is a hard rejection rule, so enforce it in code.
-  const feedback = { ...w.data };
+  const feedback = { ...written };
   if (prior.some((m) => m.similarity === "same" && m.within_five_years)) feedback.verdict = "likely_rejected";
 
   return {
@@ -61,11 +63,11 @@ export async function reviewResolution(input: ResolutionInput): Promise<ReviewRe
     checks,
     suggestedChecks: runChecks(feedback.suggested),
     priorPositions: prior,
-    gate: g.data,
-    intake: i.data,
+    gate: g,
+    intake: i,
     notAResolution: false,
     costs,
-    totalUsd: sum(costs),
+    totalUsd: totalUsd(costs),
   };
 }
 
@@ -75,5 +77,5 @@ function annotate(p: Positions): PriorMatch[] {
     .sort((a, b) => rank(a.similarity) - rank(b.similarity) || b.year - a.year);
 }
 const rank = (s: string) => ({ same: 0, similar: 1, related: 2 })[s] ?? 3;
-const sum = (c: StepCost[]) => c.reduce((a, b) => a + b.usd, 0);
+export const totalUsd = (c: StepCost[]) => c.reduce((a, b) => a + b.usd, 0);
 export { LIMITS };

@@ -3,7 +3,8 @@ import { randomUUID } from "node:crypto";
 import { config } from "../lib/config";
 import { addSpend, spentTodayUsd, takeRateSlot } from "../lib/spend";
 import { AuditRecord, writeAudit } from "../lib/audit";
-import { reviewResolution } from "../pipeline";
+import { reviewResolution, totalUsd } from "../pipeline";
+import type { StepCost } from "../pipeline/schemas";
 import { LIMITS, ResolutionInput } from "../lib/checks";
 
 const COOKIE = "wcc_cid";
@@ -97,12 +98,17 @@ export async function review(req: HttpRequest, ctx: InvocationContext): Promise<
     return finish("rate_limited", 429, { error: "You've hit the hourly review limit. Please try again in an hour." });
   }
 
+  const costs: StepCost[] = [];
+  // Runs whether or not the review finished: tokens already used count against the daily limit either way.
+  const settle = async () => {
+    rec.totalUsd = totalUsd(costs);
+    rec.models = Object.fromEntries(costs.map((c) => [c.step, c.model]));
+    await addSpend(rec.totalUsd);
+  };
   try {
-    const result = await reviewResolution(input);
-    await addSpend(result.totalUsd);
+    const result = await reviewResolution(input, costs);
+    await settle();
     rec.gate = result.gate;
-    rec.totalUsd = result.totalUsd;
-    rec.models = Object.fromEntries(result.costs.map((c) => [c.step, c.model]));
     ctx.log(`review ${rec.requestId} usd=${result.totalUsd.toFixed(4)} steps=${JSON.stringify(result.costs)}`);
     if (result.notAResolution) {
       return finish("not_a_resolution", 200, {
@@ -120,6 +126,7 @@ export async function review(req: HttpRequest, ctx: InvocationContext): Promise<
     });
   } catch (err) {
     ctx.error("review failed", err);
+    if (rec.totalUsd === undefined) await settle().catch((e) => ctx.error("spend update failed", e));
     rec.error = String(err).slice(0, 2000);
     return finish("error", 502, { error: "The review didn't finish. Please try again in a minute." });
   }

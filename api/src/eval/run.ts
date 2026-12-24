@@ -15,6 +15,7 @@
  * - It refuses to run in CI. Run it by hand when prompts, rubric or models change.
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import type { StepCost } from "../pipeline/schemas";
 
 interface Case {
   id: string;
@@ -58,7 +59,7 @@ async function main() {
   const years = new Set(cases.map((c) => c.year));
   if (years.size !== 1) throw new Error("Run one hearing year per file.");
   process.env.HEARING_YEAR = String([...years][0]);
-  const { reviewResolution } = await import("../pipeline");
+  const { reviewResolution, totalUsd } = await import("../pipeline");
 
   let spent = 0;
   const rows: Record<string, unknown>[] = [];
@@ -68,9 +69,9 @@ async function main() {
       break;
     }
     const started = Date.now();
+    const costs: StepCost[] = [];
     try {
-      const r = await reviewResolution(c);
-      spent += r.totalUsd;
+      const r = await reviewResolution(c, costs);
       const verdict = r.notAResolution ? "not_a_resolution" : r.feedback!.verdict;
       // Agreement: non-resolutions must be gated; a real resolution must never be gated; an approved case
       // shouldn't be called likely_rejected; a rejected one shouldn't be called likely_to_advance.
@@ -84,6 +85,7 @@ async function main() {
         verdict,
         agrees,
         usd: r.totalUsd,
+        models: Object.fromEntries(costs.map((x) => [x.step, x.model])),
         seconds: (Date.now() - started) / 1000,
         gate: r.gate,
         summary: r.feedback?.summary,
@@ -94,6 +96,8 @@ async function main() {
     } catch (e) {
       rows.push({ id: c.id, outcome: c.outcome, error: String(e) });
       console.log(`ERR  ${c.id} ${String(e)}`);
+    } finally {
+      spent += totalUsd(costs);
     }
   }
   writeFileSync(out, rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
