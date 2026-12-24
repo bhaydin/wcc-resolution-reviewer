@@ -8,7 +8,8 @@ In Microsoft Foundry, create a project and deploy the models named in the app se
 
 | Step | Default deployment name | Notes |
 |---|---|---|
-| Intake | `claude-haiku-5-5` | Small and cheap |
+| Gate | `claude-haiku-5-5` | Decides only whether the text is a resolution; nothing else runs on a no |
+| Intake | `claude-haiku-5-5` | Small and cheap; same deployment as the gate |
 | Rubric fit | `claude-opus-5-5` | Strongest reasoning; Hosted on Azure |
 | Prior positions | `claude-sonnet-5-6` | Reads the positions list |
 | Research | `claude-sonnet-5-6` | Uses the web search tool |

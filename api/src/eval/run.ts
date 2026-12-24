@@ -3,7 +3,8 @@
  *
  *   node dist/src/eval/run.js <cases.jsonl> [--limit N] [--max-usd 5] [--out results.jsonl]
  *
- * Each line: {id, year, outcome: "approved"|"rejected", title, issue, question, supporting_data}.
+ * Each line: {id, year, outcome: "approved"|"rejected"|"not_resolution", title, issue, question, supporting_data}.
+ * "not_resolution" cases test the gate: they must be stopped before any analysis.
  * The real test set holds citizens' resolutions, so it lives outside this public repo.
  * Calls Foundry for real and costs money: roughly $0.20 to $0.35 per case.
  */
@@ -12,7 +13,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 interface Case {
   id: string;
   year: number;
-  outcome: "approved" | "rejected";
+  outcome: "approved" | "rejected" | "not_resolution";
   title: string;
   issue: string;
   question: string;
@@ -50,9 +51,13 @@ async function main() {
     try {
       const r = await reviewResolution(c);
       spent += r.totalUsd;
-      const verdict = r.notAResolution ? "likely_rejected" : r.feedback!.verdict;
-      // Agreement: an approved case shouldn't be called likely_rejected; a rejected one shouldn't be called likely_to_advance.
-      const agrees = c.outcome === "approved" ? verdict !== "likely_rejected" : verdict !== "likely_to_advance";
+      const verdict = r.notAResolution ? "not_a_resolution" : r.feedback!.verdict;
+      // Agreement: non-resolutions must be gated; a real resolution must never be gated; an approved case
+      // shouldn't be called likely_rejected; a rejected one shouldn't be called likely_to_advance.
+      const agrees =
+        c.outcome === "not_resolution"
+          ? verdict === "not_a_resolution"
+          : verdict !== "not_a_resolution" && (c.outcome === "approved" ? verdict !== "likely_rejected" : verdict !== "likely_to_advance");
       rows.push({
         id: c.id,
         outcome: c.outcome,
@@ -60,6 +65,7 @@ async function main() {
         agrees,
         usd: r.totalUsd,
         seconds: (Date.now() - started) / 1000,
+        gate: r.gate,
         summary: r.feedback?.summary,
         prior: r.priorPositions.filter((p) => p.similarity !== "related"),
         failedChecks: r.checks.filter((x) => !x.ok),
@@ -75,10 +81,11 @@ async function main() {
   const scored = rows.filter((r) => "verdict" in r);
   const tally = (o: string, v: string) => scored.filter((r) => r.outcome === o && r.verdict === v).length;
   console.log(`\n${scored.filter((r) => r.agrees).length}/${scored.length} agree with the review outcome, $${spent.toFixed(2)} spent`);
-  console.log("outcome   advance  needs_work  rejected");
-  for (const o of ["approved", "rejected"]) {
+  console.log("outcome          advance  needs_work  rejected  gated");
+  for (const o of ["approved", "rejected", "not_resolution"]) {
+    if (!scored.some((r) => r.outcome === o)) continue;
     console.log(
-      `${o.padEnd(9)} ${String(tally(o, "likely_to_advance")).padStart(7)}  ${String(tally(o, "needs_work")).padStart(10)}  ${String(tally(o, "likely_rejected")).padStart(8)}`,
+      `${o.padEnd(16)} ${String(tally(o, "likely_to_advance")).padStart(7)}  ${String(tally(o, "needs_work")).padStart(10)}  ${String(tally(o, "likely_rejected")).padStart(8)}  ${String(tally(o, "not_a_resolution")).padStart(5)}`,
     );
   }
   console.log(`details: ${out}`);

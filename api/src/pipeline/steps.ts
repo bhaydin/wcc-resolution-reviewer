@@ -3,7 +3,7 @@ import type Anthropic from "@anthropic-ai/sdk";
 import { foundry } from "../lib/llm";
 import { config, costUsd } from "../lib/config";
 import { prompt } from "../lib/prompts";
-import { Feedback, FeedbackSchema, Fit, FitSchema, Intake, IntakeSchema, Positions, PositionsSchema, StepCost } from "./schemas";
+import { Gate, GateSchema, Feedback, FeedbackSchema, Fit, FitSchema, Intake, IntakeSchema, Positions, PositionsSchema, StepCost } from "./schemas";
 import { CheckResult, formatForModel, ResolutionInput } from "../lib/checks";
 import { positionsForPrompt } from "../lib/positions";
 
@@ -30,6 +30,34 @@ function cost(step: string, model: string, usage: Anthropic.Usage): StepCost {
 
 function requireEndTurn(stop: string | null, step: string) {
   if (stop !== "end_turn") throw new Error(`${step} stopped early: ${stop}`);
+}
+
+/**
+ * Gate: decides only whether the text is a good-faith attempt at a citizen resolution.
+ * Nothing else runs unless this says "resolution". A refusal, schema failure or cut-off answer counts as a no; a service error is thrown.
+ */
+export async function gate(text: ResolutionInput): Promise<{ data: Gate; cost: StepCost | null }> {
+  const model = config.models.gate;
+  try {
+    const res = await foundry().messages.parse({
+      model,
+      max_tokens: 2000,
+      output_config: { effort: "low", format: zodOutputFormat(GateSchema) },
+      system: prompt("gate"),
+      messages: [{ role: "user", content: wrap(text) }],
+    });
+    const c = cost("gate", model, res.usage);
+    if (res.stop_reason !== "end_turn" || !res.parsed_output) {
+      return { data: { decision: "unsure", category: "test_or_gibberish", reason: `gate stopped: ${res.stop_reason}` }, cost: c };
+    }
+    return { data: res.parsed_output, cost: c };
+  } catch (err) {
+    // A refusal or unparseable answer is a no. A service failure is an error, not a verdict on the text.
+    if (err instanceof SyntaxError || /schema|parse|refus/i.test(String(err))) {
+      return { data: { decision: "unsure", category: "test_or_gibberish", reason: "gate gave no usable answer" }, cost: null };
+    }
+    throw err;
+  }
 }
 
 export async function intake(text: ResolutionInput): Promise<{ data: Intake; cost: StepCost }> {

@@ -47,12 +47,12 @@ $("form").addEventListener("submit", async (e) => {
       body: JSON.stringify(body),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || `Something went wrong (${res.status}).`);
+    if (!res.ok) throw new Error((data.error || `Something went wrong (${res.status}).`) + (data.requestId ? ` Reference: ${data.requestId}` : ""));
     if (data.notAResolution) {
       status.textContent = data.message;
       return;
     }
-    status.textContent = "";
+    status.textContent = data.requestId ? `Reference: ${data.requestId}` : "";
     render(data);
   } catch (err) {
     status.className = "error";

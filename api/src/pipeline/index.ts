@@ -1,5 +1,5 @@
-import { fit, intake, priorPositions, research, writer } from "./steps";
-import type { Feedback, Intake, Positions, StepCost } from "./schemas";
+import { fit, gate, intake, priorPositions, research, writer } from "./steps";
+import type { Feedback, Gate, Intake, Positions, StepCost } from "./schemas";
 import { CheckResult, LIMITS, ResolutionInput, runChecks } from "../lib/checks";
 import { withinFiveYears } from "../lib/positions";
 
@@ -18,25 +18,32 @@ export interface ReviewResult {
   checks: CheckResult[];
   suggestedChecks: CheckResult[];
   priorPositions: PriorMatch[];
-  intake: Intake;
+  gate: Gate;
+  intake: Intake | null;
   notAResolution: boolean;
   costs: StepCost[];
   totalUsd: number;
 }
 
 /**
- * Fixed pipeline: checks -> intake -> (rubric fit || prior positions || rules research) -> writer.
+ * Fixed pipeline: checks -> gate -> intake -> (rubric fit || prior positions || rules research) -> writer.
+ * The gate and intake must both agree the text is a resolution before any analysis runs.
  * Each step's model is set by app settings; see lib/config.ts.
  */
 export async function reviewResolution(input: ResolutionInput): Promise<ReviewResult> {
   const costs: StepCost[] = [];
   const checks = runChecks(input);
 
+  const g = await gate(input);
+  if (g.cost) costs.push(g.cost);
+  const stop = (intakeData: Intake | null): ReviewResult => ({
+    feedback: null, checks, suggestedChecks: [], priorPositions: [], gate: g.data, intake: intakeData, notAResolution: true, costs, totalUsd: sum(costs),
+  });
+  if (g.data.decision !== "resolution") return stop(null);
+
   const i = await intake(input);
   costs.push(i.cost);
-  if (!i.data.is_resolution) {
-    return { feedback: null, checks, suggestedChecks: [], priorPositions: [], intake: i.data, notAResolution: true, costs, totalUsd: sum(costs) };
-  }
+  if (!i.data.is_resolution) return stop(i.data);
 
   const [f, p, r] = await Promise.all([fit(input, i.data, checks), priorPositions(input, i.data), research(i.data)]);
   costs.push(f.cost, p.cost, r.cost);
@@ -54,6 +61,7 @@ export async function reviewResolution(input: ResolutionInput): Promise<ReviewRe
     checks,
     suggestedChecks: runChecks(feedback.suggested),
     priorPositions: prior,
+    gate: g.data,
     intake: i.data,
     notAResolution: false,
     costs,

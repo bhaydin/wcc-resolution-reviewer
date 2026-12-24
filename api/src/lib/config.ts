@@ -11,6 +11,7 @@ export const config = {
   // Leave empty to use managed identity (recommended in Azure).
   foundryApiKey: process.env.FOUNDRY_API_KEY ?? "",
   models: {
+    gate: process.env.MODEL_GATE ?? "claude-haiku-5-5",
     intake: process.env.MODEL_INTAKE ?? "claude-haiku-5-5",
     fit: process.env.MODEL_FIT ?? "claude-opus-5-5",
     research: process.env.MODEL_RESEARCH ?? "claude-sonnet-5-6",
@@ -24,6 +25,9 @@ export const config = {
   perIpReviewsPerHour: num("PER_IP_REVIEWS_PER_HOUR", 5),
   killSwitch: (process.env.KILL_SWITCH ?? "false").toLowerCase() === "true",
   tablesAccountUrl: process.env.TABLES_ACCOUNT_URL ?? "",
+  // Audit records of every request: blob endpoint in Azure (managed identity), connection string locally.
+  auditBlobUrl: process.env.AUDIT_BLOB_URL ?? "",
+  auditContainer: process.env.AUDIT_CONTAINER ?? "audit",
   tablesConnection: process.env.TABLES_CONNECTION ?? process.env.AzureWebJobsStorage ?? "",
 };
 

@@ -23,18 +23,21 @@ Browser (Static Web App)
    │  POST /api/review
    ▼
 Azure Function (linked backend)
+   ├─ record: request saved (input, IP, cookie id) before any model runs
    ├─ guards: kill switch, daily spend cap, per-IP hourly limit, size limit
    ├─ 0. Checks     code            form limits, Yes/No question, "whereas" wording
-   ├─ 1. Intake     small model     pulls out the facts, flags missing parts
+   ├─ G. Gate       small model     is this a resolution at all? no or unsure = stop
+   ├─ 1. Intake     small model     pulls out the facts, flags missing parts (must agree)
    ├─ 2. Rubric fit strong model    judges against the rubric             ┐
    ├─ 3. Positions  mid model       matches prior WCC positions (5 years) ├ parallel
    ├─ 4. Research   grounded model  web search on Wisconsin gov sites     ┘
-   └─ 5. Writer     mid model       feedback + four-field rewrite
+   ├─ 5. Writer     mid model       feedback + four-field rewrite
+   └─ record: response saved with the request (see docs/RECORDS.md)
    ▼
 Claude models in Microsoft Foundry (managed identity, no API keys)
 ```
 
-Each step's model is an app setting (`MODEL_INTAKE`, `MODEL_FIT`, `MODEL_POSITIONS`, `MODEL_RESEARCH`, `MODEL_WRITER`), so models can be swapped in Foundry without code changes. Prompts live in [`api/prompts/`](api/prompts) as Markdown so they can be edited without touching code.
+Each step's model is an app setting (`MODEL_GATE`, `MODEL_INTAKE`, `MODEL_FIT`, `MODEL_POSITIONS`, `MODEL_RESEARCH`, `MODEL_WRITER`), so models can be swapped in Foundry without code changes. Prompts live in [`api/prompts/`](api/prompts) as Markdown so they can be edited without touching code.
 
 | Folder | Contents |
 |---|---|

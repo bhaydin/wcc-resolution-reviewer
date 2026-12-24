@@ -18,6 +18,7 @@ param swaLocation string = 'centralus'
 param foundryResourceName string
 
 @description('Deployment names for each pipeline step, as created in the Foundry project.')
+param modelGate string = 'claude-haiku-5-5'
 param modelIntake string = 'claude-haiku-5-5'
 param modelFit string = 'claude-opus-5-5'
 param modelResearch string = 'claude-sonnet-5-6'
@@ -66,6 +67,17 @@ resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
 resource blobService 'Microsoft.Storage/storageAccounts/blobServices@2023-05-01' = {
   parent: storage
   name: 'default'
+  properties: {
+    // Audit records: keep every version and recover deletions for a year.
+    isVersioningEnabled: true
+    deleteRetentionPolicy: { enabled: true, days: 365 }
+    containerDeleteRetentionPolicy: { enabled: true, days: 365 }
+  }
+}
+
+resource auditBlob 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = {
+  parent: blobService
+  name: 'audit'
 }
 
 resource deployBlob 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = {
@@ -129,6 +141,7 @@ resource func 'Microsoft.Web/sites@2024-04-01' = {
         { name: 'AzureWebJobsStorage__accountName', value: storage.name }
         { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: insights.properties.ConnectionString }
         { name: 'FOUNDRY_RESOURCE', value: foundryResourceName }
+        { name: 'MODEL_GATE', value: modelGate }
         { name: 'MODEL_INTAKE', value: modelIntake }
         { name: 'MODEL_FIT', value: modelFit }
         { name: 'MODEL_RESEARCH', value: modelResearch }
@@ -139,6 +152,7 @@ resource func 'Microsoft.Web/sites@2024-04-01' = {
         { name: 'PER_IP_REVIEWS_PER_HOUR', value: string(perIpReviewsPerHour) }
         { name: 'KILL_SWITCH', value: 'false' }
         { name: 'TABLES_ACCOUNT_URL', value: storage.properties.primaryEndpoints.table }
+        { name: 'AUDIT_BLOB_URL', value: storage.properties.primaryEndpoints.blob }
       ]
     }
   }

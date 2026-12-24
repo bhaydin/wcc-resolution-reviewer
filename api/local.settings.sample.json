@@ -5,6 +5,7 @@
     "FUNCTIONS_WORKER_RUNTIME": "node",
     "FOUNDRY_RESOURCE": "your-foundry-resource-name",
     "FOUNDRY_API_KEY": "",
+    "MODEL_GATE": "claude-haiku-5-5",
     "MODEL_INTAKE": "claude-haiku-5-5",
     "MODEL_FIT": "claude-opus-5-5",
     "MODEL_RESEARCH": "claude-sonnet-5-6",

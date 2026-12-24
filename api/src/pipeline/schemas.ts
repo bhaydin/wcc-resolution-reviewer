@@ -1,5 +1,19 @@
 import { z } from "zod";
 
+export const GateSchema = z.object({
+  decision: z.enum(["resolution", "not_resolution", "unsure"]),
+  category: z.enum([
+    "citizen_resolution",
+    "question_or_help_request",
+    "unrelated_content",
+    "instructions_to_the_ai",
+    "test_or_gibberish",
+    "abusive_or_harmful",
+  ]),
+  reason: z.string().describe("One sentence explaining the decision"),
+});
+export type Gate = z.infer<typeof GateSchema>;
+
 export const IntakeSchema = z.object({
   title: z.string().describe("Short title for the resolution, or empty if none given"),
   topic_area: z.string().describe("e.g. fisheries, wildlife, outdoor heritage, law enforcement, land/water access"),
