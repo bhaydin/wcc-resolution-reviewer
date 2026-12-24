@@ -32,6 +32,7 @@ export const FeedbackSchema = z.object({
   strengths: z.array(z.string()),
   improvements: z.array(
     z.object({
+      priority: z.enum(["must", "should", "could"]).describe("must: required to be accepted; should: clearly improves it; could: makes it stronger"),
       issue: z.string(),
       why_it_matters: z.string(),
       how_to_fix: z.string(),

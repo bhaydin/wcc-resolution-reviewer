@@ -6,6 +6,7 @@ const LABELS = {
   needs_work: "Needs work before submitting",
   likely_rejected: "Likely to be rejected",
 };
+const PRIORITY = { must: "Must fix: ", should: "Should fix: ", could: "Could improve: " };
 const SIMILARITY = { same: "Same issue", similar: "Similar issue", related: "Related" };
 
 // Everything from the API is rendered as text, never as HTML.
@@ -89,7 +90,7 @@ function render({ feedback: fb, checks, suggestedChecks, priorPositions }) {
     r.append(card("What to improve",
       el("ol", {}, ...fb.improvements.map((i) =>
         el("li", {},
-          el("strong", { textContent: i.issue }), el("br"),
+          el("strong", { textContent: `${PRIORITY[i.priority] || ""}${i.issue}` }), el("br"),
           el("span", { textContent: `Why it matters: ${i.why_it_matters}` }), el("br"),
           el("span", { textContent: `How to fix it: ${i.how_to_fix}` }))))));
   }

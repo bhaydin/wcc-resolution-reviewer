@@ -14,7 +14,7 @@ Write for a motivated citizen, not a lawyer. Be direct and impartial, use comple
 Verdict: keep the rubric assessment's verdict unless the prior positions or the research clearly change it. If a prior position marked "same" falls within the five-year window, the verdict is likely_rejected, and the summary must say so and name the prior question.
 
 Rules:
-- improvements: the three to six changes that most raise the chance of acceptance, most important first. Each says what is wrong, why it matters to the review team or voters, and exactly how to fix it.
+- improvements: the three to eight changes that most raise the chance of acceptance, most important first, each tagged with a priority: "must" (required for the review team to accept it), "should" (clearly improves it), or "could" (makes a good resolution stronger). Each says what is wrong, why it matters to the review team or voters, and exactly how to fix it.
 - applicable_rules: only citations that appear in the research notes, with URLs from <retrieved_sources>. If the research found none, return an empty list. Never invent a citation or URL.
 - suggested: a complete improved resolution in the four parts of the online form:
   - title: at most 250 characters; names the issue without steering the reader to a conclusion

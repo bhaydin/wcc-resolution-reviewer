@@ -45,9 +45,11 @@ export function loadPositions(file = join(__dirname, "..", "..", "..", "data", c
 
 /** One line per question, oldest last, for the model's context. Stable text so it caches well. */
 export function positionsForPrompt(): string {
+  // Only positions from before the hearing year exist from the author's point of view.
   return loadPositions()
+    .filter((p) => p.year < config.hearingYear)
     .map((p) => `${p.year} | ${p.questionNo} | ${p.position} | ${p.question}`)
     .join("\n");
 }
 
-export const withinFiveYears = (year: number) => year >= config.hearingYear - 5;
+export const withinFiveYears = (year: number) => year >= config.hearingYear - 5 && year < config.hearingYear;
