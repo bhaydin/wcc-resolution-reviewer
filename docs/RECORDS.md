@@ -9,13 +9,14 @@ One JSON file per request in the storage account's `audit` container, at `YYYY/M
 | Field | What it holds |
 |---|---|
 | `requestId` | Also returned to the browser, so a user can quote it |
-| `receivedAt`, `completedAt` | UTC timestamps |
+| `receivedAt`, `startedAt`, `completedAt` | UTC timestamps: request in, review begun, response ready |
 | `ip` | The caller's IP address as forwarded by Static Web Apps |
 | `clientId`, `newClient` | A random id from the `wcc_cid` cookie (one year, first-party, HttpOnly), so repeat use by one browser shows up |
 | `userAgent`, `referer` | Browser details |
 | `input` | The four fields exactly as submitted (or the raw body, capped at 50 KB, if it wasn't valid) |
-| `status`, `httpStatus` | `reviewed`, `not_a_resolution`, `invalid_input`, `rate_limited`, `daily_cap`, `paused` or `error` |
-| `response` | Exactly what the site sent back |
+| `status`, `httpStatus` | `reviewed`, `not_a_resolution`, `invalid_input`, `rate_limited`, `daily_cap`, `paused` or `error`; `queued` or `working` while a review is under way |
+| `response` | Exactly what the site sent back. A review runs in the background, so if the user closes the page early, the response is saved but may never have been shown |
+| `resultKey` | Random secret that lets the browser that asked, and no one else, fetch the response |
 | `gate` | The gate's decision, category and one-line reason |
 | `models`, `totalUsd` | Which model ran each step and what the request cost |
 

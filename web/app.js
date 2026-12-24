@@ -30,23 +30,52 @@ for (const id of FIELDS) {
   updateCount(id);
 }
 
+const POLL_MS = 3000;
+const GIVE_UP_MS = 16 * 60 * 1000; // The API answers for good before this.
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Sends the resolution, then checks back until the review is done. Returns the final response. */
+async function runReview(body) {
+  let res = await fetch("/api/review", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  let data = await res.json().catch(() => ({}));
+  if (res.status !== 202) return { res, data };
+
+  const { statusUrl, key, requestId } = data;
+  const started = Date.now();
+  let misses = 0;
+  while (Date.now() - started < GIVE_UP_MS) {
+    await sleep(POLL_MS);
+    if (Date.now() - started > 90_000) $("status").textContent = "Still working. Some reviews take a few minutes. Keep this page open.";
+    try {
+      res = await fetch(statusUrl, { headers: { "x-review-key": key } });
+      data = await res.json();
+      misses = 0;
+    } catch {
+      // A dropped connection isn't a failed review. Keep asking unless it stays down.
+      if (++misses >= 10) throw new Error(`Lost the connection while waiting for your review. Reference: ${requestId}`);
+      continue;
+    }
+    if (res.status !== 202) return { res, data };
+  }
+  throw new Error(`The review is taking too long. Please try again later. Reference: ${requestId}`);
+}
+
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const status = $("status");
   const result = $("result");
   status.className = "";
-  status.textContent = "Reviewing. This usually takes under a minute while it checks the rubric, prior WCC positions and current rules.";
+  status.textContent = "Reviewing. This can take a minute or two while it checks the rubric, prior WCC positions and current rules. Keep this page open.";
   result.hidden = true;
   result.replaceChildren();
   $("submit").disabled = true;
   try {
     const body = Object.fromEntries(FIELDS.map((f) => [f, $(f).value]));
-    const res = await fetch("/api/review", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    const data = await res.json().catch(() => ({}));
+    const { res, data } = await runReview(body);
     if (!res.ok) throw new Error((data.error || `Something went wrong (${res.status}).`) + (data.requestId ? ` Reference: ${data.requestId}` : ""));
     if (data.notAResolution) {
       status.textContent = data.message;

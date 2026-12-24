@@ -1,14 +1,33 @@
-import { app, HttpRequest, HttpResponseInit, InvocationContext } from "@azure/functions";
+import { app, HttpRequest, HttpResponseInit, InvocationContext, output } from "@azure/functions";
 import { randomUUID } from "node:crypto";
 import { config } from "../lib/config";
 import { addSpend, spentTodayUsd, takeRateSlot } from "../lib/spend";
-import { AuditRecord, writeAudit } from "../lib/audit";
+import { AuditRecord, readAudit, writeAudit } from "../lib/audit";
 import { reviewResolution, totalUsd } from "../pipeline";
 import type { StepCost } from "../pipeline/schemas";
 import { LIMITS, ResolutionInput } from "../lib/checks";
 
+// Static Web Apps ends any API request at 45 seconds and a review can take longer, so it runs in three parts:
+//   POST /api/review             checks and records the request, queues it, answers 202 with where to look
+//   reviewWorker (queue)         runs the pipeline and saves the response in the request's record
+//   GET /api/review/{day}/{id}   answers 202 until the saved response is there, then sends exactly that
+
 const COOKIE = "wcc_cid";
 const ONE_YEAR = 60 * 60 * 24 * 365;
+const QUEUE = "reviews";
+const NO_STORE = { "Cache-Control": "no-store" };
+const DIDNT_FINISH = { error: "The review didn't finish. Please try again in a minute." };
+const PAUSED = { error: "The reviewer is paused right now. Please try again later." };
+const CAP_REACHED = { error: "Today's review capacity is used up. Please try again tomorrow." };
+
+// Longer than functionTimeout in host.json, so a record this old has no worker behind it.
+const WORKING_LIMIT_MS = 11 * 60_000;
+const QUEUED_LIMIT_MS = 15 * 60_000;
+
+export interface ReviewJob {
+  requestId: string;
+  receivedAt: string;
+}
 
 function clientIp(req: HttpRequest): string {
   // Static Web Apps forwards the caller's address in x-forwarded-for.
@@ -22,7 +41,18 @@ function clientId(req: HttpRequest): { id: string; isNew: boolean } {
   return m ? { id: m[1], isNew: false } : { id: randomUUID(), isNew: true };
 }
 
-export async function review(req: HttpRequest, ctx: InvocationContext): Promise<HttpResponseInit> {
+/** Puts the final answer in the record. Every answer goes through here so the record holds exactly what is sent back. */
+function complete(rec: AuditRecord, status: AuditRecord["status"], httpStatus: number, body: Record<string, unknown>): void {
+  rec.status = status;
+  rec.httpStatus = httpStatus;
+  rec.response = { ...body, requestId: rec.requestId };
+  rec.completedAt = new Date().toISOString();
+}
+
+const reviewQueue = output.storageQueue({ queueName: QUEUE, connection: "AzureWebJobsStorage" });
+
+/** POST /api/review: everything that can be decided without a model, then hand off to the worker. */
+export async function submit(req: HttpRequest, ctx: InvocationContext): Promise<HttpResponseInit> {
   const cid = clientId(req);
   const rec: AuditRecord = {
     requestId: randomUUID(),
@@ -37,22 +67,19 @@ export async function review(req: HttpRequest, ctx: InvocationContext): Promise<
   };
 
   const headers = {
+    ...NO_STORE,
     "Set-Cookie": `${COOKIE}=${cid.id}; Path=/; Max-Age=${ONE_YEAR}; Secure; HttpOnly; SameSite=Strict`,
   };
+  const unavailable = { status: 503, jsonBody: { error: "The reviewer is unavailable right now. Please try again later." }, headers };
 
-  // Every answer goes through here so the record holds exactly what was sent back.
   const finish = async (status: AuditRecord["status"], httpStatus: number, body: Record<string, unknown>): Promise<HttpResponseInit> => {
-    const jsonBody = { ...body, requestId: rec.requestId };
-    rec.status = status;
-    rec.httpStatus = httpStatus;
-    rec.response = jsonBody;
-    rec.completedAt = new Date().toISOString();
+    complete(rec, status, httpStatus, body);
     try {
       await writeAudit(rec);
     } catch (err) {
       ctx.error(`audit write failed for ${rec.requestId}`, err);
     }
-    return { status: httpStatus, jsonBody, headers };
+    return { status: httpStatus, jsonBody: rec.response, headers };
   };
 
   // Keep the raw body (capped) so the record shows what was actually sent, even if it isn't valid.
@@ -78,10 +105,10 @@ export async function review(req: HttpRequest, ctx: InvocationContext): Promise<
     await writeAudit(rec);
   } catch (err) {
     ctx.error("audit write failed; refusing to review", err);
-    return { status: 503, jsonBody: { error: "The reviewer is unavailable right now. Please try again later." }, headers };
+    return unavailable;
   }
 
-  if (config.killSwitch) return finish("paused", 503, { error: "The reviewer is paused right now. Please try again later." });
+  if (config.killSwitch) return finish("paused", 503, PAUSED);
   if (!input.title || !input.issue || !input.question) {
     return finish("invalid_input", 400, { error: "Fill in the title, the issue and the proposed question. Supporting data is optional." });
   }
@@ -91,45 +118,121 @@ export async function review(req: HttpRequest, ctx: InvocationContext): Promise<
   const ceiling = 2 * (LIMITS.title + LIMITS.issue + LIMITS.question + LIMITS.supporting_data);
   if (total > ceiling) return finish("invalid_input", 413, { error: "That's far longer than the form allows. Trim it closer to the limits and try again." });
 
-  if ((await spentTodayUsd()) >= config.dailySpendLimitUsd) {
-    return finish("daily_cap", 503, { error: "Today's review capacity is used up. Please try again tomorrow." });
-  }
+  if ((await spentTodayUsd()) >= config.dailySpendLimitUsd) return finish("daily_cap", 503, CAP_REACHED);
   if (!(await takeRateSlot(rec.ip))) {
     return finish("rate_limited", 429, { error: "You've hit the hourly review limit. Please try again in an hour." });
   }
 
-  const costs: StepCost[] = [];
-  // Runs whether or not the review finished: tokens already used count against the daily limit either way.
-  const settle = async () => {
-    rec.totalUsd = totalUsd(costs);
-    rec.models = Object.fromEntries(costs.map((c) => [c.step, c.model]));
-    await addSpend(rec.totalUsd);
-  };
+  rec.status = "queued";
+  rec.resultKey = randomUUID();
   try {
-    const result = await reviewResolution(input, costs);
-    await settle();
+    await writeAudit(rec);
+  } catch (err) {
+    ctx.error(`could not queue ${rec.requestId}`, err);
+    return unavailable;
+  }
+  const job: ReviewJob = { requestId: rec.requestId, receivedAt: rec.receivedAt };
+  ctx.extraOutputs.set(reviewQueue, job);
+  return {
+    status: 202,
+    jsonBody: {
+      working: true,
+      requestId: rec.requestId,
+      statusUrl: `/api/review/${rec.receivedAt.slice(0, 10)}/${rec.requestId}`,
+      key: rec.resultKey,
+    },
+    headers,
+  };
+}
+
+/** Runs one queued review. Spends at most once per request, even if the queue delivers the message again. */
+export async function work(message: unknown, ctx: InvocationContext): Promise<void> {
+  const job = message as ReviewJob;
+  const rec = await readAudit(job);
+  if (!rec) {
+    ctx.error(`no record for queued review ${job.requestId}`);
+    return;
+  }
+  if (rec.status === "working") {
+    // Delivered again, so the first attempt died partway. Its tokens are spent; don't spend them twice.
+    rec.error = "The worker stopped before finishing.";
+    complete(rec, "error", 502, DIDNT_FINISH);
+    return writeAudit(rec);
+  }
+  if (rec.status !== "queued") return;
+
+  // Look again: the switch may have been thrown, or the cap reached, while this waited in the queue.
+  if (config.killSwitch) {
+    complete(rec, "paused", 503, PAUSED);
+    return writeAudit(rec);
+  }
+  if ((await spentTodayUsd()) >= config.dailySpendLimitUsd) {
+    complete(rec, "daily_cap", 503, CAP_REACHED);
+    return writeAudit(rec);
+  }
+
+  rec.status = "working";
+  rec.startedAt = new Date().toISOString();
+  await writeAudit(rec);
+
+  const costs: StepCost[] = [];
+  try {
+    const result = await reviewResolution(rec.input as ResolutionInput, costs);
     rec.gate = result.gate;
-    ctx.log(`review ${rec.requestId} usd=${result.totalUsd.toFixed(4)} steps=${JSON.stringify(result.costs)}`);
     if (result.notAResolution) {
-      return finish("not_a_resolution", 200, {
+      complete(rec, "not_a_resolution", 200, {
         notAResolution: true,
         message:
           "This doesn't look like a citizen resolution, so it wasn't reviewed. Paste the title, issue and Yes or No question you plan to submit on the WCC form.",
       });
+    } else {
+      // Costs stay in the logs and the audit record; the public response carries only the feedback.
+      complete(rec, "reviewed", 200, {
+        feedback: result.feedback,
+        checks: result.checks,
+        suggestedChecks: result.suggestedChecks,
+        priorPositions: result.priorPositions,
+      });
     }
-    // Costs stay in the logs and the audit record; the public response carries only the feedback.
-    return finish("reviewed", 200, {
-      feedback: result.feedback,
-      checks: result.checks,
-      suggestedChecks: result.suggestedChecks,
-      priorPositions: result.priorPositions,
-    });
   } catch (err) {
     ctx.error("review failed", err);
-    if (rec.totalUsd === undefined) await settle().catch((e) => ctx.error("spend update failed", e));
     rec.error = String(err).slice(0, 2000);
-    return finish("error", 502, { error: "The review didn't finish. Please try again in a minute." });
+    complete(rec, "error", 502, DIDNT_FINISH);
   }
+
+  // Counts whether or not the review finished: tokens already used go against the daily limit either way.
+  rec.totalUsd = totalUsd(costs);
+  rec.models = Object.fromEntries(costs.map((c) => [c.step, c.model]));
+  await addSpend(rec.totalUsd).catch((e) => ctx.error("spend update failed", e));
+  ctx.log(`review ${rec.requestId} status=${rec.status} usd=${rec.totalUsd.toFixed(4)} steps=${JSON.stringify(costs)}`);
+  await writeAudit(rec);
 }
 
-app.http("review", { methods: ["POST"], authLevel: "anonymous", route: "review", handler: review });
+/** GET /api/review/{day}/{id}: the saved response once there is one. */
+export async function status(req: HttpRequest, ctx: InvocationContext): Promise<HttpResponseInit> {
+  const { day, id } = req.params;
+  const notFound = { status: 404, jsonBody: { error: "That review wasn't found." }, headers: NO_STORE };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day ?? "") || !/^[0-9a-f-]{36}$/.test(id ?? "")) return notFound;
+
+  const rec = await readAudit({ requestId: id, receivedAt: day });
+  if (!rec?.resultKey || req.headers.get("x-review-key") !== rec.resultKey) return notFound;
+
+  if (rec.status === "queued" || rec.status === "working") {
+    if (!isStale(rec, Date.now())) return { status: 202, jsonBody: { working: true, requestId: rec.requestId }, headers: NO_STORE };
+    rec.error = `Gave up waiting while ${rec.status}.`;
+    complete(rec, "error", 502, DIDNT_FINISH);
+    await writeAudit(rec);
+    ctx.error(`review ${rec.requestId}: ${rec.error}`);
+  }
+  return { status: rec.httpStatus, jsonBody: rec.response, headers: NO_STORE };
+}
+
+export function isStale(rec: Pick<AuditRecord, "status" | "receivedAt" | "startedAt">, now: number): boolean {
+  return rec.status === "working"
+    ? now - Date.parse(rec.startedAt ?? rec.receivedAt) > WORKING_LIMIT_MS
+    : now - Date.parse(rec.receivedAt) > QUEUED_LIMIT_MS;
+}
+
+app.http("review", { methods: ["POST"], authLevel: "anonymous", route: "review", extraOutputs: [reviewQueue], handler: submit });
+app.http("reviewStatus", { methods: ["GET"], authLevel: "anonymous", route: "review/{day}/{id}", handler: status });
+app.storageQueue("reviewWorker", { queueName: QUEUE, connection: "AzureWebJobsStorage", handler: work });

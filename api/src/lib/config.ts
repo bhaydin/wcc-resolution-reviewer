@@ -42,7 +42,8 @@ interface Price {
   cacheRead?: number;
 }
 
-// USD per 1M tokens, by deployment name. Keep in sync with Foundry/Marketplace pricing for the deployed models.
+// USD per 1M tokens, by deployment name. These are Global Standard prices; US Data Zone deployments cost 10% more.
+// Keep in sync with Foundry/Marketplace pricing for the deployed models.
 // Unknown names fall back to a high price so the cap errs on the safe side.
 export const PRICES: Record<string, Price> = {
   "claude-haiku-5-5": { input: 0.1, output: 0.5 },

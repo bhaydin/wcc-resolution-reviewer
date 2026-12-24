@@ -1,5 +1,5 @@
 // Citizen Resolution Reviewer: Static Web App + linked Function App (Flex Consumption)
-// + storage for spend/rate counters + App Insights + resource-group budget.
+// + storage for audit records, the review queue and spend/rate counters + App Insights + resource-group budget.
 // The Foundry project and model deployments are created separately; pass the resource name in.
 
 targetScope = 'resourceGroup'
@@ -96,6 +96,17 @@ resource deployBlob 'Microsoft.Storage/storageAccounts/blobServices/containers@2
   name: deployContainer
 }
 
+resource queueService 'Microsoft.Storage/storageAccounts/queueServices@2023-05-01' = {
+  parent: storage
+  name: 'default'
+}
+
+// Reviews wait here for the background worker; Static Web Apps ends any API request at 45 seconds.
+resource reviewQueue 'Microsoft.Storage/storageAccounts/queueServices/queues@2023-05-01' = {
+  parent: queueService
+  name: 'reviews'
+}
+
 resource logs 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
   name: '${namePrefix}-logs-${suffix}'
   location: location
@@ -148,7 +159,7 @@ resource func 'Microsoft.Web/sites@2024-04-01' = {
         maximumInstanceCount: maxFunctionInstances
         instanceMemoryMB: 2048
       }
-      runtime: { name: 'node', version: '20' }
+      runtime: { name: 'node', version: '24' }
     }
     siteConfig: {
       minTlsVersion: '1.2'
@@ -173,7 +184,7 @@ resource func 'Microsoft.Web/sites@2024-04-01' = {
   }
 }
 
-// Function identity -> storage (host, deployment package, spend/rate tables).
+// Function identity -> storage (host, deployment package, audit records, review queue, spend/rate tables).
 var roles = {
   blobDataOwner: 'b7e6dc6d-f1e8-4753-8033-0f276bb0955b'
   tableDataContributor: '0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3'

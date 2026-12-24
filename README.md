@@ -20,11 +20,12 @@ An author fills in the same four fields as the 2027 online submittal form (title
 
 ```
 Browser (Static Web App)
-   │  POST /api/review
+   │  POST /api/review, then GET /api/review/{day}/{id} until it's done
    ▼
-Azure Function (linked backend)
+Azure Functions (linked backend)
    ├─ record: request saved (input, IP, cookie id) before any model runs
    ├─ guards: kill switch, daily spend cap, per-IP hourly limit, size limit
+   ├─ queue: the review runs in the background, since Static Web Apps ends any request at 45 seconds
    ├─ 0. Checks     code            form limits, Yes/No question, "whereas" wording
    ├─ G. Gate       small model     is this a resolution at all? no or unsure = stop
    ├─ 1. Intake     small model     pulls out the facts, flags missing parts (must agree)
@@ -32,7 +33,7 @@ Azure Function (linked backend)
    ├─ 3. Positions  mid model       matches prior WCC positions (5 years) ├ parallel
    ├─ 4. Research   grounded model  web search on Wisconsin gov sites     ┘
    ├─ 5. Writer     mid model       feedback + four-field rewrite
-   └─ record: response saved with the request (see docs/RECORDS.md)
+   └─ record: response saved with the request, then sent to the browser (see docs/RECORDS.md)
    ▼
 Claude models in Microsoft Foundry (managed identity, no API keys)
 ```
@@ -69,7 +70,7 @@ Azure budgets alert but do not stop spending, so the hard cap lives in the app. 
 
 ## Run locally
 
-Requires Node 20, Azure Functions Core Tools v4 and Azurite.
+Requires Node 24, Azure Functions Core Tools v4 and Azurite.
 
 ```bash
 cd api

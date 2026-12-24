@@ -9,10 +9,15 @@ import { config } from "./config";
  * One JSON blob per request at audit/YYYY/MM/DD/<requestId>.json. The record is written
  * before any model runs and rewritten with the outcome at the end, so a crash still leaves
  * the input on file. Storage versioning (see infra) keeps earlier writes.
+ *
+ * The record is also how a review gets from the background worker to the browser: the worker
+ * saves the response here and the status endpoint sends that same response back.
  */
 export interface AuditRecord {
   requestId: string;
   receivedAt: string;
+  /** When the background worker picked the review up. */
+  startedAt?: string;
   completedAt?: string;
   ip: string;
   clientId: string;
@@ -22,6 +27,8 @@ export interface AuditRecord {
   input: unknown;
   status:
     | "started"
+    | "queued"
+    | "working"
     | "paused"
     | "invalid_input"
     | "daily_cap"
@@ -32,6 +39,8 @@ export interface AuditRecord {
   httpStatus?: number;
   /** Exactly what the site sent back to the browser. */
   response?: unknown;
+  /** Random secret given only to the browser that asked, so a quoted requestId can't open the review. */
+  resultKey?: string;
   gate?: unknown;
   models?: Record<string, string>;
   totalUsd?: number;
@@ -68,4 +77,15 @@ export async function writeAudit(r: AuditRecord): Promise<void> {
     blobHTTPHeaders: { blobContentType: "application/json" },
     metadata: { status: r.status, clientid: r.clientId },
   });
+}
+
+/** The saved record, or null if there isn't one. */
+export async function readAudit(r: Pick<AuditRecord, "requestId" | "receivedAt">): Promise<AuditRecord | null> {
+  try {
+    const buf = await client().getBlockBlobClient(auditPath(r)).downloadToBuffer();
+    return JSON.parse(buf.toString("utf8")) as AuditRecord;
+  } catch (err) {
+    if ((err as { statusCode?: number }).statusCode === 404) return null;
+    throw err;
+  }
 }

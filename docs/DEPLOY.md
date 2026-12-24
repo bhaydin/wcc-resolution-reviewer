@@ -17,6 +17,8 @@ In Microsoft Foundry, create a project and deploy the models named in the app se
 
 Set a low tokens-per-minute limit on each deployment.
 
+**Global or US Data Zone.** Global Standard can process a request in any Azure region. Data Zone Standard (US) keeps processing in the US and costs 10% more. Either works with the app.
+
 ## 2. Infrastructure
 
 The subscription's tag policies expect these tags on the resource group: `Client`, `PrimaryOwner`, `ExpectedDeleteDate`, `CreatedDate` and `ExpectedEndDate`. Values are free text. On resources, `Client`, `PrimaryOwner` and `ExpectedDeleteDate` must not be empty and should match the group's, so the template copies those three from the group. To see the current rules:
