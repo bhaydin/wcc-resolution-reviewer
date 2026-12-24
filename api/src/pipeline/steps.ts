@@ -2,6 +2,7 @@ import { config, costUsd } from "../lib/config";
 import { decisionPrompt, prompt } from "../lib/prompts";
 import { Effort, modelFor, Outcome, Step, SystemBlock, Usage } from "../models";
 import { Gate, GateSchema, Feedback, FeedbackSchema, Fit, FitSchema, Intake, IntakeSchema, Positions, PositionsSchema, PriorMatch, StepCost, Verdict } from "./schemas";
+import { withEffects } from "./verdict";
 import { CheckResult, formatForModel, ResolutionInput } from "../lib/checks";
 import { closestCountyResolutions, countyForPrompt } from "../lib/county";
 import { positionsForPrompt } from "../lib/positions";
@@ -93,8 +94,8 @@ export function intake(text: ResolutionInput, costs: StepCost[]): Promise<Intake
   });
 }
 
-export function fit(text: ResolutionInput, facts: Intake, checks: CheckResult[], costs: StepCost[]): Promise<Fit> {
-  return askOrThrow("fit", costs, {
+export async function fit(text: ResolutionInput, facts: Intake, checks: CheckResult[], costs: StepCost[]): Promise<Fit> {
+  const found = await askOrThrow("fit", costs, {
     schema: FitSchema,
     effort: "high",
     maxTokens: 16000,
@@ -102,6 +103,7 @@ export function fit(text: ResolutionInput, facts: Intake, checks: CheckResult[],
     system: [{ text: prompt("fit") }, { text: block("rubric", prompt("rubric")), cache: true }],
     user: [wrap(text), checksBlock(checks), block("intake", facts)].join("\n\n"),
   });
+  return withEffects(found);
 }
 
 /** Prior-position check against the versioned WCC positions list and earlier county resolutions. */

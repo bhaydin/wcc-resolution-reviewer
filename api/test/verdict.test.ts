@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { runChecks } from "../src/lib/checks";
 import type { Feedback, Fit, PriorMatch } from "../src/pipeline/schemas";
-import { settle, startingVerdict } from "../src/pipeline/verdict";
+import { settle, startingVerdict, withEffects } from "../src/pipeline/verdict";
 
 const draft = { title: "Panfish limit", issue: "x".repeat(200), question: "Would you support a limit?", supporting_data: "" };
 const ok = runChecks(draft);
@@ -15,6 +15,12 @@ test("a resolution with nothing to send back is likely to advance", () => {
   assert.equal(startingVerdict(fit(), ok, []), "likely_to_advance");
   assert.equal(startingVerdict(fit({ effect: "send_back", kind: "unclear_change", explanation: "" }), ok, []), "needs_work");
   assert.equal(startingVerdict(fit({ effect: "send_back", kind: "unclear_change", explanation: "" }, { effect: "reject", kind: "out_of_scope", explanation: "" }), ok, []), "likely_rejected");
+});
+
+test("the kind of problem decides whether it rejects, whatever the model says", () => {
+  const checked = withEffects(fit({ effect: "reject", kind: "wrong_about_current_rule", explanation: "" }));
+  assert.equal(startingVerdict(checked, ok, []), "needs_work");
+  assert.equal(startingVerdict(withEffects(fit({ effect: "send_back", kind: "out_of_scope", explanation: "" })), ok, []), "likely_rejected");
 });
 
 test("a draft over a form limit needs work, however good it is", () => {
