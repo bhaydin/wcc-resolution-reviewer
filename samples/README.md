@@ -30,6 +30,8 @@ FOUNDRY_RESOURCE=... node dist/src/eval/run.js /path/to/cases.jsonl --max-usd 20
 - `--max-usd` (default $3) is a hard cap. The run stops before a case that could pass it.
 - `--sample N` takes N cases spread across the outcomes, for a cheap check after a small prompt edit.
 - `--only fit` runs just the gate, intake and rubric steps, about $0.06 a case. `--only prior` runs the prior-positions step instead of the rubric, and `--only fit,prior` runs both. Use these after a change to one prompt.
+- `--only gate` runs just the gate, for well under a cent a case. Try it on `gate-cases.jsonl` before changing the gate's model.
+- `--models fit=xai:grok-4.7,gate=microsoft:Decision-1.1` tries other models for that run without touching any setting. `all=` sets every step.
 - `--ids a,b` picks cases by id.
 - It refuses to run when `CI` is set, and no workflow runs it.
 

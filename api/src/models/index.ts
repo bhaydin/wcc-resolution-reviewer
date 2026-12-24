@@ -1,15 +1,23 @@
 import { config } from "../lib/config";
 import { anthropicAdapter } from "./anthropic";
+import { decisionAdapter } from "./decision";
+import { mistralAdapter } from "./mistral";
+import { responsesAdapter } from "./responses";
 import type { ModelAdapter, Step } from "./types";
 
 export * from "./types";
 
 /**
- * Provider name -> adapter. To add a provider: write an adapter for ModelAdapter, register it here, add its
- * models to PRICES in lib/config.ts, then point a step at it with MODEL_<STEP>=<provider>:<deployment>.
+ * Provider name -> adapter. Every one of them calls Microsoft Foundry. To add a provider: write an adapter for
+ * ModelAdapter, register it here, add its models to PRICES in lib/config.ts, then point a step at it with
+ * MODEL_<STEP>=<provider>:<deployment>.
  */
 const adapters: Record<string, ModelAdapter> = {
   anthropic: anthropicAdapter,
+  openai: responsesAdapter({ cacheBreakpoints: true, webSearch: true }),
+  xai: responsesAdapter({ cacheBreakpoints: false, webSearch: false }),
+  mistral: mistralAdapter,
+  microsoft: decisionAdapter,
 };
 
 export interface ModelRef {
@@ -29,7 +37,11 @@ export function modelFor(step: Step): ModelRef & { adapter: ModelAdapter } {
   const ref = parseModelRef(config.models[step]);
   const adapter = Object.hasOwn(adapters, ref.provider) ? adapters[ref.provider] : undefined;
   if (!adapter) throw new Error(`No adapter for provider "${ref.provider}" (step ${step}). Available: ${Object.keys(adapters).join(", ")}`);
-  if (step === "research" && !adapter.search) throw new Error(`Provider "${ref.provider}" has no web search, which the research step needs`);
+  if (step === "research") {
+    if (!adapter.search) throw new Error(`Provider "${ref.provider}" has no web search, which the research step needs`);
+  } else if (!adapter.structured && !(step === "gate" && adapter.decide)) {
+    throw new Error(`Provider "${ref.provider}" can't write the answer the ${step} step needs`);
+  }
   return { ...ref, adapter };
 }
 

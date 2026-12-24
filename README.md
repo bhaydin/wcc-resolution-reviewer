@@ -44,16 +44,27 @@ Claude models in Microsoft Foundry (managed identity, no API keys)
 
 Each step's model is an app setting (`MODEL_GATE`, `MODEL_INTAKE`, `MODEL_FIT`, `MODEL_POSITIONS`, `MODEL_RESEARCH`, `MODEL_WRITER`), so models can be swapped in Foundry without code changes. The value is `<provider>:<deployment>`, or just the deployment name for Claude. Prompts live in [`api/prompts/`](api/prompts) as Markdown so they can be edited without touching code.
 
-### Using models from other providers
+### Using other models
 
-The steps don't know which provider they run on. They call one small interface, [`ModelAdapter`](api/src/models/types.ts), which covers two things: an answer that fits a schema, and a web search limited to given domains. Version 1 ships one adapter, for Claude ([`anthropic.ts`](api/src/models/anthropic.ts)). To add another provider:
+Every model call goes to one Microsoft Foundry resource, whoever made the model. The steps don't know which model they run on. They call one small interface, [`ModelAdapter`](api/src/models/types.ts), and each adapter covers one Foundry API:
 
-1. Write an adapter for its API in `api/src/models/`. It translates requests, answers, stop reasons and token usage. It holds no prompts or review rules. Leave out `search` if the provider can't limit searches to the given domains.
-2. Register it in [`api/src/models/index.ts`](api/src/models/index.ts).
-3. Add its models to `PRICES` in `api/src/lib/config.ts`. Unlisted models are charged against the daily limit at a high fallback price.
-4. Point one step at it, for example `MODEL_FIT=openai:<deployment>`, and run the [evals](samples/README.md) before changing the live setting.
+| Setting | Models | Can run |
+|---|---|---|
+| `<deployment>` | Claude | every step |
+| `openai:<deployment>` | GPT-5.6 and later | every step |
+| `xai:<deployment>` | Grok | every step but research |
+| `mistral:<deployment>` | Mistral | every step but research |
+| `microsoft:<deployment>` | Microsoft's decision models | the gate |
 
-A setting that names a provider with no adapter fails before any model is called.
+Research needs a web search that can be limited to Wisconsin government sites. In Foundry, only Claude and GPT have one. A decision model picks a category and says how sure it is, but writes nothing, so it can only be the gate. It passes a draft at 90% sure or more (`GATE_MIN_PROBABILITY`), and the intake step must still agree.
+
+**The live site runs on Claude.** The other adapters are there so the [evals](samples/README.md) can compare models. To change a step's model:
+
+1. Deploy the model in Foundry. For the live site, use a US Data Zone deployment named `<model>-us`, so the 10% surcharge is counted.
+2. Check that the model is in `PRICES` in `api/src/lib/config.ts`. Unlisted models count against the daily limit at a high fallback price.
+3. Run the evals with `--models <step>=<provider>:<deployment>`, then change the step's app setting.
+
+A setting that names an unknown provider, or a model that can't do the step's job, fails before any model is called. To add another provider, write an adapter in `api/src/models/` that translates requests, answers, stop reasons and token usage, with no prompts or review rules in it, and register it in [`index.ts`](api/src/models/index.ts).
 
 | Folder | Contents |
 |---|---|

@@ -1,5 +1,5 @@
-import { costUsd } from "../lib/config";
-import { prompt } from "../lib/prompts";
+import { config, costUsd } from "../lib/config";
+import { decisionPrompt, prompt } from "../lib/prompts";
 import { Effort, modelFor, Outcome, Step, SystemBlock, Usage } from "../models";
 import { Gate, GateSchema, Feedback, FeedbackSchema, Fit, FitSchema, Intake, IntakeSchema, Positions, PositionsSchema, PriorMatch, StepCost, Verdict } from "./schemas";
 import { CheckResult, formatForModel, ResolutionInput } from "../lib/checks";
@@ -40,7 +40,7 @@ interface StructuredStep<T> {
 
 async function ask<T>(step: Step, costs: StepCost[], s: StructuredStep<T>): Promise<{ outcome: Outcome; data: T | null }> {
   const { adapter, deployment } = modelFor(step);
-  const res = await adapter.structured({ deployment, ...s });
+  const res = await adapter.structured!({ deployment, ...s });
   if (res.usage) addCost(costs, step, deployment, res.usage);
   return res;
 }
@@ -57,6 +57,7 @@ async function askOrThrow<T>(step: Step, costs: StepCost[], s: StructuredStep<T>
  * a service error is thrown, because it says nothing about the text.
  */
 export async function gate(text: ResolutionInput, costs: StepCost[]): Promise<Gate> {
+  if (!modelFor("gate").adapter.structured) return gateByDecision(text, costs);
   const { outcome, data } = await ask("gate", costs, {
     schema: GateSchema,
     effort: "low",
@@ -66,6 +67,20 @@ export async function gate(text: ResolutionInput, costs: StepCost[]): Promise<Ga
   });
   if (outcome === "complete" && data) return data;
   return { decision: "unsure", category: "test_or_gibberish", reason: `gate gave no usable answer: ${outcome}` };
+}
+
+/** The gate on a decision model, which picks a category and says how sure it is, but gives no reason. */
+async function gateByDecision(text: ResolutionInput, costs: StepCost[]): Promise<Gate> {
+  const { adapter, deployment } = modelFor("gate");
+  const res = await adapter.decide!({ deployment, state: wrap(text), ...decisionPrompt("gate-decision") });
+  if (res.usage) addCost(costs, "gate", deployment, res.usage);
+  const category = GateSchema.shape.category.safeParse(res.choice).data;
+  const sure = res.probabilities.citizen_resolution ?? 0;
+  const reason = `${deployment} chose ${res.choice ?? `nothing (${res.outcome})`}; ${Math.round(sure * 100)}% likely a citizen resolution`;
+  // "cannot_tell" isn't a category, so it lands here with a missing answer.
+  if (!category) return { decision: "unsure", category: "test_or_gibberish", reason };
+  if (category !== "citizen_resolution") return { decision: "not_resolution", category, reason };
+  return { decision: sure >= config.gateMinProbability ? "resolution" : "unsure", category, reason };
 }
 
 export function intake(text: ResolutionInput, costs: StepCost[]): Promise<Intake> {

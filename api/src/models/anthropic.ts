@@ -1,8 +1,9 @@
 import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
 import type Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
-import { DefaultAzureCredential, getBearerTokenProvider } from "@azure/identity";
 import { config } from "../lib/config";
+import { parseAnswer } from "./answer";
+import { FOUNDRY_SCOPE, tokenProvider } from "./foundry";
 import type { ModelAdapter, Outcome, SearchRequest, SearchResult, StructuredRequest, StructuredResult, SystemBlock, Usage } from "./types";
 
 let client: AnthropicFoundry | undefined;
@@ -13,10 +14,7 @@ function foundry(): AnthropicFoundry {
   if (!config.foundryResource) throw new Error("FOUNDRY_RESOURCE is not set");
   client = config.foundryApiKey
     ? new AnthropicFoundry({ apiKey: config.foundryApiKey, resource: config.foundryResource })
-    : new AnthropicFoundry({
-        azureADTokenProvider: getBearerTokenProvider(new DefaultAzureCredential(), "https://ai.azure.com/.default"),
-        resource: config.foundryResource,
-      });
+    : new AnthropicFoundry({ azureADTokenProvider: tokenProvider(FOUNDRY_SCOPE), resource: config.foundryResource });
   return client;
 }
 
@@ -99,13 +97,3 @@ export const anthropicAdapter: ModelAdapter = {
     return { outcome, text: text.join("\n"), sources: [...sources].map(([url, title]) => ({ url, title })), usage };
   },
 };
-
-/** Shared by adapters: checks the model's JSON against the step's schema. */
-export function parseAnswer<T>(text: string, schema: StructuredRequest<T>["schema"]): { outcome: Outcome; data: T | null } {
-  try {
-    const parsed = schema.safeParse(JSON.parse(text));
-    return parsed.success ? { outcome: "complete", data: parsed.data } : { outcome: "invalid", data: null };
-  } catch {
-    return { outcome: "invalid", data: null };
-  }
-}

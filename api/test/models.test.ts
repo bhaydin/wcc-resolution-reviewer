@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { z } from "zod";
 import { config, costUsd } from "../src/lib/config";
 import { ModelAdapter, modelFor, parseModelRef, registerAdapter, StructuredRequest } from "../src/models";
-import { parseAnswer, toOutcome } from "../src/models/anthropic";
+import { parseAnswer } from "../src/models/answer";
+import { toOutcome } from "../src/models/anthropic";
 import { annotate, reviewResolution } from "../src/pipeline";
 import type { StepCost } from "../src/pipeline/schemas";
 

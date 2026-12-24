@@ -1,7 +1,7 @@
 /**
  * Scores the reviewer against resolutions with known review outcomes.
  *
- *   node dist/src/eval/run.js <cases.jsonl> [--ids a,b] [--sample N] [--limit N] [--max-usd 3] [--out results.jsonl] [--only fit,prior] [--yes]
+ *   node dist/src/eval/run.js <cases.jsonl> [--ids a,b] [--sample N] [--limit N] [--max-usd 3] [--out results.jsonl] [--only gate|fit,prior] [--models fit=xai:grok-4.7] [--yes]
  *
  * Each line: {id, year, outcome: "approved"|"rejected"|"not_resolution", title, issue, question, supporting_data}.
  * "not_resolution" cases test the gate: they must be stopped before any analysis.
@@ -11,9 +11,12 @@
  * Cost guards, so evals don't run casually:
  * - Without --yes it only prints the plan and the worst-case cost, and calls nothing.
  * - --ids picks cases by id. --sample N picks N cases spread evenly across the outcomes, for a cheap smoke run.
+ * - --only gate runs just the gate, for a small fraction of a cent.
  * - --only fit runs just the gate, intake and rubric steps. --only prior swaps the rubric for the prior-positions step.
  *   --only fit,prior runs both. The verdict is then the one the writer would start from, before any research.
  * - --max-usd (default 3) is a hard cap: the run stops before a case that could pass it.
+ * - --models tries other models without touching any setting: --models fit=openai:gpt-5.6-terra,gate=microsoft:Decision-1.1.
+ *   "all" sets every step, and a step named after it overrides that.
  * - It refuses to run in CI. Run it by hand when prompts, rubric or models change.
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -36,15 +39,17 @@ function arg(name: string, fallback?: string) {
 }
 
 const ONLY = arg("--only")?.split(",");
+const GATE_ONLY = ONLY?.join() === "gate";
 // Full review: the highest seen so far is $0.73. Prior: about 35K uncached tokens in, plus the 8K output limit.
-// Fit: about 7K uncached tokens in, plus the 16K output limit.
-const WORST_CASE_USD_PER_CASE = ONLY ? (ONLY.includes("fit") ? 0.4 : 0) + (ONLY.includes("prior") ? 0.2 : 0) : 0.75;
+// Fit: about 7K uncached tokens in, plus the 16K output limit. Gate: the longest draft in, plus the 2K output limit.
+const WORST_CASE_USD_PER_CASE = GATE_ONLY ? 0.04 : ONLY ? (ONLY.includes("fit") ? 0.4 : 0) + (ONLY.includes("prior") ? 0.2 : 0) : 0.75;
 
 async function main() {
   const file = process.argv[2];
-  if (!file) throw new Error("usage: node dist/src/eval/run.js <cases.jsonl> [--ids a,b] [--sample N] [--limit N] [--max-usd 3] [--out file] [--only fit,prior] [--yes]");
-  if (ONLY?.some((p) => p !== "fit" && p !== "prior")) throw new Error("--only takes fit, prior, or fit,prior");
+  if (!file) throw new Error("usage: node dist/src/eval/run.js <cases.jsonl> [--ids a,b] [--sample N] [--limit N] [--max-usd 3] [--out file] [--only gate|fit,prior] [--models step=provider:deployment,...] [--yes]");
+  if (ONLY && !GATE_ONLY && ONLY.some((p) => p !== "fit" && p !== "prior")) throw new Error("--only takes gate, fit, prior, or fit,prior");
   if (process.env.CI) throw new Error("Evals call paid models and are run by hand, never in CI.");
+  const models = modelSettings(arg("--models"));
   const ids = arg("--ids")?.split(",");
   const all = readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as Case).filter((c) => !ids || ids.includes(c.id));
   const sample = arg("--sample");
@@ -56,6 +61,7 @@ async function main() {
   const worst = cases.length * WORST_CASE_USD_PER_CASE;
   const counts = ["approved", "rejected", "not_resolution"].map((o) => `${cases.filter((c) => c.outcome === o).length} ${o}`).join(", ");
   console.log(`${cases.length} cases (${counts}). Worst case about $${worst.toFixed(2)}; cap $${maxUsd.toFixed(2)}.`);
+  for (const [setting, model] of Object.entries(models)) console.log(`  ${setting}=${model}`);
   if (worst > maxUsd) console.log("The run stops before any case that could pass the cap, so it may not reach them all.");
   if (!process.argv.includes("--yes")) {
     console.log("Nothing was run. Add --yes to call the models and spend the money.");
@@ -66,6 +72,7 @@ async function main() {
   const years = new Set(cases.map((c) => c.year));
   if (years.size !== 1) throw new Error("Run one hearing year per file.");
   process.env.HEARING_YEAR = String([...years][0]);
+  Object.assign(process.env, models); // before config loads
   const { annotate, reviewResolution, totalUsd } = await import("../pipeline");
   const { fit, gate, intake, priorPositions } = await import("../pipeline/steps");
   const { startingVerdict } = await import("../pipeline/verdict");
@@ -75,6 +82,7 @@ async function main() {
   async function partial(c: Case, costs: StepCost[]) {
     const checks = runChecks(c);
     const g = await gate(c, costs);
+    if (GATE_ONLY) return { verdict: g.decision === "resolution" ? "passed" : "not_a_resolution", gate: g };
     const facts = g.decision === "resolution" ? await intake(c, costs) : null;
     if (!facts?.is_resolution) return { verdict: "not_a_resolution", gate: g };
     const rubric = ONLY!.includes("fit") ? await fit(c, facts, checks, costs) : null;
@@ -135,6 +143,10 @@ async function main() {
   writeFileSync(out, rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
 
   const scored = rows.filter((r) => "verdict" in r);
+  if (GATE_ONLY) {
+    console.log(`\n${scored.filter((r) => r.wrong).length} of ${scored.length} wrong, $${spent.toFixed(4)} spent. details: ${out}`);
+    return;
+  }
   const tally = (o: string, v: string) => scored.filter((r) => r.outcome === o && r.verdict === v).length;
   console.log(`\n${scored.filter((r) => r.wrong).length} of ${scored.length} flat wrong, $${spent.toFixed(2)} spent. "needs_work" never counts as wrong, so read the table too:`);
   console.log("outcome          advance  needs_work  rejected  gated");
@@ -145,6 +157,18 @@ async function main() {
     );
   }
   console.log(`details: ${out}`);
+}
+
+/** "all=xai:grok-4.7,research=openai:gpt-6-luna" -> the MODEL_<STEP> settings it stands for. */
+function modelSettings(value: string | undefined): Record<string, string> {
+  const steps = ["gate", "intake", "fit", "research", "positions", "writer"];
+  const settings: Record<string, string> = {};
+  for (const pair of value?.split(",") ?? []) {
+    const [step, model] = pair.split("=");
+    if (!model || (step !== "all" && !steps.includes(step))) throw new Error(`--models: can't read "${pair}". Steps: all, ${steps.join(", ")}`);
+    for (const s of step === "all" ? steps : [step]) settings[`MODEL_${s.toUpperCase()}`] = model;
+  }
+  return settings;
 }
 
 /** Up to n cases, taken in turn from each outcome and spread evenly through each outcome's list. */

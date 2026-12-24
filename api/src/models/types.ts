@@ -64,12 +64,35 @@ export interface SearchResult {
   usage: Usage;
 }
 
+/** One question with a fixed set of answers, for models that choose an option instead of writing text. */
+export interface DecisionRequest {
+  deployment: string;
+  /** The text to decide about. */
+  state: string;
+  instructions: string;
+  /** Option name -> what it means. */
+  options: Record<string, string>;
+}
+
+/** choice is set exactly when outcome is "complete". */
+export interface DecisionResult {
+  outcome: Outcome;
+  choice: string | null;
+  /** Option name -> how likely the model thinks it is, 0 to 1. */
+  probabilities: Record<string, number>;
+  usage: Usage | null;
+}
+
 /**
- * One adapter per provider API. Adapters translate; they hold no prompts and no review rules.
+ * One adapter per provider API in Microsoft Foundry. Adapters translate; they hold no prompts and no review rules.
  * They throw on service errors (auth, rate limit, network) and return an outcome for everything the model did.
+ * Each leaves out what its models can't do, and modelFor refuses a step that needs it.
  */
 export interface ModelAdapter {
-  structured<T>(req: StructuredRequest<T>): Promise<StructuredResult<T>>;
+  /** An answer that fits a schema. Every step but research can run on this alone. */
+  structured?<T>(req: StructuredRequest<T>): Promise<StructuredResult<T>>;
+  /** Enough for the gate, and nothing else. */
+  decide?(req: DecisionRequest): Promise<DecisionResult>;
   /** Omitted when the provider has no domain-limited web search. */
   search?(req: SearchRequest): Promise<SearchResult>;
 }
