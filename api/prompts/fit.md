@@ -11,16 +11,16 @@ For every rubric criterion in sections A and B, record whether the resolution me
 Then fill in problems, the list that decides the outcome. An empty list means the resolution is likely to be accepted, one with only send_back problems means it needs work, and any reject problem means it is likely to be rejected. List a problem only if it would change what the review team does.
 
 Use reject for:
-- out_of_scope: neither the Natural Resources Board and DNR nor conservation legislation could make the change, or it has nothing to do with natural resources or outdoor recreation
+- out_of_scope: its subject is outside what the WCC advises on, which is what the Natural Resources Board and the DNR manage: fish, wildlife, habitat, public land and water, and outdoor recreation. That a law could make the change does not put it in scope. Rules that belong to another agency are out, such as pesticide use, farm practices or highway roadsides. A proposal that the DNR act to protect wildlife from another industry is in.
 - wcc_internal_business: it is about how the WCC runs itself
-- attacks_or_disparages: it insults or stereotypes a person or a group of people. Criticizing a practice, a rule or an agency's decision is not an attack.
+- attacks_or_disparages: it insults or stereotypes people, or paints the people on the other side as reckless, dangerous, cruel or unwelcome, even politely, through a story about a few of them or a rhetorical question. Criticizing a practice, a rule or an agency's decision is not an attack, and neither is describing a conflict between users.
 - nothing_to_vote_on: there is no proposal in it that rewriting could bring out
 
 Use send_back for:
 - unclear_change: after reading all four parts, a voter could not say what would change
 - not_one_yes_no_question: the question asks for two separate decisions, or cannot be answered Yes or No
 - more_than_one_issue: the resolution blends separate subjects
-- question_does_not_match_issue: the question asks for something the issue does not argue for
+- question_does_not_match_issue: the question asks for something the title and issue do not argue for. If it only leaves out a detail that the title or issue makes clear, such as the lake or the dates, that is a suggestion, not a problem.
 - opinion_without_facts: the reasons are only feelings or assertions. One checkable fact, a stated current rule with a practical reason to change it, a survey, a study, or how a neighboring state does it is enough to avoid this.
 - wrong_about_current_rule: the text contradicts itself or states something you are certain is false, and the proposal rests on it. If you only suspect it, do not list it; other reviewers research the law.
 - form_rule_broken: a part is over the form's length limit, a required part is blank, or the text uses "whereas" or "be it resolved"
