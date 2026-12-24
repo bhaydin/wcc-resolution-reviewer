@@ -40,9 +40,38 @@
         <textarea id="supporting_data" rows="2" data-max="500"></textarea>
         <span class="count" data-for="supporting_data"></span>
       </div>
-      <p class="privacy">Don't include your name or contact details here; those go on the official form. Your text is sent to an AI model for review. This site keeps a record of every request: the text you submit, the feedback returned, your IP address, and a cookie that identifies your browser. Records may be disclosed if required by law, including under a public records request.</p>
-      <button id="submit" type="submit">Review my resolution</button>
+      <p class="privacy">Don't include your name or contact details here; those go on the official form. Your text is sent to an AI model for review. This site keeps a record of every request: the text you submit, the feedback returned, your IP address, and a cookie that identifies your browser. It compares each submission with earlier ones, to notice when the same resolution comes back. Records may be disclosed if required by law, including under a public records request.</p>
+      <div class="ways">
+        <div class="way">
+          <h2>Review it here</h2>
+          <p>Takes a minute or two. Checks the rubric, prior WCC positions and current rules, with a few quick searches. Every review costs this site money, and there's a daily limit that everyone shares.</p>
+          <button id="submit" type="submit">Review my resolution</button>
+        </div>
+        <div class="way">
+          <h2>Use your own AI</h2>
+          <p>Have your own Claude, ChatGPT, Gemini or Grok account? Get a prompt with the same rubric and prior positions. With deep research turned on, it can dig further than this site does. Your text stays in your browser.</p>
+          <button id="own-ai-open" type="button" class="secondary">Get the prompt</button>
+        </div>
+      </div>
     </form>
+
+    <section id="own-ai" class="card" hidden>
+      <h2 tabindex="-1">Run the review in your own AI</h2>
+      <ol>
+        <li>Copy the prompt. It includes whatever you've typed in the form above.</li>
+        <li>Open
+          <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude</a>,
+          <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>,
+          <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini</a> or
+          <a href="https://grok.com/" target="_blank" rel="noopener noreferrer">Grok</a>
+          and turn on its research or deep research mode. If your plan doesn't have one, turn on web search.</li>
+        <li>Paste the prompt and send it. Deep research often takes several minutes.</li>
+      </ol>
+      <p class="buttons"><button id="own-ai-copy" type="button">Copy the prompt</button> <button id="own-ai-save" type="button" class="secondary">Download it as a text file</button></p>
+      <label for="own-ai-prompt">The prompt</label>
+      <textarea id="own-ai-prompt" rows="12" readonly></textarea>
+      <p class="hint">This site doesn't see or keep anything you do there. Your AI may reach a different answer from this site's, so check every rule it cites.</p>
+    </section>
 
     <section id="status" aria-live="polite"></section>
     <section id="result" hidden></section>
@@ -51,6 +80,6 @@
     AI-generated feedback can be wrong. Check every rule it cites before you rely on it, and follow the official WCC submission instructions.
     Independent volunteer project, not an official WCC or DNR tool.
   </footer>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

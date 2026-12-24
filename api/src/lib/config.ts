@@ -26,6 +26,9 @@ export const config = {
   positionsFile: process.env.POSITIONS_FILE ?? "wcc-positions-2021-2026.csv",
   dailySpendLimitUsd: num("DAILY_SPEND_LIMIT_USD", 10),
   perIpReviewsPerHour: num("PER_IP_REVIEWS_PER_HOUR", 5),
+  // Full reviews of one resolution, first one included, that one person can run in 24 hours. See lib/repeats.ts.
+  reviewsPerResolutionPerDay: num("REVIEWS_PER_RESOLUTION_PER_DAY", 3),
+  repeatLookbackDays: num("REPEAT_LOOKBACK_DAYS", 120),
   killSwitch: (process.env.KILL_SWITCH ?? "false").toLowerCase() === "true",
   tablesAccountUrl: process.env.TABLES_ACCOUNT_URL ?? "",
   // Audit records of every request: blob endpoint in Azure (managed identity), connection string locally.

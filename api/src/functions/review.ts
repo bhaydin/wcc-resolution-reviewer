@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { config } from "../lib/config";
 import { addSpend, spentTodayUsd, takeRateSlot } from "../lib/spend";
 import { AuditRecord, readAudit, writeAudit } from "../lib/audit";
+import { findRepeats, recentReviews, rememberReview, rememberRewrite, Repeat } from "../lib/repeats";
 import { reviewResolution, totalUsd } from "../pipeline";
 import type { StepCost } from "../pipeline/schemas";
 import { LIMITS, ResolutionInput } from "../lib/checks";
@@ -23,6 +24,7 @@ const CAP_REACHED = { error: "Today's review capacity is used up. Please try aga
 // Longer than functionTimeout in host.json, so a record this old has no worker behind it.
 const WORKING_LIMIT_MS = 11 * 60_000;
 const QUEUED_LIMIT_MS = 15 * 60_000;
+const DAY_MS = 86_400_000;
 
 export interface ReviewJob {
   requestId: string;
@@ -39,6 +41,20 @@ function clientIp(req: HttpRequest): string {
 function clientId(req: HttpRequest): { id: string; isNew: boolean } {
   const m = (req.headers.get("cookie") ?? "").match(new RegExp(`(?:^|;\\s*)${COOKIE}=([0-9a-f-]{36})`));
   return m ? { id: m[1], isNew: false } : { id: randomUUID(), isNew: true };
+}
+
+const statusUrl = (r: ReviewJob) => `/api/review/${r.receivedAt.slice(0, 10)}/${r.requestId}`;
+
+/** Earlier reviews of this resolution that finished or are still running. Failed ones don't count against the author. */
+async function earlierReviews(input: ResolutionInput, rec: AuditRecord): Promise<{ repeat: Repeat; record: AuditRecord }[]> {
+  const found: { repeat: Repeat; record: AuditRecord }[] = [];
+  for (const repeat of findRepeats(await recentReviews(), input, rec).slice(0, 20)) {
+    const record = await readAudit(repeat);
+    if (record && (record.status === "reviewed" || (["queued", "working"].includes(record.status) && !isStale(record, Date.now())))) {
+      found.push({ repeat, record });
+    }
+  }
+  return found;
 }
 
 /** Puts the final answer in the record. Every answer goes through here so the record holds exactly what is sent back. */
@@ -90,11 +106,13 @@ export async function submit(req: HttpRequest, ctx: InvocationContext): Promise<
     /* empty body */
   }
   let input: ResolutionInput;
+  let confirmed = false;
   try {
     const body = JSON.parse(raw) as Record<string, unknown>;
     const str = (k: string) => (typeof body[k] === "string" ? (body[k] as string).trim() : "");
     input = { title: str("title"), issue: str("issue"), question: str("question"), supporting_data: str("supporting_data") };
     rec.input = input;
+    confirmed = body.confirmRepeat === true;
   } catch {
     rec.input = { raw };
     return finish("invalid_input", 400, { error: "Send JSON with title, issue, question and supporting_data." });
@@ -118,6 +136,24 @@ export async function submit(req: HttpRequest, ctx: InvocationContext): Promise<
   const ceiling = 2 * (LIMITS.title + LIMITS.issue + LIMITS.question + LIMITS.supporting_data);
   if (total > ceiling) return finish("invalid_input", 413, { error: "That's far longer than the form allows. Trim it closer to the limits and try again." });
 
+  // A repeat costs as much as a first review, so say so and offer the free ways on before running another.
+  try {
+    const earlier = await earlierReviews(input, rec);
+    if (earlier.length) {
+      const [{ repeat, record }] = earlier;
+      const today = earlier.filter((e) => e.repeat.match !== "text" && Date.now() - Date.parse(e.repeat.receivedAt) < DAY_MS);
+      const canReview = today.length < config.reviewsPerResolutionPerDay;
+      rec.repeat = { of: repeat.requestId, match: repeat.match, overlap: repeat.overlap, confirmed: confirmed && canReview };
+      if (!rec.repeat.confirmed) {
+        // Only the browser that ran the earlier review may open it. An address or matching text doesn't prove who's asking.
+        const mine = repeat.match === "browser" ? { statusUrl: statusUrl(record), key: record.resultKey } : {};
+        return finish("already_reviewed", 409, { alreadyReviewed: true, reviewedAt: record.receivedAt, canReview, ...mine });
+      }
+    }
+  } catch (err) {
+    ctx.error(`repeat check failed for ${rec.requestId}; reviewing anyway`, err);
+  }
+
   if ((await spentTodayUsd()) >= config.dailySpendLimitUsd) return finish("daily_cap", 503, CAP_REACHED);
   if (!(await takeRateSlot(rec.ip))) {
     return finish("rate_limited", 429, { error: "You've hit the hourly review limit. Please try again in an hour." });
@@ -131,6 +167,7 @@ export async function submit(req: HttpRequest, ctx: InvocationContext): Promise<
     ctx.error(`could not queue ${rec.requestId}`, err);
     return unavailable;
   }
+  await rememberReview(rec, input).catch((err) => ctx.error(`could not remember ${rec.requestId}`, err));
   const job: ReviewJob = { requestId: rec.requestId, receivedAt: rec.receivedAt };
   ctx.extraOutputs.set(reviewQueue, job);
   return {
@@ -138,7 +175,7 @@ export async function submit(req: HttpRequest, ctx: InvocationContext): Promise<
     jsonBody: {
       working: true,
       requestId: rec.requestId,
-      statusUrl: `/api/review/${rec.receivedAt.slice(0, 10)}/${rec.requestId}`,
+      statusUrl: statusUrl(rec),
       key: rec.resultKey,
     },
     headers,
@@ -193,6 +230,8 @@ export async function work(message: unknown, ctx: InvocationContext): Promise<vo
         suggestedChecks: result.suggestedChecks,
         priorPositions: result.priorPositions,
       });
+      // Authors often come back with the rewrite we suggested, so remember that too.
+      if (result.feedback) await rememberRewrite(rec, result.feedback.suggested).catch((err) => ctx.error(`could not remember ${rec.requestId}`, err));
     }
   } catch (err) {
     ctx.error("review failed", err);

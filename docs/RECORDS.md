@@ -14,15 +14,20 @@ One JSON file per request in the storage account's `audit` container, at `YYYY/M
 | `clientId`, `newClient` | A random id from the `wcc_cid` cookie (one year, first-party, HttpOnly), so repeat use by one browser shows up |
 | `userAgent`, `referer` | Browser details |
 | `input` | The four fields exactly as submitted (or the raw body, capped at 50 KB, if it wasn't valid) |
-| `status`, `httpStatus` | `reviewed`, `not_a_resolution`, `invalid_input`, `rate_limited`, `daily_cap`, `paused` or `error`; `queued` or `working` while a review is under way |
+| `status`, `httpStatus` | `reviewed`, `not_a_resolution`, `invalid_input`, `already_reviewed`, `rate_limited`, `daily_cap`, `paused` or `error`; `queued` or `working` while a review is under way |
 | `response` | Exactly what the site sent back. A review runs in the background, so if the user closes the page early, the response is saved but may never have been shown |
 | `resultKey` | Random secret that lets the browser that asked, and no one else, fetch the response |
+| `repeat` | If this looked like a resolution reviewed before: that review's `requestId`, how it was matched (`browser`, `address` or `text`), how much of the wording overlaps, and whether the person confirmed another full review |
 | `gate` | The gate's decision, category and one-line reason |
 | `models`, `totalUsd` | Which model ran each step and what the request cost |
 
 Intermediate model output (the rubric assessment, research notes, positions search) is not kept.
 
 The record is written before any model runs. If it can't be written, the request is refused, so no review happens without a record. It is rewritten with the outcome at the end. Blob versioning keeps every write, and deleted blobs and containers can be recovered for 365 days.
+
+The `reviews` table in the same storage account is an index for spotting repeats. Each row holds a request's id, time, cookie id, a hash of the IP address, and hashed word lists of the submission and the suggested rewrite. It holds nothing that isn't already in the record.
+
+The "Use your own AI" prompt is built in the browser. Nothing about it is sent to the site, so there is no record of it.
 
 ## Finding records
 

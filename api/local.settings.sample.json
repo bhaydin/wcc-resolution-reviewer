@@ -14,6 +14,7 @@
     "HEARING_YEAR": "2027",
     "DAILY_SPEND_LIMIT_USD": "10",
     "PER_IP_REVIEWS_PER_HOUR": "5",
+    "REVIEWS_PER_RESOLUTION_PER_DAY": "3",
     "KILL_SWITCH": "false",
     "TABLES_CONNECTION": "UseDevelopmentStorage=true"
   }

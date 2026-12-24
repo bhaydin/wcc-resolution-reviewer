@@ -16,6 +16,8 @@ An author fills in the same four fields as the 2027 online submittal form (title
 - a suggested rewrite split into the four form fields, within the form's limits
 - questions only the author can answer
 
+An author with their own Claude, ChatGPT, Gemini or Grok account can instead copy a prompt that carries their draft, the rubric and the closest prior positions, and run the review there with deep research on. The prompt is built in the browser, so the draft never reaches this site and costs it nothing.
+
 ## How it works
 
 ```
@@ -24,7 +26,8 @@ Browser (Static Web App)
    ▼
 Azure Functions (linked backend)
    ├─ record: request saved (input, IP, cookie id) before any model runs
-   ├─ guards: kill switch, daily spend cap, per-IP hourly limit, size limit
+   ├─ guards: kill switch, size limit, daily spend cap, per-IP hourly limit
+   ├─ repeats       code            seen this before? show the earlier review or the own-AI prompt first
    ├─ queue: the review runs in the background, since Static Web Apps ends any request at 45 seconds
    ├─ 0. Checks     code            form limits, Yes/No question, "whereas" wording
    ├─ G. Gate       small model     is this a resolution at all? no or unsure = stop
@@ -54,7 +57,7 @@ A setting that names a provider with no adapter fails before any model is called
 | Folder | Contents |
 |---|---|
 | `sources/` | The WCC documents the rules come from, versioned: originals, text, positions CSV |
-| `web/` | Static front end (plain HTML/CSS/JS, no build step) |
+| `web/` | Static front end (plain HTML/CSS/JS, no build step). `own-ai.json` and `wcc-positions.txt` are written by `npm run build` in `api/`; commit them when the rubric, the own-AI prompt or the positions change |
 | `api/` | Azure Functions v4 app in TypeScript; the review pipeline |
 | `api/prompts/` | System prompts and the rubric |
 | `infra/` | Bicep for every Azure resource plus the budget |

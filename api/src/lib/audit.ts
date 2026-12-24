@@ -33,6 +33,7 @@ export interface AuditRecord {
     | "invalid_input"
     | "daily_cap"
     | "rate_limited"
+    | "already_reviewed"
     | "not_a_resolution"
     | "reviewed"
     | "error";
@@ -41,6 +42,8 @@ export interface AuditRecord {
   response?: unknown;
   /** Random secret given only to the browser that asked, so a quoted requestId can't open the review. */
   resultKey?: string;
+  /** The earlier review this one repeats, and whether the person chose to pay for another anyway. */
+  repeat?: { of: string; match: "browser" | "address" | "text"; overlap: number; confirmed: boolean };
   gate?: unknown;
   models?: Record<string, string>;
   totalUsd?: number;

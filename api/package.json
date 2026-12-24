@@ -6,6 +6,7 @@
   "scripts": {
     "prebuild": "node scripts/copy-sources.js",
     "build": "tsc",
+    "postbuild": "node scripts/build-own-ai.js",
     "watch": "tsc -w",
     "start": "func start",
     "typecheck": "tsc --noEmit",
