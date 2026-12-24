@@ -15,7 +15,7 @@ export function startingVerdict(fit: Fit, checks: CheckResult[], prior: PriorMat
   if (prior.some(blocks) || fit.problems.some((p) => p.effect === "reject")) return "likely_rejected";
   // The online form won't take a part that is over its limit.
   const tooLong = checks.some((c) => c.kind === "length" && !c.ok);
-  return tooLong || fit.problems.length ? "needs_work" : "likely_to_advance";
+  return tooLong || fit.problems.length || prior.some((m) => m.needs_whats_new) ? "needs_work" : "likely_to_advance";
 }
 
 /** The writer may lower the verdict on what the research found, never raise it. "Must fix" and "ready" can't both be true. */

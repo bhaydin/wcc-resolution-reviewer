@@ -8,7 +8,7 @@ const draft = { title: "Panfish limit", issue: "x".repeat(200), question: "Would
 const ok = runChecks(draft);
 const fit = (...problems: Fit["problems"]): Fit => ({ rubric_findings: [], mission_fit: "", problems });
 const prior = (over: Partial<PriorMatch> = {}): PriorMatch => ({
-  source: "wcc_position", year: 2025, question_no: "1", position: "Advance", question: "", similarity: "same", explanation: "", within_five_years: true, ...over,
+  source: "wcc_position", year: 2025, question_no: "1", position: "Advance", question: "", similarity: "same", explanation: "", within_five_years: true, needs_whats_new: false, ...over,
 });
 
 test("a resolution with nothing to send back is likely to advance", () => {
@@ -24,6 +24,12 @@ test("a draft over a form limit needs work, however good it is", () => {
 test("only a WCC position on the same issue within five years blocks a resolution", () => {
   assert.equal(startingVerdict(fit(), ok, [prior()]), "likely_rejected");
   assert.equal(startingVerdict(fit(), ok, [prior({ within_five_years: false }), prior({ similarity: "similar" })]), "likely_to_advance");
+});
+
+test("a repeat of a supported county resolution needs work until it says what is new", () => {
+  const county = { source: "county_resolution" as const };
+  assert.equal(startingVerdict(fit(), ok, [prior({ ...county, needs_whats_new: true })]), "needs_work");
+  assert.equal(startingVerdict(fit(), ok, [prior(county)]), "likely_to_advance");
 });
 
 test("research can lower the verdict but never raise it, and a ready resolution has no must-fix", () => {

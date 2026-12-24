@@ -27,7 +27,7 @@ Each line is: year | question number | WCC position | question.
 # Earlier county resolutions
 
 These are the citizen resolutions from the last five years with the closest titles, and how the counties that saw them voted. The full list: {{COUNTY_URL}}
-A county vote is not a WCC position and does not block my resolution. But if one asks for the same thing, reviewers will want to know what is new, so tell me about it.
+A county vote is not a WCC position and does not block my resolution. But reviewers have turned down a repeat that offered nothing new. If one asks for the same thing, tell me, and help me say what has changed since.
 Each line is: year | first resolution number | how the counties voted | title.
 
 {{COUNTY}}

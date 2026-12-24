@@ -30,7 +30,7 @@ c30e92064e3123093bf2d0a6d4aa71e418f8bf296300ae0a133111ecec0c0e10  county-resolut
 - [`api/prompts/rubric.md`](../api/prompts/rubric.md) is written from the submission process, the form and Code of Procedures Section XI, and cites the source of each criterion.
 - [`api/prompts/fit.md`](../api/prompts/fit.md) carries the role, tone and checklist from the evaluation prompt.
 - The positions CSV is loaded by the Function and given to the prior-position step.
-- The county resolutions CSV goes to the same step, cut to the 60 closest titles from the last five years. A county vote never changes the verdict; the author is told about it.
+- The county resolutions CSV goes to the same step, cut to the 60 closest titles from the last five years. A county vote never blocks a resolution. One that repeats an earlier, supported county resolution without saying what is new gets "needs work".
 
 ## Notes on the positions CSV
 

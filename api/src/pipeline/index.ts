@@ -73,12 +73,14 @@ export async function reviewResolution(input: ResolutionInput, costs: StepCost[]
  */
 export function annotate(p: Positions): PriorMatch[] {
   return p.matches
-    .flatMap(({ place, ...m }) => {
+    .flatMap(({ place, says_whats_new, ...m }) => {
       const similarity = m.similarity === "same" && place !== "same_place" ? ("similar" as const) : m.similarity;
-      const match = { ...m, similarity, within_five_years: withinFiveYears(m.year) };
+      const within = withinFiveYears(m.year);
+      const match = { ...m, similarity, within_five_years: within, needs_whats_new: false };
       if (m.source === "wcc_position") return [match];
       const county = findCountyResolution(m.year, m.question_no);
-      return county ? [{ ...match, position: county.outcome, question: county.title }] : [];
+      if (!county) return [];
+      return [{ ...match, position: county.outcome, question: county.title, needs_whats_new: similarity === "same" && within && county.supported > 0 && !says_whats_new }];
     })
     .sort((a, b) => rank(a.similarity) - rank(b.similarity) || b.year - a.year);
 }

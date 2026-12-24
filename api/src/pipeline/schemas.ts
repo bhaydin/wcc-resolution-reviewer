@@ -103,6 +103,7 @@ export const PositionsSchema = z.object({
       question: z.string(),
       place: z.enum(["same_place", "different_place", "statewide_and_local"]),
       similarity: z.enum(["same", "similar", "related"]),
+      says_whats_new: z.boolean().describe("True if the draft mentions this earlier entry, or says what has changed or been learned since"),
       explanation: z.string(),
     }),
   ),
@@ -119,6 +120,8 @@ export interface PriorMatch {
   similarity: "same" | "similar" | "related";
   explanation: string;
   within_five_years: boolean;
+  /** An earlier county resolution asked for the same thing and was supported, and the draft doesn't say what is new. */
+  needs_whats_new: boolean;
 }
 
 export interface StepCost {

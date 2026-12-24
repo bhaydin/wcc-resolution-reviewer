@@ -99,7 +99,7 @@ test("a review that fails partway still reports what it spent", async () => {
 });
 
 const match = (place: string, similarity: string) => ({
-  source: "wcc_position", year: 2025, question_no: "1", position: "Advance", question: "10 panfish on Fox Lake", place, similarity, explanation: "",
+  source: "wcc_position", year: 2025, question_no: "1", position: "Advance", question: "10 panfish on Fox Lake", place, similarity, says_whats_new: false, explanation: "",
 });
 
 test("the same change in another place is precedent, not a repeat", async () => {
@@ -112,15 +112,20 @@ test("the same change in another place is precedent, not a repeat", async () => 
   assert.equal((await reviewResolution(input)).feedback?.verdict, "likely_rejected");
 });
 
-test("a county resolution is taken from the file, and never blocks", async () => {
-  const county = (question_no: string) => ({ ...match("same_place", "same"), source: "county_resolution", question_no, position: "made up", question: "made up" });
+test("a county resolution is taken from the file, and a repeat must say what is new", async () => {
+  const county = (question_no: string, says_whats_new = false) =>
+    ({ ...match("same_place", "same"), source: "county_resolution", question_no, says_whats_new, position: "made up", question: "made up" });
   const found = annotate({ matches: [county("040125"), county("999925")] } as Parameters<typeof annotate>[0]);
   assert.equal(found.length, 1);
   assert.equal(found[0].question, "End Coyote Contests");
   assert.equal(found[0].position, "Supported in Bayfield County, 181 yes to 69 no");
 
-  registerAdapter("fake", fake({ positions: { matches: [county("040125")] }, writer: { ...(answers.writer as object), verdict: "likely_to_advance" } }));
-  assert.equal((await reviewResolution(input)).feedback?.verdict, "likely_to_advance");
+  const verdict = async (saysNew: boolean) => {
+    registerAdapter("fake", fake({ positions: { matches: [county("040125", saysNew)] }, writer: { ...(answers.writer as object), verdict: "likely_to_advance" } }));
+    return (await reviewResolution(input)).feedback?.verdict;
+  };
+  assert.equal(await verdict(false), "needs_work");
+  assert.equal(await verdict(true), "likely_to_advance");
 });
 
 test("Claude stop reasons and answers map to outcomes", () => {

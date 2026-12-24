@@ -201,11 +201,11 @@ function render({ feedback: fb, checks, suggestedChecks, priorPositions }) {
 
   if (county.length) {
     r.append(card("Earlier county resolutions",
-      el("p", { className: "hint", textContent: "Citizen resolutions voted on at county Spring Hearings in the last five years. A county vote isn't a WCC position and doesn't block yours, but reviewers may ask what's new." }),
+      el("p", { className: "hint", textContent: "Citizen resolutions voted on at county Spring Hearings in the last five years. A county vote isn't a WCC position, so it doesn't block yours. But if an earlier one asked for the same thing, reviewers will want to know what's new." }),
       ...county.map((p) => el("div", { className: "prior" },
         el("strong", { textContent: `${p.year}, resolution ${p.question_no}: ${p.position}` }),
         el("div", { textContent: p.question }),
-        el("div", { className: "hint", textContent: `${SIMILARITY[p.similarity]}. ${p.explanation}` })))));
+        el("div", { className: "hint", textContent: `${SIMILARITY[p.similarity]}. ${p.explanation}${p.needs_whats_new ? " Say what has changed since then." : ""}` })))));
   }
 
   if (fb.improvements?.length) {

@@ -18,6 +18,8 @@ Then classify it:
 - similar: same topic and a related change, but a meaningfully different ask: a different place, number, season, gear, or scope
 - related: same species or activity but a different issue; worth the author knowing about
 
+Set says_whats_new to true only if the draft mentions that earlier entry, or gives a fact, event or change that came after it. A general argument for the change does not count.
+
 A county title is all you have for that entry. Call it "same" only if the title itself shows the same change. If it could be about something else, call it "similar" and say the title does not settle it.
 
 Copy the fields exactly from the list. For a county resolution, question_no is the resolution number, position is how the counties voted, and question is the title. Return an empty list if nothing matches. Do not invent entries. Include every "same" match from both lists: a missed one costs the author far more than an extra one to read. For "similar" and "related" together, return at most the eight that help the author most, preferring recent ones and statewide questions. When the prior entry is the same change in a different place, say in the explanation that it is a different place and what was decided, because the author can point to it as precedent.
