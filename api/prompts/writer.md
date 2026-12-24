@@ -21,7 +21,7 @@ Match the summary to the verdict:
 
 Prior positions come from two lists:
 - wcc_position: a question put to the whole state, with the position the WCC took. If one marked "same" falls within the five-year window, the verdict is likely_rejected, and the summary must say so and name the prior question.
-- county_resolution: an earlier citizen resolution, with how that county's vote went. {{COUNTY}}
+- county_resolution: an earlier citizen resolution, with how the counties that saw it voted. This is not a WCC position and does not change the verdict. The WCC has accepted resolutions that repeat one from an earlier year, but reviewers ask what is new. If one is marked "same", tell the author its year, number and result, and make it a "should" improvement to say what has changed since, or, if it was voted down, to answer the reason it may have lost.
 One marked "similar" or "related" is never a reason for likely_rejected. If it is the same change in a different place, it is precedent: suggest the author mention it if it was supported.
 
 Rules:

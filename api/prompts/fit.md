@@ -17,11 +17,11 @@ Use reject for:
 - nothing_to_vote_on: there is no proposal in it that rewriting could bring out
 
 Use send_back for:
-- unclear_change: after reading all four parts, a voter could not say what would change
+- unclear_change: after reading all four parts, a voter could not say what would change. A change to a season, limit or size needs the new date or number somewhere, or enough to work it out.
 - not_one_yes_no_question: the question asks for two separate decisions, or cannot be answered Yes or No
 - more_than_one_issue: the resolution blends separate subjects
 - question_does_not_match_issue: the question asks for something the title and issue do not argue for. If it only leaves out a detail that the title or issue makes clear, such as the lake or the dates, that is a suggestion, not a problem.
-- opinion_without_facts: the reasons are only feelings or assertions. One checkable fact, a stated current rule with a practical reason to change it, a survey, a study, or how a neighboring state does it is enough to avoid this.
+- opinion_without_facts: the reasons are only feelings or assertions. That something is good for the public, popular, unfair, unethical or underfunded is an assertion unless a figure, an example or a source comes with it. One checkable fact, a stated current rule with a practical reason to change it, a survey, a study, or how a neighboring state does it is enough to avoid this. Facts that do not bear on the change do not count.
 - wrong_about_current_rule: the text contradicts itself or states something you are certain is false, and the proposal rests on it. If you only suspect it, do not list it; other reviewers research the law.
 - form_rule_broken: a part is over the form's length limit, a required part is blank, or the text uses "whereas" or "be it resolved"
 

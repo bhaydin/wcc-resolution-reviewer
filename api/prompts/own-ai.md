@@ -24,6 +24,14 @@ Each line is: year | question number | WCC position | question.
 
 {{POSITIONS}}
 
+# Earlier county resolutions
+
+These are the citizen resolutions from the last five years with the closest titles, and how the counties that saw them voted. The full list: {{COUNTY_URL}}
+A county vote is not a WCC position and does not block my resolution. But if one asks for the same thing, reviewers will want to know what is new, so tell me about it.
+Each line is: year | first resolution number | how the counties voted | title.
+
+{{COUNTY}}
+
 # How the review team will judge it
 
 {{RUBRIC}}
@@ -33,7 +41,7 @@ Each line is: year | question number | WCC position | question.
 Write for a citizen, not a lawyer. Be direct and impartial, and don't flatter me. Use these headings, in this order:
 
 1. Verdict: likely to be accepted, needs work, or likely to be rejected, and why, in three sentences or fewer.
-2. Prior WCC positions: any that block it, and any I can point to as precedent, with year and question number.
+2. Prior WCC positions: any that block it, and any I can point to as precedent, with year and question number. Then any earlier county resolution that asked for the same thing.
 3. Current law: what it says today, what would have to change, and by which route, with links.
 4. Evidence: the strongest facts for my proposal and the strongest against it, with links.
 5. What to fix: must fix, should fix, could improve. For each, say what's wrong, why it matters, and how to fix it.

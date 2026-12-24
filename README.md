@@ -11,6 +11,7 @@ An author fills in the same four fields as the 2027 online submittal form (title
 - a likely outcome: likely to be accepted, needs work, or likely to be rejected
 - form checks: character limits, Yes/No question, no "whereas" wording
 - any WCC position on the same issue in the last five years, which the WCC treats as grounds for rejection
+- earlier county resolutions that asked for the same thing, and how the counties voted
 - the most important improvements, with why each matters and how to fix it
 - the Wisconsin statutes and administrative code sections that apply, with links to the primary source
 - a suggested rewrite split into the four form fields, within the form's limits
@@ -33,7 +34,7 @@ Azure Functions (linked backend)
    ├─ G. Gate       small model     is this a resolution at all? no or unsure = stop
    ├─ 1. Intake     small model     pulls out the facts, flags missing parts (must agree)
    ├─ 2. Rubric fit strong model    judges against the rubric             ┐
-   ├─ 3. Positions  mid model       matches prior WCC positions (5 years) ├ parallel
+   ├─ 3. Positions  mid model       prior WCC positions, county votes    ├ parallel
    ├─ 4. Research   grounded model  web search on Wisconsin gov sites     ┘
    ├─ 5. Writer     mid model       feedback + four-field rewrite
    └─ record: response saved with the request, then sent to the browser (see docs/RECORDS.md)
@@ -57,7 +58,7 @@ A setting that names a provider with no adapter fails before any model is called
 | Folder | Contents |
 |---|---|
 | `sources/` | The WCC documents the rules come from, versioned: originals, text, positions CSV |
-| `web/` | Static front end (plain HTML/CSS/JS, no build step). `own-ai.json` and `wcc-positions.txt` are written by `npm run build` in `api/`; commit them when the rubric, the own-AI prompt or the positions change |
+| `web/` | Static front end (plain HTML/CSS/JS, no build step). `own-ai.json`, `wcc-positions.txt` and `county-resolutions.txt` are written by `npm run build` in `api/`; commit them when the rubric, the own-AI prompt or the positions change |
 | `api/` | Azure Functions v4 app in TypeScript; the review pipeline |
 | `api/prompts/` | System prompts and the rubric |
 | `infra/` | Bicep for every Azure resource plus the budget |
@@ -65,7 +66,7 @@ A setting that names a provider with no adapter fails before any model is called
 
 ## What it's built against
 
-The rubric and prompts come from the documents in [`sources/`](sources): the 2027 submission process, the 2027 submittal form, the WCC Code of Procedures, the WCC positions list for 2021-2026, and an earlier evaluation prompt. [`sources/README.md`](sources/README.md) lists the version of each and how to update them. When the WCC publishes new versions, replace them there and the history shows exactly what changed.
+The rubric and prompts come from the documents in [`sources/`](sources): the 2027 submission process, the 2027 submittal form, the WCC Code of Procedures, the WCC positions list and county resolution results for 2021-2026, and an earlier evaluation prompt. [`sources/README.md`](sources/README.md) lists the version of each and how to update them. When the WCC publishes new versions, replace them there and the history shows exactly what changed.
 
 ## Spend controls
 

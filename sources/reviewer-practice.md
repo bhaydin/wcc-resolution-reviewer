@@ -1,6 +1,6 @@
 # How the review team applied the rules (2025 and 2026)
 
-Version: 2026-12-23. Source: the project owner's correspondence as a WCC resolution review volunteer (2025) and on the review team's AI tooling (2026), plus the review outcomes of the 2026 resolutions. Names, contact details and the text of unpublished resolutions are left out on purpose.
+Version: 2026-12-24. Source: the project owner's correspondence as a WCC resolution review volunteer (2025) and on the review team's AI tooling (2026), plus the review outcomes of the 2026 resolutions. Names, contact details and the text of unpublished resolutions are left out on purpose.
 
 These are practices, not written rules. The rubric cites them as RP so a reader can tell them apart from the official documents.
 
@@ -13,4 +13,5 @@ These are practices, not written rules. The rubric cites them as RP so a reader 
 7. **Authors must respond.** Resolutions whose authors did not respond to the reviewer before the edit deadline were rejected.
 8. **Shorter is better.** Volunteers found the long AI analyses hard to work with; the review lead asked for a terse summary first.
 9. **Prior positions are checked by people too.** A reviewer found that the shared GPT, running at a lower reasoning level on another user's account, missed a prior position that should have led to rejection. This app pins the model and reasoning effort and checks prior positions in code so the result does not depend on who runs it.
-10. **DNR staff do not consume AI output.** Under current State of Wisconsin policy, a delegate must handle the material before and after any AI step; automation cannot involve DNR staff. This app is for citizens and delegates, run privately, not by the DNR.
+10. **Repeating an earlier county resolution is allowed.** The DNR's county results show resolutions going to a county vote after the same title had already passed in an earlier year, for example "End Coyote Contests" (2024 and 2025) and "Adopt a 4 Point Antler Restriction in Wisconsin" (2022 and 2024). A county vote is not a WCC position (COP VII.B). Even so, one 2025 resolution was turned down because it repeated a 2021 one and offered nothing new, so the app tells the author and suggests saying what has changed.
+11. **DNR staff do not consume AI output.** Under current State of Wisconsin policy, a delegate must handle the material before and after any AI step; automation cannot involve DNR staff. This app is for citizens and delegates, run privately, not by the DNR.

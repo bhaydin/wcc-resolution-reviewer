@@ -57,4 +57,4 @@ C5. If it passes the county, the author should be ready to defend it before a WC
 
 C6. A review volunteer will contact the author to refine the resolution. Authors who do not respond before the edit deadline have had their resolutions rejected (RP).
 
-C7. If another resolution on the same issue is already in this year's set or already moving through the process, reviewers ask what different outcome this one seeks, and duplicates are usually withdrawn or combined (RP, COP XI.A.7).
+C7. If another resolution on the same issue is already in this year's set or already moving through the process, reviewers ask what different outcome this one seeks, and duplicates are usually withdrawn or combined (RP, COP XI.A.7). Repeating a resolution from an earlier year is allowed unless the WCC has since taken a position on it (A8), but reviewers ask what is new (RP).

@@ -2,6 +2,7 @@ import { fit, gate, intake, priorPositions, research, writer } from "./steps";
 import type { Feedback, Gate, Intake, Positions, PriorMatch, StepCost } from "./schemas";
 import { CheckResult, LIMITS, ResolutionInput, runChecks } from "../lib/checks";
 import { citationUrl } from "../lib/citations";
+import { findCountyResolution } from "../lib/county";
 import { withinFiveYears } from "../lib/positions";
 import { checkModelSettings } from "../models";
 import { settle, startingVerdict } from "./verdict";
@@ -66,14 +67,19 @@ export async function reviewResolution(input: ResolutionInput, costs: StepCost[]
   };
 }
 
-/** Adds the five-year window, and holds "same" to its definition: a position on another lake isn't a position on this one. */
+/**
+ * Adds the five-year window, and holds "same" to its definition: a position on another lake isn't a position on this one.
+ * A county resolution's details come from the file, not the model, and one that isn't in the file is dropped.
+ */
 export function annotate(p: Positions): PriorMatch[] {
   return p.matches
-    .map(({ place, ...m }) => ({
-      ...m,
-      similarity: m.similarity === "same" && place !== "same_place" ? ("similar" as const) : m.similarity,
-      within_five_years: withinFiveYears(m.year),
-    }))
+    .flatMap(({ place, ...m }) => {
+      const similarity = m.similarity === "same" && place !== "same_place" ? ("similar" as const) : m.similarity;
+      const match = { ...m, similarity, within_five_years: withinFiveYears(m.year) };
+      if (m.source === "wcc_position") return [match];
+      const county = findCountyResolution(m.year, m.question_no);
+      return county ? [{ ...match, position: county.outcome, question: county.title }] : [];
+    })
     .sort((a, b) => rank(a.similarity) - rank(b.similarity) || b.year - a.year);
 }
 const rank = (s: string) => ({ same: 0, similar: 1, related: 2 })[s] ?? 3;

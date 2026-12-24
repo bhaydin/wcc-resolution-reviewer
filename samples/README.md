@@ -29,16 +29,15 @@ FOUNDRY_RESOURCE=... node dist/src/eval/run.js /path/to/cases.jsonl --max-usd 20
 - Without `--yes` it prints the plan and the worst-case cost and calls no model.
 - `--max-usd` (default $3) is a hard cap. The run stops before a case that could pass it.
 - `--sample N` takes N cases spread across the outcomes, for a cheap check after a small prompt edit.
-- `--prior-only` runs just the gate, intake and prior-positions steps, about $0.12 a case, to check whether a resolution is caught as a repeat.
+- `--only fit` runs just the gate, intake and rubric steps, about $0.06 a case. `--only prior` runs the prior-positions step instead of the rubric, and `--only fit,prior` runs both. Use these after a change to one prompt.
+- `--ids a,b` picks cases by id.
 - It refuses to run when `CI` is set, and no workflow runs it.
 
 Run the full set only when the rubric, a prompt or a model changes, and a `--sample` run for anything smaller. The gate cases in `gate-cases.jsonl` cost well under a cent each when the gate stops them.
 
-A case agrees with the outcome when an approved resolution isn't called "likely rejected" and a rejected one isn't called "likely to advance". The runner prints each case, a 2x3 table of outcome against verdict, and the total cost.
+A case is flat wrong when an approved resolution is called "likely rejected" or a rejected one "likely to advance". "Needs work" is never counted as wrong, so a reviewer that says it every time would look perfect. Read the table of outcome against verdict: approved resolutions should land in the first column.
 
 ## What the private set covers
 
 - 2026: rejected resolutions as submitted, approved resolutions in their final text, and the original version of most approved resolutions (Box keeps every version). A good reviewer calls the finals likely to advance and the originals needs work.
 - 2025: 28 cases. 13 rejected and 15 approved, chosen for variety and paired where they teach a contrast (statewide versus single-lake panfish limits, thin versus well-argued deer registration, a coyote contest ban approved in 2025 and rejected as a repeat in 2026). Includes the resolutions the project owner reviewed, one original as first entered, and examples that quote the NR rule they change. Repeated like resolutions (mostly the house-cat ones filed in several counties) are left out.
-
-Approved originals count as agreement unless they're called "likely rejected", so the runner doesn't yet separate "needs work" from "likely to advance". Read the per-case lines for that.

@@ -6,7 +6,7 @@ import { join } from "node:path";
 const web = join(__dirname, "..", "..", "..", "web");
 const { buildPrompt } = require(join(web, "own-ai.js"));
 const kit = JSON.parse(readFileSync(join(web, "own-ai.json"), "utf8"));
-const build = (draft: object) => buildPrompt(kit, { title: "", issue: "", question: "", supporting_data: "", ...draft }, "https://site/wcc-positions.txt") as string;
+const build = (draft: object) => buildPrompt(kit, { title: "", issue: "", question: "", supporting_data: "", ...draft }, "https://site/wcc-positions.txt", "https://site/county-resolutions.txt") as string;
 
 test("the own-AI prompt carries the draft, the rubric and the closest prior positions", () => {
   const p = build({ title: "Panfish on Fox Lake", issue: "Costs $& $1 a day.", question: "Would you support a daily limit of 10 panfish on Fox Lake?" });
@@ -15,6 +15,8 @@ test("the own-AI prompt carries the draft, the rubric and the closest prior posi
   assert.match(p, /A1\. Statewide impact/);
   assert.match(p, /2026 \| 29 \| Advance \| .*Fox Lake/);
   assert.ok(p.includes("https://site/wcc-positions.txt"));
+  assert.match(p, /2025 \| 140125 \| Supported in Dodge County, .* \| Reducing the Panfish Limit on Fox Lake/);
+  assert.ok(p.includes("https://site/county-resolutions.txt"));
   assert.doesNotMatch(p, /\{\{/);
 });
 

@@ -152,7 +152,7 @@ async function openOwnAi() {
   $("own-ai").querySelector("h2").focus({ preventScroll: true });
 }
 function refreshPrompt() {
-  if (!$("own-ai").hidden) $("own-ai-prompt").value = buildPrompt(kit, draft(), new URL("wcc-positions.txt", location.href).href);
+  if (!$("own-ai").hidden) $("own-ai-prompt").value = buildPrompt(kit, draft(), new URL("wcc-positions.txt", location.href).href, new URL("county-resolutions.txt", location.href).href);
 }
 $("own-ai-open").addEventListener("click", openOwnAi);
 $("form").addEventListener("input", refreshPrompt);
@@ -187,7 +187,9 @@ function render({ feedback: fb, checks, suggestedChecks, priorPositions }) {
   const failed = checks.filter((c) => !c.ok);
   if (failed.length) r.append(card("Form checks", checkList(failed)));
 
-  const blocking = priorPositions.filter((p) => p.similarity !== "related");
+  const relevant = priorPositions.filter((p) => p.similarity !== "related");
+  const blocking = relevant.filter((p) => p.source !== "county_resolution");
+  const county = relevant.filter((p) => p.source === "county_resolution");
   if (blocking.length) {
     r.append(card("Prior WCC positions",
       el("p", { className: "hint", textContent: "The WCC rejects a resolution on the same issue it has taken a position on within the last five years. Similar questions don't block yours, and one it supported elsewhere can help your case." }),
@@ -195,6 +197,15 @@ function render({ feedback: fb, checks, suggestedChecks, priorPositions }) {
         el("strong", { textContent: `${p.year}, question ${p.question_no}: ${p.position}` }),
         el("div", { textContent: p.question }),
         el("div", { className: "hint", textContent: `${SIMILARITY[p.similarity]}${p.within_five_years ? ", within five years" : ", older than five years"}. ${p.explanation}` })))));
+  }
+
+  if (county.length) {
+    r.append(card("Earlier county resolutions",
+      el("p", { className: "hint", textContent: "Citizen resolutions voted on at county Spring Hearings in the last five years. A county vote isn't a WCC position and doesn't block yours, but reviewers may ask what's new." }),
+      ...county.map((p) => el("div", { className: "prior" },
+        el("strong", { textContent: `${p.year}, resolution ${p.question_no}: ${p.position}` }),
+        el("div", { textContent: p.question }),
+        el("div", { className: "hint", textContent: `${SIMILARITY[p.similarity]}. ${p.explanation}` })))));
   }
 
   if (fb.improvements?.length) {

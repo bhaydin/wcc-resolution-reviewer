@@ -1,0 +1,487 @@
+Citizen resolutions voted on at county Spring Hearings, 2022 to 2026
+The same text filed in several counties is one line. These are county votes, not WCC positions.
+year | first resolution number | how the counties voted | title
+
+2026 | 020126 | Supported in all 25 counties that voted on it | Restore Split-Zone Muskie Seasons in the Interest of the Fishery's Health
+2026 | 030126 | Supported in all 49 counties that voted on it | Funding the Knowles-Nelson Stewardship Program (requires legislation)
+2026 | 040426 | Supported in all 4 counties that voted on it | Designating the Sandhill Crane as the state migratory water bird (requires legislation
+2026 | 040526 | Supported in 4 of the 5 counties that voted on it | Designating the Gray Wolf as the state keystone wildlife species (requires legislation)
+2026 | 050126 | Voted down in Brown County, 48 yes to 82 no | Lake Michigan additional trolling lines (requires legislation)
+2026 | 050226 | Supported in Brown County, 88 yes to 36 no | Allow GPS anchor, otherwise known as spotlock, for senior citizen and disabled permitted hunters while open water waterfowl hunting
+2026 | 050426 | Supported in 1 of the 2 counties that voted on it | No Bowhunting 5 Days before 9-day gun deer season in The Northern Forest
+2026 | 050526 | Supported in 0 of the 2 counties that voted on it | Change opening day of Gun Deer season to the 3rd Saturday in November. (Whole state)
+2026 | 050626 | Supported in all 2 counties that voted on it | Restore Northern and Southern Split-Zone Musky Seasons
+2026 | 060126 | Supported in all 5 counties that voted on it | Establish Sustainable Funding for Wisconsin State Parks and State Trails (requires legislation)
+2026 | 060226 | Supported in Buffalo County, 4 yes to 1 no | Reauthorize the Knowles-Nelson Stewardship Program
+2026 | 080126 | Supported in Calumet County, 25 yes to 24 no | Antler size harvest restriction
+2026 | 090326 | Supported in Chippewa County, 88 yes to 20 no | Extending the Southern Zone Fisher trapping season until January 31, unless the quota is met sooner (requires legislation)
+2026 | 090426 | Supported in Chippewa County, 83 yes to 40 no | Allow the Citizen Deer Advisory Council (CDAC) to decide if white or albino deer may be harvested in a county
+2026 | 090526 | Voted down in Chippewa County, 34 yes to 84 no | Use of Organized Deer Drives on Wisconsin Public Lands During the Firearm Deer Season (requires legislation)
+2026 | 090726 | Supported in Chippewa County, 32 yes to 3 no | Implement a Walleye Rehabiliation Regulation on Lower Long Lake, Chippewa County
+2026 | 110226 | Supported in Columbia County, 53 yes to 8 no | Wisconsin's Statewide Panfish Limits by Species
+2026 | 120426 | Supported in all 4 counties that voted on it | Establish a Limited Coyote Hunting Season in Wisconsin (requires legislation)
+2026 | 131426 | Supported in Dane County, 293 yes to 41 no | Adjust the Date of Wisconsin's Winter Free Fishing Weekend
+2026 | 131626 | Supported in all 2 counties that voted on it | Protect spawning walleyes below Pride Dam on Grandmother Flowage, Lincoln Co. (Wisconsin river)
+2026 | 131826 | Supported in Dane County, 456 yes to 48 no | DNR Educational Outreach for Lead Use in Hunting
+2026 | 132226 | Supported in Dane County, 22 yes to 2 no | Require Chronic Wasting Disease (CWD) Testing Results to be Reported by Sex to the Pub
+2026 | 132326 | Supported in Dane County, 14 yes to 9 no | End Statewide All Wildlife Killing Contests
+2026 | 132426 | Supported in Dane County, 17 yes to 4 no | Elimination of State Financial Assistance to Captive Cervid Operations & Mandatory Insurance Requirement
+2026 | 150426 | Supported in all 2 counties that voted on it | Reauthorization of the Knowles-Nelson Stewardship Program (requires legislation)
+2026 | 160126 | Supported in Douglas County, 37 yes to 6 no | Great Lakes Trout and Salmon Stamp Fee Increase for Cold Water Fish Hatcheries and Rearing Stations (requires legislation)
+2026 | 160226 | Supported in Douglas County, 42 yes to 2 no | Reduce Pan Fish Limit from 25 to 10 per Species on Lake Nebagamon, a 914 Acre Lake in Douglas County
+2026 | 180226 | Supported in Eau Claire County, 72 yes to 13 no | Establish reasonable limits on unattended trail camera placement on public lands to reduce user conflict and promote fair access among all users
+2026 | 180326 | Supported in Eau Claire County, 47 yes to 17 no | Support Dedicated Funding for Cleanup and Trail Maintenance Along the Bois Brule River
+2026 | 200326 | Supported in Fond du Lac County, 65 yes to 9 no | Change northern pike regulations on Wolf Lake (Fond du Lac County) Wisconsin
+2026 | 230126 | Supported in Green County, 33 yes to 23 no | Increase the daily bag and possession limit of the eastern cottontail rabbit
+2026 | 250226 | Supported in 0 of the 2 counties that voted on it | Allow harvesting bobcats without shooting hours restrictions (requires legislation)
+2026 | 250626 | Supported in Iowa County, 4 yes to 1 no | Restore two meetings per year to the CDAC recommendation process
+2026 | 260126 | Voted down in Iron County, 7 yes to 11 no | Allow Surface diving Spearfishing for Walleye, Northern Pike and Lake Trout on Lake Michigan
+2026 | 260526 | Supported in Iron County, 9 yes to 4 no | Musky Sanctuary Needed
+2026 | 280126 | Voted down in Jefferson County, 17 yes to 40 no | Removing bait fish from waters for use in other waters of the State
+2026 | 310126 | Supported in Kewaunee County, 17 yes to 9 no | Antler Point Restriction in Wisconsin
+2026 | 310226 | Supported in Kewaunee County, 24 yes to 1 no | Adopt a poach and pay guideline for Wisconsin (requires legislation)
+2026 | 320426 | Voted down in La Crosse County, 12 yes to 14 no | Allowing Senior Citizens (65 years and older) the right to hunt alongside the youth during the sidewide youth hunts(gun deer and turkey)
+2026 | 320526 | Supported in La Crosse County, 13 yes to 11 no | Allow Culling in Registered Fishing Tournaments Not Requiring a Permit
+2026 | 340126 | Supported in Langlade County, 36 yes to 3 no | Adoption of a 10-Panfish Daily Aggregate Limit on Sawyer, Jessie, and Rose Lakes in Langlade County
+2026 | 350326 | Supported in Lincoln County, 20 yes to 1 no | Do You Support Spirit Flowage Reduced Panfish Bag Limit From 25 to 15/5?
+2026 | 360126 | Supported in Manitowoc County, 57 yes to 5 no | Amend Wisconsin Statute 29, Define legal clear distinction between lawful hunting and poaching. Increase penalties to deter poaching and add stronger statutory language. (requires legislation)
+2026 | 370126 | Supported in Marathon County, 62 yes to 48 no | Wisconsin River walleye
+2026 | 370226 | Supported in Marathon County, 54 yes to 43 no | Change Muzzleloader Season Dates
+2026 | 370426 | Supported in Marathon County, 16 yes to 2 no | Elk Hunting in Wisconsin Offers a Premier Hunting Opportunity
+2026 | 380126 | Supported in Marinette County, 60 yes to 15 no | Change Rooney Lake in Marinette County panfish bag limit to 10
+2026 | 430126 | Supported in Oconto County, 43 yes to 18 no | Bear Season Opening Dates in Southern Bear Management Zones C, E, and F
+2026 | 440126 | Supported in Oneida County, 156 yes to 11 no | Establishing the Wisconsin Eradication by Early Detection (WEED) Program to Combat Aquatic Invasive Species (requires legislation)
+2026 | 440326 | Supported in Oneida County, 138 yes to 3 no | Changes to Pan Fish limits on Oneida Lake
+2026 | 450126 | Supported in Outagamie County, 70 yes to 67 no | Increase In-State and Out-of-State Fishing License Price (requires legislation)
+2026 | 450226 | Supported in Outagamie County, 127 yes to 13 no | Raise Non-Resident Deer License for Gun, and Archery/Crossbow (requires legislation)
+2026 | 450326 | Supported in Outagamie County, 102 yes to 28 no | Limit Non-resident Deer Tags in the Northern Forest (requires legislation)
+2026 | 451026 | Supported in Outagamie County, 13 yes to 0 no | Expanding Safe Muzzleloader Hunting Opportunities in State Parks
+2026 | 451126 | Supported in Outagamie County, 11 yes to 0 no | Expanding Safe Bow Hunting Opportunities in State Parks
+2026 | 460226 | Supported in Ozaukee County, 9 yes to 0 no | Mandatory PFD Wear for Human-Powered Vessels During Cold Water Months
+2026 | 500326 | Supported in Portage County, 86 yes to 33 no | Propose slot size and bag limit on bluegill and crappie in Wisconsin
+2026 | 510226 | Supported in Price County, 10 yes to 0 no | Permanently Fund the Knowles-Nelson Stewardship Program
+2026 | 530226 | Supported in Richland County, 5 yes to 0 no | Mandatory License Revocation for Trespassing
+2026 | 530326 | Voted down in Richland County, 2 yes to 3 no | Creation of a Wisconsin wild products harvest sellers permit
+2026 | 570226 | Supported in Sauk County, 87 yes to 3 no | Reauthorization of Knowles-Nelson Stewardship Program (requires legislation)
+2026 | 580126 | Supported in Sawyer County, 78 yes to 8 no | Permanent Funding of the Knowles-Nelson Stewardship Program (requires legislation)
+2026 | 580326 | Supported in Sawyer County, 74 yes to 12 no | DNR treatment and response to Eurasian Water Milfoil (EWM) in Wisconsin lakes and rivers
+2026 | 590226 | Supported in Shawano County, 11 yes to 1 no | Restore Split-Zone Muskie Seasons in the Interest of protecting the health of Wisconsin's muskie fishery
+2026 | 600526 | Supported in Sheboygan County, 84 yes to 6 no | Allow digital copy of license while fishing on the Great Lakes and boundary waters
+2026 | 600626 | Supported in Sheboygan County, 16 yes to 0 no | Restrict voting on County Resolutions to Wisconsin citizens who attend the spring hearing in person in a county in which the resolution has been introduced
+2026 | 610226 | Supported in Taylor County, 15 yes to 0 no | Remove the three-foot setback from culvert requirement for muskrat colony traps
+2026 | 610326 | Supported in Taylor County, 15 yes to 0 no | Reduce the daily bag limit on panfish from 25 to 10 on Shearer Lake in the town of Westboro, Taylor County (WBIC 2197600)
+2026 | 610426 | Supported in Taylor County, 15 yes to 0 no | Open the Raccoon Season the First Saturday in October
+2026 | 620126 | Supported in Trempealeau County, 34 yes to 1 no | 10 Panfish Daily Bag Limit on Crystal Lake (Trempealeau County)
+2026 | 630126 | Supported in Vernon County, 38 yes to 9 no | Open-Water Waterfowl Hunting on the Mississippi River.
+2026 | 640126 | Supported in Vilas County, 121 yes to 40 no | Largemouth Bass Season
+2026 | 640226 | Supported in Vilas County, 94 yes to 46 no | Bear Baiting Regulations
+2026 | 640426 | Supported in Vilas County, 105 yes to 44 no | Restoration of Northern Wisconsin fisheries and lakes
+2026 | 640526 | Voted down in Vilas County, 25 yes to 26 no | Stop stocking fish raised in lined ponds
+2026 | 640726 | Supported in Vilas County, 40 yes to 4 no | Amend Wisconsin Statute 29.539 to Permit Commercial Sale of Rendered Fat (adipose tissue) from legally Harvested Wild Game for Non-Food Cosmetic and Household Use
+2026 | 650226 | Supported in Walworth County, 44 yes to 7 no | Reduce panfish limit from 25 to 10 in Walworth County
+2026 | 650326 | Supported in Walworth County, 21 yes to 0 no | Reverse administration rule change on shot gun restrictions for small game regulations
+2026 | 670426 | Supported in Washington County, 44 yes to 24 no | Eliminate the passing of a bear harvest tag to a youth (requires legislation)
+2026 | 670526 | Supported in Washington County, 67 yes to 4 no | Include a fish hook removal description in the "Catch and Release" section of the DNR fishing regulations and other Department sources on catch and release information
+2026 | 690126 | Supported in Waupaca County, 59 yes to 52 no | Advance Archery Deer season opening to September 1
+2026 | 690226 | Supported in Waupaca County, 69 yes to 45 no | Eliminating the extended deer archery season
+2026 | 690326 | Supported in Waupaca County, 105 yes to 9 no | Legislative Reauthorization and Funding of the Knowles‑Nelson Stewardship Program (requires legislation)
+2026 | 690426 | Supported in Waupaca County, 9 yes to 1 no | Make the Holiday hunt a "free" deer hunt
+2026 | 690526 | Supported in Waupaca County, 10 yes to 0 no | Lack of Access to Deer Donation Program Processors
+2026 | 700126 | Supported in Waushara County, 31 yes to 6 no | 10 daily bag panfish limit on Round Lake, Town of Springwater, Waushara County
+2026 | 700226 | Supported in Waushara County, 34 yes to 3 no | Northern Bag Limit on Little Silver Lake (Waushara County)
+2026 | 700326 | Supported in Waushara County, 30 yes to 5 no | Northern Pike and Largemouth Bass bag and size limit change on Fish Lake (Waushara County)
+2026 | 710126 | Supported in Winnebago County, 76 yes to 32 no | Eliminate Bag Limit for Licensed Fishing Guides When Under Contract (requires legislation)
+2025 | 020125 | Supported in all 4 counties that voted on it | WI-Reducing Windmill-Caused Bird Fatalities by 70%
+2025 | 020225 | Supported in all 4 counties that voted on it | Prevent oil disasters through increased DNR surveillance
+2025 | 040125 | Supported in Bayfield County, 181 yes to 69 no | End Coyote Contests
+2025 | 040225 | Supported in all 3 counties that voted on it | Establish permanent and reliable funding for fish and wildlife conservation within the Wisconsin Department of Natural Resources
+2025 | 040325 | Supported in Bayfield County, 194 yes to 58 no | Amend Black Bear Baiting Regulations
+2025 | 060125 | Supported in Buffalo County, 26 yes to 9 no | Allow Live Bait During Early Trout Season on Green-Category Streams
+2025 | 090125 | Supported in Chippewa County, 53 yes to 33 no | Opening year round catch and release to all species except muskellunge
+2025 | 090225 | Supported in Chippewa County, 72 yes to 17 no | No minimum size on largemouth bass in Chippewa County
+2025 | 090425 | Supported in all 3 counties that voted on it | Designating the Hine's emerald as the state insect and changing the designation of the honeybee to the state agricultural insect (requires legislation)
+2025 | 120125 | Supported in Crawford County, 11 yes to 3 no | Reduce the size limit for northern pike that can be harvested in the Wisconsin River south of USH 10
+2025 | 130625 | Supported in all 2 counties that voted on it | Make trapping signage on all public lands mandatory in Wisconsin
+2025 | 130725 | Supported in Dane County, 399 yes to 56 no | Improve Deer Harvest Reporting
+2025 | 130825 | Supported in all 2 counties that voted on it | Establish a Limited Coyote Hunting Season in Wisconsin (legislation required)
+2025 | 140125 | Supported in Dodge County, 156 yes to 17 no | Reducing the Panfish Limit on Fox Lake
+2025 | 150125 | Supported in Door County, 52 yes to 10 no | Amend WI State Statute 29.539 to allow food pantries to provide nominal compensation for legally harvested deer in Farmland zones (requires legislation)
+2025 | 160125 | Supported in Douglas County, 32 yes to 2 no | Increasing the daily bag limit on Northern Pike in the Amnicon Lake chain of lakes
+2025 | 160325 | Supported in Douglas County, 22 yes to 9 no | Delay the opener of the early teal season
+2025 | 180125 | Supported in Eau Claire County, 91 yes to 18 no | Voluntary Public Access and Habitat Incentive Program (VPA-HIP) Funding
+2025 | 180425 | Supported in all 2 counties that voted on it | Designating the Hine's emerald dragonfly as the state insect and changing the designation of the honeybee to the state agricultural insect (requires legislation)
+2025 | 270125 | Supported in Jackson County, 25 yes to 6 no | Let's Grow Wisconsin's Forests
+2025 | 280225 | Supported in Jefferson County, 104 yes to 21 no | Keep our public lands clean
+2025 | 280325 | Supported in Jefferson County, 87 yes to 19 no | Cleaning fish on Lake Michigan and Lake Superior
+2025 | 290125 | Supported in Juneau County, 15 yes to 7 no | Allow hunters to place stands and ground blinds overnight on all state-owned land
+2025 | 320125 | Supported in La Crosse County, 55 yes to 10 no | Turkey Stamp Increase
+2025 | 360125 | Supported in Manitowoc County, 66 yes to 41 no | Return to in-person registration for safety reasons
+2025 | 370125 | Supported in Marathon County, 302 yes to 22 no | Ice Fishing Exemption to ATV Passenger Rules (legislation required)
+2025 | 370225 | Supported in Marathon County, 185 yes to 108 no | Change Muzzleloader Hunting Dates
+2025 | 380225 | Supported in Marinette County, 36 yes to 13 no | Extend the fish refuge on the Peshtigo River between March 1st and May 31st
+2025 | 380325 | Supported in Marinette County, 31 yes to 20 no | Create a fish refuge on the lower Menominee River from March 1st to May 31st
+2025 | 410425 | Supported in all 3 counties that voted on it | Protecting our Farmland, Water, Fish, Wildlife, and Public Health from Toxic Industrial Food Waste By-Products (Digestate) Produced by On-Farm Co-digesters (requires legislation)
+2025 | 410525 | Supported in Milwaukee County, 219 yes to 11 no | Reducing Windmill-Caused Bird Fatalities by 70%
+2025 | 440125 | Supported in Oneida County, 109 yes to 38 no | Logging Buffer Zones Along Recreation Areas in Wisconsin State Forests
+2025 | 440225 | Supported in Oneida County, 138 yes to 10 no | Reducing Panfish Limits on the Three Lakes Chain of Lakes
+2025 | 450125 | Supported in Outagamie County, 125 yes to 31 no | Double the cost of nonresident deer licenses
+2025 | 450325 | Supported in 1 of the 2 counties that voted on it | Establish a Limited Coyote Hunting Season in Wisconsin
+2025 | 450425 | Supported in Outagamie County, 139 yes to 12 no | Limit nonresident Bear permits (requires legislation)
+2025 | 450525 | Supported in Outagamie County, 124 yes to 13 no | Reauthorization of Knowles-Nelson Stewardship Program (requires legislation)
+2025 | 460525 | Supported in Ozaukee County, 40 yes to 6 no | Extend Deer and Turkey Registration Deadline from 5 p.m. to Midnight the Day After Recovery
+2025 | 500125 | Supported in Portage County, 104 yes to 41 no | Remove size limit of northern pike in Lake Emily (Portage County)
+2025 | 500225 | Supported in Portage County, 152 yes to 73 no | Allow underwater spearfishing for catfish
+2025 | 500325 | Voted down in Portage County, 81 yes to 135 no | Allow 5 hooks on an Alabama Rig
+2025 | 530225 | Supported in Richland County, 26 yes to 13 no | Allow Buck Hunting During the Holiday Hunt
+2025 | 540125 | Supported in Rock County, 61 yes to 12 no | Change the opening time for the start of the muskrat/mink season to 9 AM
+2025 | 540225 | Voted down in Rock County, 38 yes to 51 no | Allow Bicycle and E-Bike Use for Hunting and Scouting on Wisconsin DNR Public Land Trails
+2025 | 570225 | Voted down in Sauk County, 37 yes to 53 no | Improve the bobcat hunting opportunities statewide by changing the small game regulations allow the harvesting of bobcats without the shooting hour restrictions
+2025 | 570325 | Voted down in Sauk County, 18 yes to 74 no | Proposed revisions to Wisconsin Statute 29.314 - Shining Animals (legislation required)
+2025 | 570425 | Voted down in Sauk County, 33 yes to 62 no | Open all Wisconsin State Parks to all legal game Hunting and Trapping
+2025 | 580125 | Supported in Sawyer County, 38 yes to 9 no | Removing the artificials only restriction from inland trout regulations and educating trout anglers how to use bait with non-lethal hooks
+2025 | 640125 | Supported in Vilas County, 130 yes to 42 no | Establish a waiting period for deer hunting licenses purchased during the open season
+2025 | 640225 | Supported in Vilas County, 103 yes to 58 no | Require tree stands on state land north of highway 64 to be removed daily
+2025 | 640425 | Supported in Vilas County, 75 yes to 74 no | Lake trout season on Trout Lake (Vilas County)
+2025 | 650125 | Supported in Walworth County, 48 yes to 3 no | Designate Lake Beulah as a Trophy Northern Pike Lake
+2025 | 670125 | Supported in Washington County, 71 yes to 11 no | Minimum metallic cartridge requirements for whitetail deer hunting
+2025 | 670225 | Supported in Washington County, 58 yes to 35 no | Target specific wolf predation control
+2025 | 680125 | Supported in Waukesha County, 295 yes to 34 no | Create a Rule under NR10 or Chapter 29 that requires landowner permission to engage in an activity regulated under chapter 29
+2025 | 680225 | Supported in Waukesha County, 285 yes to 55 no | Increase the Wisconsin Fishing Guide License Fee (legislation required)
+2025 | 690125 | Supported in Waupaca County, 120 yes to 14 no | Eliminate dividing the state into a Northern Area and a Southern Area for shooting hours
+2025 | 700125 | Supported in Waushara County, 32 yes to 5 no | New panfish harvest regulation from 25 daily bag limit to 10 daily bag limit on Long Lake in Oasis, Waushara County
+2025 | 700225 | Supported in Waushara County, 27 yes to 6 no | Defining the use of an on-lead dog for deer recovery as not hunting with a dog?
+2025 | 710125 | Supported in Winnebago County, 64 yes to 57 no | Leaving decoys out on private ponds
+2025 | 710225 | Supported in Winnebago County, 93 yes to 30 no | Reforming the Upriver Sturgeon Spearing Tag Application Process to Reduce Wait Times and Increase Funding for Resource Management
+2025 | 710325 | Supported in Winnebago County, 67 yes to 46 no | Proposal to Extend the Open Period for Purchasing Sturgeon Spearing Licenses
+2024 | 040124 | Supported in Bayfield County, 161 yes to 60 no | Amend Black Bear Baiting Regulations
+2024 | 040224 | Supported in Bayfield County, 142 yes to 81 no | End Coyote Contests
+2024 | 070124 | Supported in Burnett County, 27 yes to 13 no | Water Management Plans for Man-Made Flowages Built and Managed By the WDNR
+2024 | 080124 | Supported in Calumet County, 71 yes to 25 no | Reducing turkey tags to a maximum of two per hunter per year.
+2024 | 110124 | Supported in Columbia County, 75 yes to 26 no | Updating Wisconsin's panfish limit structure
+2024 | 130124 | Supported in 3 of the 4 counties that voted on it | Accountability for poor hounding practices which endanger hounds and wildlife.
+2024 | 130224 | Supported in Dane County, 428 yes to 190 no | Enhance Deer Management Zones
+2024 | 130324 | Supported in 3 of the 4 counties that voted on it | Establish a Seasonal Hunt of the Coyote in Wisconsin (requires legislation)
+2024 | 130424 | Supported in Dane County, 369 yes to 292 no | Improve Deer Harvest Potential
+2024 | 130524 | Supported in Dane County, 742 yes to 178 no | Increasing Wisconsin Fishing Licenses (Requires Legislation)
+2024 | 130624 | Supported in Dane County, 812 yes to 192 no | Lead Ammo and Wisconsin Wildlife Risks (Requires Legislation)
+2024 | 130724 | Supported in Dane County, 659 yes to 146 no | RESTRICT HOUND TRAINING AND CHASING THE BLACK BEAR
+2024 | 130924 | Supported in all 5 counties that voted on it | Sandhill crane stamp to help farmers experiencing crop damage.
+2024 | 140124 | Supported in Dodge County, 116 yes to 31 no | Panfish Limit on Beaver Dam Lake
+2024 | 160124 | Supported in Douglas County, 68 yes to 15 no | Build Accessibility Cabins in State Owned Campgrounds
+2024 | 180124 | Voted down in Eau Claire County, 57 yes to 90 no | Bowhunter only deer season (requires legislation)
+2024 | 180224 | Supported in Eau Claire County, 83 yes to 78 no | Come home to hunt and fish with friends and family (Requires Legislation)
+2024 | 180324 | Voted down in Eau Claire County, 51 yes to 90 no | Create a distinct authorization and harvest opportunity for traditional archers. (Requires Legislation)
+2024 | 180424 | Supported in all 3 counties that voted on it | Free-roaming Cats Listed as Invasive Species
+2024 | 180524 | Supported in Eau Claire County, 108 yes to 44 no | Reciprocity of non-resident hunting and fishing license fees (Requires Legislation)
+2024 | 200124 | Voted down in Fond du Lac County, 82 yes to 95 no | Removing the 14" size limit on Largemouth Bass in the Lake Winnebago System
+2024 | 210124 | Supported in Forest County, 25 yes to 24 no | Revisit dog depredation and vet bill reimbursement for current realities (Requires Legislation)
+2024 | 220124 | Supported in Grant County, 33 yes to 11 no | Upper Mississippi River National Wildlife and Fish Refuge Beaver Trapping Season
+2024 | 230124 | Supported in Green County, 37 yes to 9 no | Align Raccoon and Coyote seasons for nesting game birds and nuisance management.
+2024 | 310124 | Supported in Kewaunee County, 22 yes to 17 no | Adopt a 4 Point Antler Restriction in Wisconsin
+2024 | 330124 | Supported in all 4 counties that voted on it | Increase the jaw spread limit of foothold traps for water sets
+2024 | 350124 | Supported in Lincoln County, 101 yes to 10 no | Limit areas where Wake-boats can be operated and require that Ballast tanks must be completely emptied
+2024 | 360124 | Supported in Manitowoc County, 91 yes to 48 no | Allow DNR Wardens to enforce local ordinances on all Wisconsin Lakes (Requires Legislation)
+2024 | 370124 | Supported in Marathon County, 223 yes to 27 no | Reduced Panfish Harvest Regulation - Big Bass Lake, Marathon County WI
+2024 | 370224 | Supported in Marathon County, 157 yes to 34 no | Wisconsin Deer Zone - Lincoln County
+2024 | 380124 | Supported in Marinette County, 53 yes to 12 no | Migratory Bird Zone Change for the Bay of Green Bay
+2024 | 380224 | Voted down in Marinette County, 31 yes to 53 no | Moving the opening date of bow season to October 1st
+2024 | 410424 | Supported in Milwaukee County, 229 yes to 44 no | Wisconsin Elk Herd Management
+2024 | 440124 | Supported in all 2 counties that voted on it | Guide Licensing Requirements
+2024 | 440224 | Supported in Oneida County, 309 yes to 42 no | Reducing panfish limits on Three Lakes Chain of Lakes
+2024 | 450124 | Supported in Outagamie County, 131 yes to 75 no | Add CDAC Seat for out of county resident landowners
+2024 | 450224 | Supported in Outagamie County, 233 yes to 20 no | Double the cost of Nonresident hunting licenses (requires legislation)
+2024 | 450324 | Supported in Outagamie County, 212 yes to 13 no | Sportsman License (Gun &Bow) Option (Requires Legislation)
+2024 | 450424 | Voted down in Outagamie County, 74 yes to 87 no | Turkey Hunt Day of the Week (Requires Legislation)
+2024 | 460124 | Supported in Ozaukee County, 45 yes to 39 no | Restructuring of the Muzzleloader season in Wisconsin Farmland Zones
+2024 | 500124 | Supported in Portage County, 112 yes to 46 no | Open the harvest of catfish to underwater spearfishing
+2024 | 500224 | Supported in Portage County, 98 yes to 52 no | Remove the use of SCUBA while underwater spearfishing
+2024 | 520124 | Supported in Racine County, 63 yes to 55 no | Creation of a Tundra Swan season in Wisconsin
+2024 | 560324 | Supported in Saint Croix County, 124 yes to 26 no | Protection of lakes, streams, and their water, fish, and wildlife from pollution caused by animal manure and commercial fertilizer
+2024 | 560424 | Supported in all 2 counties that voted on it | Resolution to clarify or create minimum dimensions for seasonal campsites within shorelands. (Requires legislation)
+2024 | 560524 | Supported in 3 of the 4 counties that voted on it | Wisconsin DNR Support of Farmers with Non-lethal Predator Prevention Programs (Legislation Required)
+2024 | 560624 | Supported in all 2 counties that voted on it | Wisconsin needs to create a wastewater standard in SPS 383 Appendix A for seasonal campgrounds because without one, water pollution is likely to occur. (Requires Legislation)
+2024 | 580124 | Supported in Sawyer County, 138 yes to 15 no | Depth Criterion for Operation of Wake Enhancing Watercraft
+2024 | 590124 | Supported in Shawano County, 45 yes to 40 no | Updating wolf depredation compensation and deterrance protocols (requires legislation)
+2024 | 600124 | Supported in Sheboygan County, 119 yes to 53 no | Allowing the use of Cast nets for Smelt fishing
+2024 | 640224 | Supported in Vilas County, 269 yes to 117 no | Habitat Stamp (Requires Legislation)
+2024 | 640324 | Supported in Vilas County, 309 yes to 78 no | Panfish regulations and limits for lakes 50 acres or less with public access
+2024 | 640424 | Supported in Vilas County, 262 yes to 107 no | Wildlife Management on State Owned Properties
+2024 | 640524 | Supported in Vilas County, 197 yes to 166 no | Bass regulations and limits for lakes 50 acres or less with public access
+2024 | 650124 | Supported in Walworth County, 99 yes to 21 no | Start first spring turkey season the Wednesday prior to April 15
+2024 | 660124 | Supported in Washburn County, 64 yes to 32 no | Adding northern pike in native musky waters to the list of detrimental fish in NR20.38
+2024 | 670124 | Supported in Washington County, 145 yes to 45 no | All riparian owners should have input and voting capability on lake management decisions by lake associations (Requires legislation)
+2024 | 670224 | Voted down in Washington County, 79 yes to 92 no | Help Wisconsin farmland zones manage whitetail deer population
+2024 | 670324 | Supported in Washington County, 111 yes to 50 no | Military / Veterans Waterfowl Hunting season Proposal
+2024 | 680224 | Supported in Waukesha County, 401 yes to 238 no | Ban unapproved fishing contests or tournaments on small lakes.
+2024 | 680324 | Supported in Waukesha County, 342 yes to 116 no | Creation of a Wisconsin Sport Fishing Board (Requires Legislation)
+2024 | 680724 | Voted down in Waukesha County, 57 yes to 424 no | Preventing the Harvest and Selling of Commercially Caught Game Fish (By Catch) in Lake Michigan. ( Requires Legislation)
+2024 | 680824 | Supported in Waukesha County, 382 yes to 58 no | Proposed Reduction in the Wisconsin Steelhead Daily Bag Limit to 3 Fish Per Day, Per Person, for the Lake proper, Shoreline, and the Tributaries Leading into Lake Michigan
+2024 | 681024 | Supported in Waukesha County, 510 yes to 66 no | Voluntary Donations to DNR Safety Programs
+2024 | 700124 | Supported in Waushara County, 34 yes to 20 no | Eliminate the Tuesday closest to May 3 hunting closure on the public lands that contain segments of the Ice Age Trail and this rule is implemented (May require legislation)
+2024 | 700224 | Supported in Waushara County, 35 yes to 21 no | There are many counties in Wisconsin that have an overpopulation of whitetail deer after the 9 Day Gun and Muzzleloader deer harvest season.
+2024 | 720224 | Supported in Wood County, 72 yes to 53 no | Brook Trout Limits in Wisconsin
+2024 | 720324 | Voted down in Wood County, 54 yes to 92 no | Implementing Foot Snares for Bear Management in Wisconsin (requires legislation)
+2024 | 720524 | Supported in Wood County, 112 yes to 46 no | PROTECTION OF SPAWNING WALLEYES IN WISCONSIN RIVER FROM CASTLE ROCK DAM UPSTREAM TO SCOTT STREET BRIDGE - WAUSAU
+2024 | 720624 | Supported in Wood County, 79 yes to 35 no | Using BMP traps for canines and beaver
+2023 | 020123 | Supported in 30 of the 31 counties that voted on it | Include educational material on lead in all hunter education and fishing / hunting literature produced by the WI DNR
+2023 | 030123 | Supported in Barron County, 40 yes to 10 no | Nesting Bird Conservation Reward Program - A reward to trappers to help reduce the overpopulation of fur bearing animals such as coyotes, raccoons, striped skunks, opossums & red fox.
+2023 | 040123 | Supported in Bayfield County, 109 yes to 29 no | Amend Black Bear Bait Regulations
+2023 | 040223 | Supported in Bayfield County, 96 yes to 46 no | End All Wildlife Killing Contests
+2023 | 040423 | Supported in all 18 counties that voted on it | Keep Cats Indoors Education
+2023 | 040523 | Supported in 31 of the 32 counties that voted on it | Removal of administrative barriers to Stewardship Program projects (Legislation Required)
+2023 | 040623 | Supported in 33 of the 35 counties that voted on it | Wisconsin DNR Support of Farmers with Non-lethal Predator Prevention Programs (Legislation Required)
+2023 | 050123 | Supported in Brown County, 92 yes to 53 no | Ban target practice in State managed wildlife areas. (legislation/rulemaking required)
+2023 | 050423 | Supported in all 8 counties that voted on it | Urging powerline companies not to mow low native vegetation in summer
+2023 | 060123 | Supported in Buffalo County, 28 yes to 3 no | Restrict Guided Ice Fishing With Airboats
+2023 | 070123 | Supported in Burnett County, 14 yes to 6 no | AIS (aquatic invasive species) Funding
+2023 | 070223 | Supported in 0 of the 2 counties that voted on it | HUNTING AND TRAPPING IN STATE PARKS
+2023 | 090123 | Supported in Chippewa County, 79 yes to 8 no | Evaluate the Impact Boats Designed for Wake Surfing May Have on Fisheries, Waterways, other Lake Users, and the Riparian Zone
+2023 | 090323 | Voted down in Chippewa County, 39 yes to 48 no | Slow the spread of CWD in our state by banning the baiting and feeding of deer state-wide.
+2023 | 110123 | Supported in Columbia County, 47 yes to 14 no | Give the option of an archery tag or gun tag with purchase of sports license (may require legislation)
+2023 | 130123 | Supported in Dane County, 339 yes to 167 no | Allow the DNR to sell voluntary asset tags for valuable recreational equipment via Go Wild.
+2023 | 130223 | Supported in Dane County, 453 yes to 136 no | Ballast System Inspection Requirement
+2023 | 130323 | Supported in Dane County, 497 yes to 50 no | Chocolate Bear Bait Educational Outreach Volunteer Initiative
+2023 | 130423 | Supported in Dane County, 259 yes to 190 no | Ending extended deer seasons (requires legislation)
+2023 | 130523 | Supported in all 2 counties that voted on it | Give Coyotes Protections from Year-Round Open Season Hunting
+2023 | 130723 | Supported in Dane County, 502 yes to 113 no | Phase out lead in hunting with firearms by 2030
+2023 | 130823 | Supported in Dane County, 516 yes to 48 no | Prohibit Chocolate Bear Baits
+2023 | 130923 | Supported in Dane County, 342 yes to 29 no | Protect brook trout population on Sixmile Branch in Grant County, southern Wisconsin
+2023 | 131023 | Supported in all 2 counties that voted on it | Reduce the Hound Training Season Pursuing the Black Bear (legislation required)
+2023 | 131223 | Supported in Dane County, 499 yes to 38 no | The Eastern Bluebird and other Grassland Birds are declining at an unprecedented rate in Wisconsin
+2023 | 131523 | Supported in Dane County, 223 yes to 201 no | Wisconsin government provide citizen-scientist residents 2.5 micrometer Particulate Matter PM2.5 air quality monitors to end residential wood burning, which emits excessive hyper-localized PM 2.5 health harm to near neighbors. (requires legislation)
+2023 | 131623 | Voted down in Dane County, 209 yes to 217 no | Wisconsin government use citizen-scientist online data of PM2.5 residential wood burning emissions from hyper- localized Purpleair monitors to enforce ordinance or law to shut down residential wood burning for neighbor health. (requires legislation)
+2023 | 140123 | Supported in Dodge County, 64 yes to 15 no | Create and implement plans for a sustainable wild pheasant population in Wisconsin
+2023 | 160123 | Supported in Douglas County, 34 yes to 8 no | Bonus Antlerless Deer Harvest Authorization Process is Discriminatory
+2023 | 160323 | Supported in Douglas County, 38 yes to 11 no | Wake boats cause property damage and endanger lives.
+2023 | 170123 | Supported in Dunn County, 31 yes to 10 no | Open the Hoffman Hills State Recreation Area to all legal hunting seasons
+2023 | 200123 | Supported in Fond du Lac County, 78 yes to 29 no | Establish a 15" size limit for Walleye and Sauger on the Winnebago System including all of the Fox and Wolf Rivers up to the first impassable dam.
+2023 | 200223 | Supported in Fond du Lac County, 87 yes to 17 no | Establish a Daily Bag limit for White Bass
+2023 | 200323 | Supported in Fond du Lac County, 83 yes to 20 no | Reduce Panfish Bag Limit on Wolf Lake (Fond du Lac County) to 10 Fish
+2023 | 200523 | Supported in Fond du Lac County, 71 yes to 17 no | Remove the size limit on Northern Pike on the Sheboygan River (Fond du Lac County)
+2023 | 200623 | Supported in Fond du Lac County, 70 yes to 22 no | Remove the size limit on Northern Pike on Wolf Lake (Fond du Lac County)
+2023 | 210123 | Supported in Forest County, 37 yes to 10 no | Ban on Use of Chocolate and Cocoa Derivatives in Bear Baiting
+2023 | 220123 | Supported in all 4 counties that voted on it | Change the starting time for Muskrat/Mink Season to 6 AM
+2023 | 220223 | Supported in Grant County, 17 yes to 13 no | CURRENT STATE LAW PROHIBTS A PERSON FROM RETRIEVING A HUNTING DOG FROM A NEIGHBORING PROPERTY
+2023 | 250123 | Supported in Iowa County, 10 yes to 6 no | Alternative to every weekday noon closure of pheasant hunting hours on state properties
+2023 | 260123 | Supported in Iron County, 26 yes to 13 no | Changes to Smallmouth Bass Regulation on Turtle Flambeau Flowage and Trude Lake
+2023 | 280123 | Supported in Jefferson County, 51 yes to 25 no | Ban LiveScope and 360 degree imaging locators in Wisconsin waters
+2023 | 340223 | Supported in Langlade County, 39 yes to 10 no | REDUCE DAILY BAG LIMIT FOR PANFISH ON MARY LAKE (LANGLADE COUNTY)
+2023 | 350123 | Supported in Lincoln County, 59 yes to 7 no | Add Lake Alice in Lincoln County to the list of lakes with a 25/10 panfish regulation
+2023 | 350423 | Supported in Lincoln County, 55 yes to 16 no | Require All Motorized Vehicles to adhere to Reduced Speed Restrictions on Frozen Waterways.
+2023 | 350523 | Supported in Lincoln County, 38 yes to 22 no | Requiring Registration for Any Motorized Vehicle on Public Frozen Waterways
+2023 | 360123 | Supported in Manitowoc County, 62 yes to 13 no | Hazardous Wakes from Wake surfing Boats
+2023 | 370223 | Supported in Marathon County, 126 yes to 63 no | New Panfish Bag Limit
+2023 | 370323 | Supported in Marathon County, 136 yes to 28 no | Panfish Limit on Shawano Lake
+2023 | 370423 | Supported in Marathon County, 139 yes to 17 no | Reducing the panfish daily bag limit on Wadley Lake to 10 panfish total
+2023 | 380123 | Supported in Marinette County, 29 yes to 9 no | Allowing the Use of Handguns capable of using a fixed shothell for turkey hunting (legislation required)
+2023 | 410423 | Supported in Milwaukee County, 88 yes to 32 no | Repeal the commercial fishing law
+2023 | 410523 | Supported in Milwaukee County, 112 yes to 20 no | The DNR should implement NRB order FM-42-96
+2023 | 420123 | Supported in Monroe County, 19 yes to 8 no | Expanded opportunity for Deer Hunters with Disabilities
+2023 | 420223 | Supported in Monroe County, 12 yes to 4 no | fishing guide client saftey
+2023 | 450123 | Supported in Outagamie County, 140 yes to 6 no | Designating the monarch butterfly as Wisconsin's State Butterfly
+2023 | 450223 | Supported in Outagamie County, 97 yes to 46 no | Make the Youth Turkey Hunt state wide instead of zone specific.
+2023 | 500323 | Supported in Portage County, 91 yes to 12 no | Reduce Panfish Harvest on McDill Pond, Portage County
+2023 | 510123 | Supported in Price County, 55 yes to 9 no | Protective slot size for walleyes on Butternut Lake in Price County
+2023 | 560523 | Supported in Saint Croix County, 63 yes to 55 no | Limit hunting and trapping in state parks to reduce risks in conflicting use
+2023 | 570223 | Supported in Sauk County, 29 yes to 24 no | Multiple Preference Point Transfers (requires legislation)
+2023 | 600423 | Supported in Sheboygan County, 88 yes to 10 no | Removing the size limit on Northern Pike in the Glenbeulah Mill Pond
+2023 | 640123 | Supported in Vilas County, 404 yes to 227 no | Ban use of wake boat ballast systems in Presque Isle Township (requires legislation)
+2023 | 640223 | Supported in Vilas County, 431 yes to 104 no | Pier Removal dates for public Piers
+2023 | 640323 | Supported in Vilas County, 418 yes to 229 no | Prohibit intentional magnification of wakes for wakesurfing because State boat wake laws are obsolete. (Requires Legislation)
+2023 | 640423 | Supported in Vilas County, 426 yes to 228 no | Regulation of wake surfing boats is necessary to protect our lakes, personal property and safety of everyone else using the lake. (requires legislation)
+2023 | 640523 | Supported in Vilas County, 416 yes to 235 no | Wake boat ballast systems violate current Wisconsin regulations.
+2023 | 640623 | Supported in Vilas County, 330 yes to 54 no | Willow Flowage Panfish Bag Limit
+2023 | 650223 | Supported in Walworth County, 108 yes to 18 no | Increasing the musky size limit to 50 inches on Lake Delavan
+2023 | 660223 | Supported in Washburn County, 34 yes to 6 no | Protective Limitations on PFAS Compounds
+2023 | 660323 | Supported in Washburn County, 25 yes to 8 no | Remove Bait Minnow Restrictions
+2023 | 670123 | Supported in Washington County, 123 yes to 35 no | Eliminate the use of submerged artificial light sources that attract and school fish and other aquatic life in the waters of Wisconsin
+2023 | 670223 | Supported in Washington County, 138 yes to 16 no | Reduce panfish bag limit from 25 to 10 on Amy Belle Lake in Washington County
+2023 | 670423 | Supported in Washington County, 70 yes to 44 no | Require ruffed grouse hunters to register for a free state certification similar to the federal HIP (Hunter Information Program) currently required of migratory bird hunters
+2023 | 680123 | Supported in Waukesha County, 224 yes to 104 no | Adjust the Time Period Bear Baiting Is Allowed
+2023 | 680323 | Supported in Waukesha County, 216 yes to 70 no | Hook and Line Fishing Modification to Enhance Motor Troll Fishing on Lake Michigan and Superior (requires legislation)
+2023 | 690123 | Supported in Waupaca County, 48 yes to 29 no | Antlerless only youth hunt every other year
+2023 | 690223 | Supported in Waupaca County, 50 yes to 25 no | Group bagging of antlerless deer in farmland zones (requires legislation)
+2023 | 690523 | Voted down in Waupaca County, 36 yes to 44 no | Resume Bear Trapping In Wisconsin-Cable trap
+2023 | 690623 | Supported in Waupaca County, 47 yes to 36 no | Senior hunt to run concurrent with youth hunt.
+2023 | 690723 | Voted down in Waupaca County, 37 yes to 46 no | Resume Bear Trapping In Wisconsin-Live trap
+2023 | 720223 | Voted down in Wood County, 39 yes to 60 no | Reduce use of lead in the field by increasing the cost
+2023 | 720423 | Supported in Wood County, 75 yes to 17 no | Senior Patron License
+2022 | 010122 | Supported in all 47 counties that voted on it | Affirm Knowles Nelson Forever Stewardship
+2022 | 010222 | Supported in 11 of the 21 counties that voted on it | Ban the use of hounds when hunting wolves
+2022 | 010322 | Supported in all 24 counties that voted on it | DNR Support For Clean Water
+2022 | 010422 | Supported in 19 of the 20 counties that voted on it | End Lead Poisoning of Bald Eagles
+2022 | 010522 | Supported in all 48 counties that voted on it | Getting Politics out of Conservation (requires legislation)
+2022 | 010622 | Supported in all 18 counties that voted on it | Stopping illegal Killing & Injury of Wildlife
+2022 | 020122 | Supported in all 5 counties that voted on it | Adjust the Time Period Bear Baiting Is Allowed
+2022 | 020322 | Supported in 7 of the 8 counties that voted on it | Black Bear Bait Regulations
+2022 | 020422 | Supported in Ashland County, 90 yes to 36 no | Ecocide (as in the killing of the nature of a place).
+2022 | 020522 | Supported in 5 of the 11 counties that voted on it | End Killing Contests in Wisconsin
+2022 | 020622 | Supported in 16 of the 23 counties that voted on it | Restrict Lead Fishing Tackle in Wisconsin
+2022 | 020722 | Supported in all 5 counties that voted on it | Term Limits for WCC Advisory Committee Members
+2022 | 020822 | Supported in 9 of the 18 counties that voted on it | WCC to Oppose Recreational Sandhill Crane Hunting in Wisconsin
+2022 | 030222 | Supported in 5 of the 14 counties that voted on it | Ban Coyote Killing Contests
+2022 | 030522 | Voted down in Barron County, 38 yes to 139 no | CWD testing of all hunter harvested deer
+2022 | 030622 | Supported in all 21 counties that voted on it | Funding for WI Farmers for Non-Lethal Predator Prevention Programs
+2022 | 040222 | Supported in all 3 counties that voted on it | Ban Chocolate Bear Bait
+2022 | 040622 | Supported in Bayfield County, 326 yes to 36 no | Continue the option for all WCC meetings to have virtual access
+2022 | 040822 | Supported in 13 of the 14 counties that voted on it | Eliminate Compensation for Hound Owners
+2022 | 040922 | Supported in 8 of the 11 counties that voted on it | Eliminate Nighttime Hunting of Wolf and Coyote on Public Land Designated for Recreational Multi Use
+2022 | 041022 | Supported in Bayfield County, 294 yes to 102 no | Eliminate the two-month summer period designated for training hounds to pursue bear in Wisconsin.
+2022 | 041522 | Supported in all 4 counties that voted on it | Grant authority for WI DNR Conservation Officers to issue trespass citations
+2022 | 041622 | Supported in Bayfield County, 284 yes to 49 no | Panfish Limits On Delta Lake, Bayfield County
+2022 | 041722 | Supported in all 5 counties that voted on it | REDUCE THE HOUND TRAINING SEASON PURSUING THE BLACK BEAR
+2022 | 041822 | Supported in all 6 counties that voted on it | Remote Voting for WCC Delegates
+2022 | 041922 | Supported in 14 of the 19 counties that voted on it | Restrict Lead Ammunition for Hunting in Wisconsin
+2022 | 042222 | Supported in all 2 counties that voted on it | Trap Warnings to Ensure Public Safety
+2022 | 042422 | Supported in 5 of the 9 counties that voted on it | Hound Training using Live Captive Animals
+2022 | 050222 | Supported in Brown County, 260 yes to 138 no | Allowing maple sap collection from state lands
+2022 | 050322 | Supported in all 15 counties that voted on it | DNR support for Every Kid Outdoors Legislation
+2022 | 050622 | Supported in Brown County, 379 yes to 26 no | Resolution to Reduce Politics in Wisconsin Conservation Policy
+2022 | 050922 | Voted down in Brown County, 184 yes to 218 no | Senior Firearm Deer Hunt Implemention
+2022 | 051022 | Supported in 7 of the 11 counties that voted on it | Wisconsin Northern Pike Ice Spearing
+2022 | 060222 | Supported in Buffalo County, 58 yes to 12 no | Bobcat shooting hours restrictions
+2022 | 060422 | Voted down in Buffalo County, 23 yes to 49 no | Wisconsin Archery 9 Day Velvet Buck Only Season
+2022 | 080222 | Supported in all 3 counties that voted on it | Enforce Limited Term for Natural Resources Board Members
+2022 | 090122 | Supported in Chippewa County, 168 yes to 114 no | Chippewa River/Lake Wissota Daily panfish/crappie bag limit decrease
+2022 | 090322 | Supported in Chippewa County, 186 yes to 100 no | Establishing new panfish regulations for a sustainable trophy fishery
+2022 | 090522 | Voted down in Chippewa County, 99 yes to 149 no | Legalize ATV's on all Wisconsin snowmobile trails during during the regular open season only.
+2022 | 090622 | Supported in Chippewa County, 123 yes to 83 no | Traditions NitroFire Muzzleloader
+2022 | 090722 | Supported in Chippewa County, 138 yes to 69 no | Transportation of Fish Rule Change
+2022 | 100122 | Supported in all 6 counties that voted on it | Alley Cropping Incentives
+2022 | 100222 | Supported in Clark County, 64 yes to 63 no | Funding for WI Farmers for Non-Lethal Predator Prevention Programs 2
+2022 | 100322 | Supported in Clark County, 111 yes to 23 no | Mead Lake (Clark County) Panfish bag limit initiative
+2022 | 100422 | Supported in Clark County, 123 yes to 9 no | Northern and Central WI pheasant stocking
+2022 | 100522 | Supported in Clark County, 83 yes to 45 no | Panfish limits
+2022 | 100622 | Supported in Clark County, 104 yes to 26 no | Reduction of Pan fishing on Mead Lake in Clark County
+2022 | 110522 | Supported in Columbia County, 98 yes to 31 no | Simplifying the permit system for holding a field trial event on class II dog training grounds
+2022 | 110722 | Supported in all 3 counties that voted on it | Wisconsin Conservation Fund to Minimize and Mitigation Impacts of Lead on Wildlife and Human Health
+2022 | 130322 | Supported in 2 of the 3 counties that voted on it | Avoid All New Fossil Fuel Infrastructure
+2022 | 130422 | Supported in all 2 counties that voted on it | Ban Captive Hounding of Mammals
+2022 | 130622 | Supported in Dane County, 1727 yes to 262 no | Ban the use of dogs for hunting wolves
+2022 | 130722 | Supported in Dane County, 1524 yes to 372 no | Ban the Use of Dogs on Wild Animals
+2022 | 130922 | Supported in Dane County, 1361 yes to 460 no | Banning trapping on public lands
+2022 | 131322 | Supported in Dane County, 1783 yes to 64 no | Do you favor the Conservation Congress working with the Department to ensure remote access to all public meetings; WCC, DNR, NRB and CDAC etc.?
+2022 | 131822 | Supported in Dane County, 1487 yes to 167 no | Establish best practices for public involvement in nuisance goose depopulation
+2022 | 131922 | Voted down in Dane County, 471 yes to 640 no | Establishing a nine day muzzle-loader season beginning on the Saturday closest to October 15th of each year.
+2022 | 132022 | Supported in Dane County, 1402 yes to 286 no | Funding for WI Farmers for Non-Lethal Predator Prevention Programs 1
+2022 | 132122 | Supported in Dane County, 1660 yes to 257 no | Get the Lead Out of Ammunition
+2022 | 132222 | Supported in 2 of the 8 counties that voted on it | Give Coyotes Protections from Year- Round Open Season Hunting
+2022 | 132522 | Supported in Dane County, 1305 yes to 160 no | Making the Conservation Congress Election & Vote Transparent & Accessible to All
+2022 | 132622 | Supported in Dane County, 1524 yes to 84 no | Natural Resources Board Membership Terms
+2022 | 132722 | Supported in Dane County, 1365 yes to 353 no | Permit Required for Private Hunting Tournaments
+2022 | 132822 | Supported in Dane County, 1428 yes to 62 no | Plant and conserve wild rice on and around the Wisconsin river*
+2022 | 132922 | Supported in Dane County, 1612 yes to 153 no | Preventing Illegal Shooting of Protected Bird Species
+2022 | 133022 | Supported in Dane County, 1552 yes to 173 no | Prohibit the Use of Chocolate in Bear Baiting
+2022 | 133322 | Supported in Dane County, 1611 yes to 228 no | Restrict Lead Ammunition for Hunting in Wisconsin 2
+2022 | 133722 | Supported in Dane County, 767 yes to 175 no | The Department of Natural Resources should not develop of Distinct Population Segment (DPS) of Lake Winnebago Sturgeon
+2022 | 133822 | Supported in Dane County, 1519 yes to 97 no | Wake Surfing Boats Causing Hazardous Wakes 1500+ acre lakes
+2022 | 133922 | Supported in Dane County, 1545 yes to 95 no | Wake Surfing Boats Causing Hazardous Wakes >1500 acres
+2022 | 140422 | Supported in Dodge County, 260 yes to 20 no | Do you favor the Conservative Congress working with the Department to ensure remote access to all meetings: WCC, DNR, NRB, and CDAC etc?
+2022 | 140822 | Supported in 0 of the 3 counties that voted on it | Hunting and Trapping in State Parks
+2022 | 140922 | Voted down in Dodge County, 62 yes to 173 no | Placing lake sturgeon on the USFWS Endangered Species List
+2022 | 150222 | Supported in Door County, 50 yes to 16 no | Amend Wisconsin Administrative Rule 10.104 (5)(b) to establish an additional CDAC member seat to represent the interests of the natural heritage of Wisconsin. (requires legislation)
+2022 | 150422 | Supported in Door County, 59 yes to 27 no | Funding for WI Farmers for Non-Lethal Predator Prevention Programs 3
+2022 | 150622 | Supported in Door County, 87 yes to 7 no | Out of State Hunting License fees.
+2022 | 150722 | Supported in Door County, 55 yes to 41 no | WCC to Oppose Recreational Crane Hunting in Wisconsin
+2022 | 160122 | Supported in Douglas County, 90 yes to 20 no | "Vets on the Lake" Veterans free fishing weekend
+2022 | 160522 | Supported in Douglas County, 63 yes to 15 no | Biosolids Testing & Initiatives
+2022 | 160822 | Supported in Douglas County, 88 yes to 7 no | Perform Groundwater study at the Brule State Fish Hatchery
+2022 | 180422 | Supported in Eau Claire County, 125 yes to 105 no | Ban the use of dogs/hounds to hunt wolves in the state of Wisconsin. (Requires legislative action to remove from State Statute 29.185(6)(c) as an authorized hunting method)
+2022 | 180822 | Voted down in Eau Claire County, 92 yes to 92 no | Expand Archery Opportunities
+2022 | 200622 | Supported in Fond du Lac County, 229 yes to 76 no | Fishing in the sturgeon hole
+2022 | 210122 | Supported in Forest County, 85 yes to 27 no | Bonus Antlerless Deer Harvest Authorizations Random Drawing
+2022 | 210222 | Supported in Forest County, 75 yes to 57 no | Change the Forest County Trolling Regulation to "1 hook, bait or lure per person: 3 lines maximum per boat" as stated in the Wisconsin DNR Fishing Regulations, 2021-2022. aligning Forest County with all of the northern-most counties including Florence, Vilas, Oneida, Lincoln and Sawyer counties
+2022 | 220422 | Supported in Grant County, 74 yes to 35 no | Preserve Mississippi Morel mushroom growth and harvest availability.
+2022 | 270122 | Supported in Jackson County, 66 yes to 26 no | Allow for bowfishing salmon during the fall spawning run.
+2022 | 290222 | Supported in Juneau County, 32 yes to 20 no | Hunter Nations actions unaligned with the values of WI stakeholders in the process of natural resources management.
+2022 | 310122 | Supported in Kewaunee County, 48 yes to 34 no | Adopt a 4 Point Antler Restriction in Wisconsin
+2022 | 320822 | Supported in La Crosse County, 67 yes to 33 no | Improving Moose Lake (Sawyer County) Crappie Resource (slot size)
+2022 | 320922 | Supported in La Crosse County, 131 yes to 25 no | Reciprocating license fee
+2022 | 350522 | Supported in Lincoln County, 200 yes to 84 no | Use of infrared light for scanning while hunting predators.
+2022 | 360122 | Supported in Manitowoc County, 125 yes to 42 no | Divide turkey hunting Zone 2 into a north and south zone (2N & 2S).
+2022 | 360522 | Supported in Manitowoc County, 173 yes to 66 no | SANDHILL CRANE HUNTING SEASON
+2022 | 370222 | Supported in Marathon County, 348 yes to 116 no | Catch and Release Bass Fishing Outlying waters of Green Bay and Lake Michigan within 1/4 mile of Washington, Detroit, Plum, Pilot, Hog or Rock Islands
+2022 | 370322 | Voted down in Marathon County, 268 yes to 294 no | Creating quality deer hunting areas throughout the state
+2022 | 370422 | Supported in Marathon County, 387 yes to 132 no | Emma Lake Panfish Bag Limit Reduction to 15/5
+2022 | 370622 | Supported in Marathon County, 495 yes to 174 no | Increase the number of days for the State Youth Spring Turkey Hunt from 2 to 3
+2022 | 370722 | Supported in Marathon County, 433 yes to 134 no | Lake Wausau Northern Pike Slot Limit
+2022 | 370822 | Supported in Marathon County, 494 yes to 123 no | Reducing daily bag limits in response to increases in pressure and technological advancements.
+2022 | 370922 | Supported in Marathon County, 478 yes to 69 no | Reducing pan fish bag limits on Norrie Lake to 10 fish of each species from the current 25
+2022 | 371122 | Supported in Marathon County, 436 yes to 92 no | Spirit River Flowage Panfish Bag Limit Reduction to 10
+2022 | 380222 | Supported in Marinette County, 118 yes to 14 no | Enable trackers to dispatch wounded game (requires legislation)
+2022 | 380522 | Supported in Marinette County, 91 yes to 38 no | Reduction of Turkey population to increase Ruffed Grouse numbers.
+2022 | 380722 | Supported in Marinette County, 103 yes to 14 no | Trapping and Shipping Ruffed Grouse out of state.
+2022 | 390122 | Supported in 0 of the 2 counties that voted on it | Ban the Use of Dogs on Wild Mammals in Wisconsin
+2022 | 390222 | Voted down in Marquette County, 24 yes to 45 no | Ban Trapping on Wisconsin Public Lands including State Parks
+2022 | 410322 | Supported in Milwaukee County, 225 yes to 135 no | Allow electronic anchoring for Open water duck hunting
+2022 | 410822 | Supported in Milwaukee County, 186 yes to 82 no | Changing dates for open water duck season
+2022 | 410922 | Supported in all 2 counties that voted on it | Creating More Democracy in the Wisconsin Conservation Congress
+2022 | 411022 | Supported in Milwaukee County, 278 yes to 41 no | DNR should fully implement the 1996 Natural Resources Board Order (FM-42-96) regarding commercial lake trout harvest on Lake Superior
+2022 | 411422 | Supported in Milwaukee County, 241 yes to 106 no | Eliminate December Doe only hunt in all Northern Forest Zones
+2022 | 411822 | Supported in Milwaukee County, 386 yes to 131 no | End the sale of lead core bullets to save our eagles
+2022 | 412422 | Supported in Milwaukee County, 272 yes to 33 no | Request the Conservation Congress to approve all Advisory Committee Meeting Minutes
+2022 | 412822 | Supported in Milwaukee County, 378 yes to 96 no | Updating the Wisconsin Wolf Management Plan
+2022 | 440322 | Supported in Oneida County, 251 yes to 69 no | Bass size and bag limit on Pelican Lake, Oneida County
+2022 | 441222 | Supported in Oneida County, 271 yes to 48 no | Panfish Daily limit on Pelican Lake, Oneida County
+2022 | 441322 | Supported in Oneida County, 297 yes to 59 no | Reducing panfish limits on Wisconsin River's Rainbow Flowage
+2022 | 450222 | Supported in Outagamie County, 280 yes to 151 no | Antler point restrictions and deer quality
+2022 | 450522 | Supported in Outagamie County, 242 yes to 159 no | Either sex holiday hunt
+2022 | 450722 | Supported in Outagamie County, 333 yes to 120 no | Excessive noise from watercraft
+2022 | 450922 | Supported in Outagamie County, 262 yes to 197 no | Harvest of expired animal on neighboring property
+2022 | 451122 | Voted down in Outagamie County, 137 yes to 289 no | Individual deer harvest quality has declined due to current buck hunting practices.
+2022 | 451222 | Supported in Outagamie County, 269 yes to 68 no | Reinstate Prove it First Mining Law (1997 Act 171).
+2022 | 451322 | Voted down in Outagamie County, 124 yes to 316 no | Wolves benefit the entire forest ecosystem; killing them does not
+2022 | 490422 | Supported in Polk County, 131 yes to 45 no | Rule / Law Change for ATV with Tracks
+2022 | 520222 | Supported in Racine County, 109 yes to 68 no | Allow Use of Cellular Trail Cameras for Trap Checks
+2022 | 530522 | Supported in Richland County, 33 yes to 29 no | Establish new deer hunting laws to control massive herds in Wisconsin
+2022 | 560422 | Supported in Saint Croix County, 119 yes to 35 no | Creating a catch and release season for sturgeon that mirrors the Minnesota catch and release season
+2022 | 570222 | Voted down in Sauk County, 92 yes to 142 no | Antler Restriction of 6 point minimum for Whitetail deer Hunting in Wisconsin
+2022 | 570522 | Voted down in Sauk County, 98 yes to 169 no | Expand trapping and dog hunting opportunity in State Parks
+2022 | 580322 | Supported in Sawyer County, 95 yes to 24 no | Delegate status of graduating Youth Conservation delegates
+2022 | 580822 | Supported in Sawyer County, 91 yes to 26 no | Improving Moose Lake (Sawyer County) Crappie Resource
+2022 | 580922 | Supported in Sawyer County, 100 yes to 38 no | Problems with fishing tournaments on small lakes.
+2022 | 581122 | Supported in Sawyer County, 92 yes to 25 no | Restoring Moose lake Crappie resource
+2022 | 600222 | Supported in Sheboygan County, 221 yes to 35 no | Designate a 12" size limit for trout on the entire Class 1 portion of the Onion River in Sheboygan County.
+2022 | 600322 | Supported in Sheboygan County, 164 yes to 76 no | Designate all Class 1 portions of The Onion River in Sheboygan County as "artificial only".
+2022 | 601022 | Supported in Sheboygan County, 200 yes to 65 no | Protecting Wisconsin's panfish fishery by changing daily limits statewide to 25 fish total but no more than 10 of the following species (bluegill/sunfish, crappies, and perch).
+2022 | 601122 | Supported in Sheboygan County, 258 yes to 29 no | Restore 8 Hours/Day 5 Days/Week Hours of Operation at DNR Service Centers
+2022 | 601222 | Supported in Sheboygan County, 184 yes to 32 no | Stricter Water Quality and Depth Regulations For Millponds On Trout Streams And Rivers
+2022 | 610122 | Voted down in Taylor County, 54 yes to 124 no | A change to the Bear trailing hound training season
+2022 | 620322 | Supported in Trempealeau County, 57 yes to 32 no | Making cell cameras your daily check trapping
+2022 | 620422 | Supported in Trempealeau County, 48 yes to 33 no | Removing The Shooting Hours Restriction On Bobcats
+2022 | 630722 | Supported in Vernon County, 49 yes to 27 no | Youth trapping incentive program Resolution
+2022 | 640822 | Supported in Vilas County, 393 yes to 111 no | Hazardous Wakes From Wake Surfing Boats
+2022 | 640922 | Supported in Vilas County, 408 yes to 100 no | Hazardous Wakes, new laws
+2022 | 641022 | Supported in Vilas County, 269 yes to 165 no | Opposition to Establishing a Sandhill Crane Hunt in Wisconsin
+2022 | 641122 | Supported in Vilas County, 394 yes to 104 no | Prohibit intentional magnification of wakes for wake surfing on lakes less than 1500 acres
+2022 | 641222 | Supported in Vilas County, 387 yes to 101 no | Prohibit intentional magnification of wakes for wakesurfing in Presque Isle because State boat wake laws are obsolete
+2022 | 660322 | Supported in Washburn County, 73 yes to 40 no | Creation and Implementation of a Renewable Energy Action Plan
+2022 | 660722 | Supported in Washburn County, 118 yes to 4 no | Public access to meetings for those whom live far away from meeting locations, or are disabled, elderly, single parent need access to review meetings.
+2022 | 660822 | Supported in Washburn County, 96 yes to 18 no | Restore Local Control by allowing counties to develop ordinances to protect our lakes, rivers, and wetlands
+2022 | 660922 | Supported in Washburn County, 95 yes to 15 no | Updating Wisconsin RV Park Sanitary Wastewater Requirements
+2022 | 661122 | Supported in Washburn County, 79 yes to 25 no | Wisconsin's perennial vegetative buffer requirements along rivers, lakes, streams and ditches are not adequate to effectively slow runoff and filter out silt.
+2022 | 670522 | Supported in Washington County, 297 yes to 66 no | Pheasant Hunting - Orange Hat at minimum required all season
+2022 | 670622 | Supported in Washington County, 258 yes to 52 no | Reduced daily bag limit for Ruffed Grouse in Zone A ("Northern Zone")
+2022 | 670722 | Supported in Washington County, 197 yes to 132 no | Require the annual purchase of a Grouse Stamp authorization to hunt grouse in Wisconsin
+2022 | 670822 | Supported in Washington County, 188 yes to 86 no | Shorten the length of the Ruffed Grouse hunting season in Zone A ("Northern" Zone)
+2022 | 670922 | Voted down in Washington County, 132 yes to 197 no | Statewide user fee assessed to visitors using State Wildlife Areas (SWA) and State Natural Areas (SNA)
+2022 | 680622 | Supported in Waukesha County, 480 yes to 212 no | Box blinds with visible blaze orange
+2022 | 681522 | Supported in Waukesha County, 642 yes to 59 no | Provide remote access to all public natural resources meetings.
+2022 | 682022 | Voted down in Waukesha County, 381 yes to 382 no | Sandhill crane season
+2022 | 682122 | Supported in Waukesha County, 378 yes to 122 no | Simplifying the permit system for holding a field trial on state owned grounds.
+2022 | 682222 | Supported in Waukesha County, 394 yes to 211 no | Soil is the foundation of life on earth. Focusing on soil health has unmeasurable benefits.
+2022 | 682422 | Supported in Waukesha County, 335 yes to 145 no | Unified one bag for steelhead on Wi. Great Lakes
+2022 | 690122 | Voted down in Waupaca County, 124 yes to 132 no | 1 Buck per person
+2022 | 690322 | Supported in Waupaca County, 137 yes to 116 no | Ban shining of wild animals from Sept 15th to December 31st
+2022 | 690522 | Supported in Waupaca County, 130 yes to 72 no | Land Owner Preference for Draw Tags
+2022 | 700222 | Supported in Waushara County, 63 yes to 16 no | Panfish Protection on Marl Lake, Waushara County
+2022 | 700322 | Supported in Waushara County, 46 yes to 28 no | Use upriver sturgeon tag on lake winnebago after upriver season closes
+2022 | 700422 | Supported in Waushara County, 60 yes to 23 no | Working together to find solutions to CWD
+2022 | 710922 | Supported in Winnebago County, 293 yes to 133 no | Reduce Noise Pollution & Protect Fragile Plant and Animal Life
+2022 | 711322 | Supported in Winnebago County, 249 yes to 158 no | Restriction on rough fishing methods on the Fox and Wolf rivers during the Spring spawning run.
+2022 | 711422 | Supported in Winnebago County, 293 yes to 131 no | Search and Rescue Costs
+2022 | 711522 | Supported in Winnebago County, 315 yes to 121 no | Search and Rescue Fee
+2022 | 720222 | Voted down in Wood County, 97 yes to 152 no | choices to control bears
+2022 | 720322 | Supported in Wood County, 225 yes to 29 no | Eliminate non-resident participation in spring hearing process.
+2022 | 720422 | Supported in Wood County, 160 yes to 40 no | extending beaver season
+2022 | 720522 | Supported in Wood County, 147 yes to 66 no | Fair Appropriations of Marine Fuel Tax Receipts

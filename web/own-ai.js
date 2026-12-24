@@ -4,6 +4,7 @@
 const MAX_PROMPT = 24_000;
 // A very long draft still gets the closest positions, even if that makes the prompt too long to paste. It can be attached.
 const MIN_POSITIONS = 5_000;
+const COUNTY_LINES = 12;
 const PARTS = [
   ["title", "Title"],
   ["issue", "Issue"],
@@ -41,12 +42,14 @@ export function closestPositions(positions, draft) {
     .map((x) => x.p);
 }
 
-/** kit is own-ai.json; draft holds the four form fields. */
-export function buildPrompt(kit, draft, positionsUrl) {
+/** kit is own-ai.json; draft holds the four form fields; the links are to the full lists. */
+export function buildPrompt(kit, draft, positionsUrl, countyUrl) {
   const resolution = PARTS.map(([id, name]) => `${name}: ${draft[id].trim() || BLANK[id]}`).join("\n\n");
   const filled = (list) =>
     kit.prompt
       .replace("{{POSITIONS_URL}}", () => positionsUrl)
+      .replace("{{COUNTY_URL}}", () => countyUrl)
+      .replace("{{COUNTY}}", () => closestPositions(kit.county, draft).slice(0, COUNTY_LINES).join("\n") || "(none)")
       .replace("{{COUNT}}", () => String(list.length))
       .replace("{{POSITIONS}}", () => list.join("\n") || "(none)")
       .replace("{{RESOLUTION}}", () => resolution);
