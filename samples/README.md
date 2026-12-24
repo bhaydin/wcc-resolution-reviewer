@@ -47,7 +47,7 @@ A case is flat wrong when an approved resolution is called "likely rejected" or 
 node dist/src/eval/compare.js /path/to/cases.jsonl --step fit --models claude-opus-5-5,openai:gpt-5.6-terra --dir /private/folder --cap 15 --yes
 ```
 
-- The first model listed is the reference. Its answers are saved as the inputs for the later steps, so run the steps in order: gate, intake, fit, positions, research, writer.
+- The model the app uses for the step is the reference. Its answers are saved as the inputs for the later steps, so include it, and run the steps in order: gate, intake, fit, positions, research, writer.
 - `--dir` holds the answers and a ledger of every call. `--cap` is the limit for everything ever spent in that folder, and a call that could pass it isn't made.
 - Answers already on file aren't bought again. `--repeat 3` asks each question three times, to see how steady a model is.
 - The answers quote citizens' resolutions, so keep the folder out of this repository.

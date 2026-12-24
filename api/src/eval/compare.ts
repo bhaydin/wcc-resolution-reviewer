@@ -3,8 +3,9 @@
  *
  *   node dist/src/eval/compare.js <cases.jsonl> --step fit --models claude-opus-5-5,openai:gpt-5.6-terra --dir <folder> --cap 15 [--ids a,b] [--repeat N] [--parallel 4] [--yes]
  *
- * The first model listed is the reference: what it answers is saved in <folder>/inputs.json and handed to every model
- * in the later steps. So run the steps in this order: gate, intake, fit, positions, research, writer.
+ * The model the app uses for the step is the reference: its first answer is saved in <folder>/inputs.json and handed to
+ * every model in the later steps. So run the steps in this order, with that model in the list each time: gate, intake,
+ * fit, positions, research, writer.
  * Answers go to <folder>/<step>.jsonl. They quote citizens' resolutions, so keep the folder out of this public repo.
  *
  * Calls Foundry for real and costs money. Without --yes it only prints the plan. Every call is written to
@@ -76,6 +77,7 @@ async function main() {
   const cases = readCases(file);
   const repeat = Number(arg("--repeat", "1"));
   const parallel = Number(arg("--parallel", "4"));
+  const reference = config.models[step];
   for (const m of models) {
     config.models[step] = m;
     modelFor(step); // throws if the model can't run this step
@@ -110,7 +112,7 @@ async function main() {
     const started = Date.now();
     const row: Row = { step, model, id: c.id, run, outcome: c.outcome, seconds: 0, usd: 0 };
     try {
-      Object.assign(row, await runStep(step, c, inputs[c.id] ?? {}, costs, model === models[0] && run === 1 ? (saved) => (inputs[c.id] = { ...inputs[c.id], ...saved }) : undefined));
+      Object.assign(row, await runStep(step, c, inputs[c.id] ?? {}, costs, model === reference && run === 1 ? (saved) => (inputs[c.id] = { ...inputs[c.id], ...saved }) : undefined));
     } catch (e) {
       row.error = String(e);
     }
