@@ -1,12 +1,18 @@
 /**
  * Scores the reviewer against resolutions with known review outcomes.
  *
- *   node dist/src/eval/run.js <cases.jsonl> [--limit N] [--max-usd 5] [--out results.jsonl]
+ *   node dist/src/eval/run.js <cases.jsonl> [--sample N] [--limit N] [--max-usd 3] [--out results.jsonl] [--yes]
  *
  * Each line: {id, year, outcome: "approved"|"rejected"|"not_resolution", title, issue, question, supporting_data}.
  * "not_resolution" cases test the gate: they must be stopped before any analysis.
  * The real test set holds citizens' resolutions, so it lives outside this public repo.
  * Calls Foundry for real and costs money: roughly $0.20 to $0.35 per case.
+ *
+ * Cost guards, so evals don't run casually:
+ * - Without --yes it only prints the plan and the worst-case cost, and calls nothing.
+ * - --sample N picks N cases spread evenly across the outcomes, for a cheap smoke run.
+ * - --max-usd (default 3) is a hard cap: the run stops before a case that could pass it.
+ * - It refuses to run in CI. Run it by hand when prompts, rubric or models change.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -21,6 +27,8 @@ interface Case {
   note?: string;
 }
 
+const WORST_CASE_USD_PER_CASE = 0.35;
+
 function arg(name: string, fallback?: string) {
   const i = process.argv.indexOf(name);
   return i > 0 ? process.argv[i + 1] : fallback;
@@ -28,11 +36,23 @@ function arg(name: string, fallback?: string) {
 
 async function main() {
   const file = process.argv[2];
-  if (!file) throw new Error("usage: node dist/src/eval/run.js <cases.jsonl> [--limit N] [--max-usd 5] [--out file]");
-  const cases: Case[] = readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
-  const limit = Number(arg("--limit", String(cases.length)));
-  const maxUsd = Number(arg("--max-usd", "5"));
+  if (!file) throw new Error("usage: node dist/src/eval/run.js <cases.jsonl> [--sample N] [--limit N] [--max-usd 3] [--out file] [--yes]");
+  if (process.env.CI) throw new Error("Evals call paid models and are run by hand, never in CI.");
+  const all: Case[] = readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  const sample = arg("--sample");
+  const limit = Number(arg("--limit", String(all.length)));
+  const cases = (sample ? stratified(all, Number(sample)) : all).slice(0, limit);
+  const maxUsd = Number(arg("--max-usd", "3"));
   const out = arg("--out", "eval-results.jsonl")!;
+
+  const worst = cases.length * WORST_CASE_USD_PER_CASE;
+  const counts = ["approved", "rejected", "not_resolution"].map((o) => `${cases.filter((c) => c.outcome === o).length} ${o}`).join(", ");
+  console.log(`${cases.length} cases (${counts}). Worst case about $${worst.toFixed(2)}; cap $${maxUsd.toFixed(2)}.`);
+  if (worst > maxUsd) console.log(`The cap will stop the run after about ${Math.floor(maxUsd / WORST_CASE_USD_PER_CASE)} cases. Raise --max-usd to run them all.`);
+  if (!process.argv.includes("--yes")) {
+    console.log("Nothing was run. Add --yes to call the models and spend the money.");
+    return;
+  }
 
   // Review each case as of its own hearing year, so that year's own positions don't count against it.
   const years = new Set(cases.map((c) => c.year));
@@ -42,9 +62,9 @@ async function main() {
 
   let spent = 0;
   const rows: Record<string, unknown>[] = [];
-  for (const c of cases.slice(0, limit)) {
-    if (spent >= maxUsd) {
-      console.log(`stopping: spent $${spent.toFixed(2)} of the $${maxUsd} cap`);
+  for (const c of cases) {
+    if (spent + WORST_CASE_USD_PER_CASE > maxUsd) {
+      console.log(`stopping: spent $${spent.toFixed(2)}; another case could pass the $${maxUsd} cap`);
       break;
     }
     const started = Date.now();
@@ -89,6 +109,24 @@ async function main() {
     );
   }
   console.log(`details: ${out}`);
+}
+
+/** Up to n cases, taken in turn from each outcome and spread evenly through each outcome's list. */
+function stratified(all: Case[], n: number): Case[] {
+  const groups = ["approved", "rejected", "not_resolution"].map((o) => all.filter((c) => c.outcome === o)).filter((g) => g.length);
+  const picked: Case[] = [];
+  const share = groups.map((g, i) => Math.min(g.length, Math.floor(n / groups.length) + (i < n % groups.length ? 1 : 0)));
+  // Hand any share a small group can't use to the others.
+  let spare = n - share.reduce((a, b) => a + b, 0);
+  for (let i = 0; spare > 0 && i < groups.length; i++) {
+    const add = Math.min(spare, groups[i].length - share[i]);
+    share[i] += add;
+    spare -= add;
+  }
+  groups.forEach((g, i) => {
+    for (let k = 0; k < share[i]; k++) picked.push(g[Math.floor((k * g.length) / share[i])]);
+  });
+  return picked;
 }
 
 main().catch((e) => {
