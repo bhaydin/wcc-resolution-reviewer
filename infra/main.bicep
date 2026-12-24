@@ -64,7 +64,8 @@ resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageName
   location: location
   tags: tags
-  sku: { name: 'Standard_LRS' }
+  // ZRS: the audit records are the copy we'd hand over for a public-records request, so survive a datacenter loss.
+  sku: { name: 'Standard_ZRS' }
   kind: 'StorageV2'
   properties: {
     minimumTlsVersion: 'TLS1_2'
