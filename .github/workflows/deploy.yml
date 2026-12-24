@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   api:
+    # Skips until the Azure resources exist and the FUNCTION_APP_NAME variable is set (docs/DEPLOY.md).
+    if: ${{ vars.FUNCTION_APP_NAME != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

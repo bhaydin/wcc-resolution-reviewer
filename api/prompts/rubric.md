@@ -1,13 +1,13 @@
 # WCC citizen resolution rubric (2027 Spring Hearings)
 
 Built from the documents in `/sources`. Each criterion names where it comes from:
-SP = 2027 Submission Process (updated 8/1/2026), FORM = 2027 Submittal Form, COP = Code of Procedures (11/11/2026), EP = earlier WCC Resolution Evaluation Prompt.
+SP = 2027 Submission Process (updated 8/1/2026), FORM = 2027 Submittal Form, COP = Code of Procedures (11/11/2026), EP = earlier WCC Resolution Evaluation Prompt, RP = how the WCC resolution review team applied these rules in 2025 and 2026 (see `sources/reviewer-practice.md`).
 
 A resolution is submitted in four parts, matching the online form: Title (250 characters), Issue (2,000 characters), Proposed resolution question (1,000 characters), and optional Supporting Data (500 characters).
 
 ## A. Acceptance criteria
 
-A1. Statewide impact. The concern must be of statewide impact (SP 2, FORM). COP XI.A.1 also accepts a concern that has proven irresolvable at the county or district level. A local issue can still have statewide impact, for example heavily fished lakes where anglers travel from across the state (EP).
+A1. Statewide impact. The concern must be of statewide impact (SP 2, FORM). COP XI.A.1 also accepts a concern that has proven irresolvable at the county or district level. A local issue can still have statewide impact, for example heavily fished lakes where anglers travel from across the state (EP). In practice, rule changes for a single named lake or river have been accepted; do not reject a resolution only because it names one water body (RP).
 
 A2. Practical, achievable and reasonable (SP 3, COP XI.A.2).
 
@@ -37,6 +37,12 @@ B5. Use known facts and cite legitimate sources where possible (SP, EP). For fis
 
 B6. Supporting links, when given, actually support the resolution (EP).
 
+B7. If the change needs legislation, the title ends with "(requires legislation)" as well as the question beginning "Would you support legislation to ..." (RP).
+
+B8. One issue per resolution. A resolution that blends separate issues, for example a change for one species framed under rules for an unrelated group of species, should be narrowed or split (RP).
+
+B9. The issue names the current rule it would change (an NR code section, statute, or the page of the DNR regulations pamphlet) and states the exact change, rather than only describing a problem (RP).
+
 ## C. Process requirements (remind the author; the reviewer cannot verify these)
 
 C1. The author or a designee must present the resolution at the county Spring Hearing on Monday, April 12, 2027, 6:00 to 9:00 pm (SP 1, FORM, COP XI.A.5).
@@ -48,3 +54,7 @@ C3. The author's name, mailing address, county, email and telephone are required
 C4. No more than two resolutions per person per year (SP 11, COP XI.A.8).
 
 C5. If it passes the county, the author should be ready to defend it before a WCC advisory committee (SP, COP XI.D).
+
+C6. A review volunteer will contact the author to refine the resolution. Authors who do not respond before the edit deadline have had their resolutions rejected (RP).
+
+C7. If another resolution on the same issue is already in this year's set or already moving through the process, reviewers ask what different outcome this one seeks, and duplicates are usually withdrawn or combined (RP, COP XI.A.7).

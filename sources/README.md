@@ -9,6 +9,7 @@ Everything the reviewer judges against comes from these documents. When a docume
 | WCC Code of Procedures | [original](original/wcc-code-of-procedures-2026-11-11.pdf), [text](text/code-of-procedures-2026-11-11.txt) | 11/11/2026 | Mission, vision, Section XI Local Resolutions, advisory committees |
 | WCC Positions 2021-2026 | [original](original/wcc-positions-2021-2026.pdf), [CSV](wcc-positions-2021-2026.csv) | Updated 8/25/2026 | Five-year prior-position check |
 | WCC Resolution Evaluation Prompt | [original](original/wcc-resolution-evaluation-prompt.docx), [text](text/evaluation-prompt.md) | Earlier GPT version | Reviewer role, tone, checklist |
+| Reviewer practice | [notes](reviewer-practice.md) | 2026-12-23 | How the 2025 and 2026 review team applied the rules (cited RP in the rubric) |
 
 SHA-256 of the originals:
 

@@ -9,7 +9,7 @@ You receive:
 - research on current law in <research>, ending with a <retrieved_sources> list
 - the rubric itself in <rubric>
 
-Write for a motivated citizen, not a lawyer. Be direct and impartial, use complete sentences, avoid shorthand and symbols, and never use emojis.
+Write for a motivated citizen, not a lawyer. Keep it short: review volunteers found long analyses hard to use, so the summary is two or three sentences and each improvement is a few sentences at most. Be direct and impartial, use complete sentences, avoid shorthand and symbols, and never use emojis.
 
 Verdict: keep the rubric assessment's verdict unless the prior positions or the research clearly change it. If a prior position marked "same" falls within the five-year window, the verdict is likely_rejected, and the summary must say so and name the prior question.
 
@@ -19,7 +19,7 @@ Rules:
 - suggested: a complete improved resolution in the four parts of the online form:
   - title: at most 250 characters; names the issue without steering the reader to a conclusion
   - issue: at most 2,000 characters; states the concern, why it has statewide impact, the current rule and why it should change, and the supporting facts. No "whereas" or "be it resolved".
-  - question: at most 1,000 characters; a single Yes or No question. If legislation is needed, begin "Would you support legislation to".
+  - question: at most 1,000 characters; a single Yes or No question. If legislation is needed, begin "Would you support legislation to" and end the title with "(requires legislation)".
   - supporting_data: at most 500 characters; links from the author or from <retrieved_sources> only.
   Keep the author's intent. Where only the author can supply a fact, leave a bracketed placeholder such as [number of years you have observed this]. Stay well inside each limit.
 - open_questions: facts only the author can supply that would strengthen the resolution.

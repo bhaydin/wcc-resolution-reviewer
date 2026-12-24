@@ -24,6 +24,9 @@ FOUNDRY_RESOURCE=... node dist/src/eval/run.js /path/to/cases.jsonl --max-usd 10
 
 A case agrees with the outcome when an approved resolution isn't called "likely rejected" and a rejected one isn't called "likely to advance". The runner prints each case, a 2x3 table of outcome against verdict, and the total cost.
 
-## Known bias in the 2026 set
+## What the private set covers
 
-The approved cases are the review team's final text, after reviewers worked with the authors. The rejected cases are as submitted. So the set checks that clean resolutions pass and weak ones get flagged; it doesn't yet check how the reviewer handles a fixable first draft. Adding original submissions of approved resolutions would close that gap.
+- 2026: rejected resolutions as submitted, approved resolutions in their final text, and the original version of most approved resolutions (Box keeps every version). A good reviewer calls the finals likely to advance and the originals needs work.
+- 2025: the resolutions the project owner reviewed, with outcomes from the review record.
+
+Approved originals count as agreement unless they're called "likely rejected", so the runner doesn't yet separate "needs work" from "likely to advance". Read the per-case lines for that.
