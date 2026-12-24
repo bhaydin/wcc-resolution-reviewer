@@ -16,7 +16,7 @@ const answers: Record<string, unknown> = {
     title: "", topic_area: "", species_or_resource: "", problem_statement: "", requested_action: "",
     likely_change_route: "unclear", missing_elements: [], is_resolution: true,
   },
-  fit: { verdict: "needs_work", verdict_reason: "", rubric_findings: [], mission_fit: "" },
+  fit: { rubric_findings: [], mission_fit: "", problems: [] },
   positions: { matches: [] },
   writer: {
     verdict: "needs_work", summary: "from the fake provider", strengths: [], improvements: [], applicable_rules: [],
@@ -99,7 +99,7 @@ test("a review that fails partway still reports what it spent", async () => {
 });
 
 const match = (place: string, similarity: string) => ({
-  year: 2025, question_no: "1", position: "Advance", question: "10 panfish on Fox Lake", place, similarity, explanation: "",
+  source: "wcc_position", year: 2025, question_no: "1", position: "Advance", question: "10 panfish on Fox Lake", place, similarity, explanation: "",
 });
 
 test("the same change in another place is precedent, not a repeat", async () => {

@@ -26,9 +26,10 @@ export const IntakeSchema = z.object({
 });
 export type Intake = z.infer<typeof IntakeSchema>;
 
+const VerdictSchema = z.enum(["likely_to_advance", "needs_work", "likely_rejected"]);
+export type Verdict = z.infer<typeof VerdictSchema>;
+
 export const FitSchema = z.object({
-  verdict: z.enum(["likely_to_advance", "needs_work", "likely_rejected"]),
-  verdict_reason: z.string(),
   rubric_findings: z.array(
     z.object({
       criterion: z.string(),
@@ -37,11 +38,33 @@ export const FitSchema = z.object({
     }),
   ),
   mission_fit: z.string().describe("Whether the topic is within the WCC's advisory scope, and why"),
+  // The verdict is worked out from this list in code (pipeline/verdict.ts), so every "needs work" has a stated reason.
+  problems: z
+    .array(
+      z.object({
+        effect: z.enum(["reject", "send_back"]),
+        kind: z.enum([
+          "out_of_scope",
+          "wcc_internal_business",
+          "attacks_or_disparages",
+          "nothing_to_vote_on",
+          "unclear_change",
+          "not_one_yes_no_question",
+          "more_than_one_issue",
+          "question_does_not_match_issue",
+          "opinion_without_facts",
+          "wrong_about_current_rule",
+          "form_rule_broken",
+        ]),
+        explanation: z.string().describe("One or two sentences that quote or point to the wording"),
+      }),
+    )
+    .describe("Only problems that would make the review team reject the resolution or send it back. Empty if there are none"),
 });
 export type Fit = z.infer<typeof FitSchema>;
 
 export const FeedbackSchema = z.object({
-  verdict: z.enum(["likely_to_advance", "needs_work", "likely_rejected"]),
+  verdict: VerdictSchema,
   summary: z.string().describe("Three to five plain-language sentences for the author"),
   strengths: z.array(z.string()),
   improvements: z.array(
@@ -73,6 +96,7 @@ export type Feedback = z.infer<typeof FeedbackSchema>;
 export const PositionsSchema = z.object({
   matches: z.array(
     z.object({
+      source: z.enum(["wcc_position", "county_resolution"]),
       year: z.number().int(),
       question_no: z.string(),
       position: z.string(),
@@ -87,6 +111,7 @@ export type Positions = z.infer<typeof PositionsSchema>;
 
 /** A prior position as the writer and the author see it. */
 export interface PriorMatch {
+  source: "wcc_position" | "county_resolution";
   year: number;
   question_no: string;
   position: string;

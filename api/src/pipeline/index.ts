@@ -4,6 +4,7 @@ import { CheckResult, LIMITS, ResolutionInput, runChecks } from "../lib/checks";
 import { citationUrl } from "../lib/citations";
 import { withinFiveYears } from "../lib/positions";
 import { checkModelSettings } from "../models";
+import { settle, startingVerdict } from "./verdict";
 
 export interface ReviewResult {
   feedback: Feedback | null;
@@ -42,16 +43,15 @@ export async function reviewResolution(input: ResolutionInput, costs: StepCost[]
   if (p.status === "rejected") throw p.reason;
   if (r.status === "rejected") throw r.reason;
   const prior = annotate(p.value);
+  const start = startingVerdict(f.value, checks, prior);
 
-  const written = await writer(input, checks, i, f.value, { matches: prior }, r.value.notes, costs);
+  const written = settle(await writer(input, checks, i, f.value, { matches: prior }, start, r.value.notes, costs), start);
 
   const { urls } = r.value;
   const feedback = {
     ...written,
     applicable_rules: written.applicable_rules.map((a) => ({ ...a, url: citationUrl(a.citation, a.url, urls) })),
   };
-  // A WCC position on the same issue within five years is a hard rejection rule, so enforce it in code.
-  if (prior.some((m) => m.similarity === "same" && m.within_five_years)) feedback.verdict = "likely_rejected";
 
   return {
     feedback,

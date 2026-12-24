@@ -1,0 +1,36 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { runChecks } from "../src/lib/checks";
+import type { Feedback, Fit, PriorMatch } from "../src/pipeline/schemas";
+import { settle, startingVerdict } from "../src/pipeline/verdict";
+
+const draft = { title: "Panfish limit", issue: "x".repeat(200), question: "Would you support a limit?", supporting_data: "" };
+const ok = runChecks(draft);
+const fit = (...problems: Fit["problems"]): Fit => ({ rubric_findings: [], mission_fit: "", problems });
+const prior = (over: Partial<PriorMatch> = {}): PriorMatch => ({
+  source: "wcc_position", year: 2025, question_no: "1", position: "Advance", question: "", similarity: "same", explanation: "", within_five_years: true, ...over,
+});
+
+test("a resolution with nothing to send back is likely to advance", () => {
+  assert.equal(startingVerdict(fit(), ok, []), "likely_to_advance");
+  assert.equal(startingVerdict(fit({ effect: "send_back", kind: "unclear_change", explanation: "" }), ok, []), "needs_work");
+  assert.equal(startingVerdict(fit({ effect: "send_back", kind: "unclear_change", explanation: "" }, { effect: "reject", kind: "out_of_scope", explanation: "" }), ok, []), "likely_rejected");
+});
+
+test("a draft over a form limit needs work, however good it is", () => {
+  assert.equal(startingVerdict(fit(), runChecks({ ...draft, issue: "x".repeat(2001) }), []), "needs_work");
+});
+
+test("only a WCC position on the same issue within five years blocks a resolution", () => {
+  assert.equal(startingVerdict(fit(), ok, [prior()]), "likely_rejected");
+  assert.equal(startingVerdict(fit(), ok, [prior({ within_five_years: false }), prior({ similarity: "similar" })]), "likely_to_advance");
+});
+
+test("research can lower the verdict but never raise it, and a ready resolution has no must-fix", () => {
+  const written = (verdict: Feedback["verdict"]) =>
+    ({ verdict, improvements: [{ priority: "must", issue: "", why_it_matters: "", how_to_fix: "" }] }) as unknown as Feedback;
+  assert.equal(settle(written("likely_to_advance"), "likely_rejected").verdict, "likely_rejected");
+  assert.equal(settle(written("needs_work"), "likely_to_advance").verdict, "needs_work");
+  assert.equal(settle(written("needs_work"), "likely_to_advance").improvements[0].priority, "must");
+  assert.equal(settle(written("likely_to_advance"), "likely_to_advance").improvements[0].priority, "should");
+});

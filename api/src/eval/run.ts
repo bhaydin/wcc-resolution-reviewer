@@ -1,17 +1,18 @@
 /**
  * Scores the reviewer against resolutions with known review outcomes.
  *
- *   node dist/src/eval/run.js <cases.jsonl> [--sample N] [--limit N] [--max-usd 3] [--out results.jsonl] [--prior-only] [--yes]
+ *   node dist/src/eval/run.js <cases.jsonl> [--ids a,b] [--sample N] [--limit N] [--max-usd 3] [--out results.jsonl] [--only fit,prior] [--yes]
  *
  * Each line: {id, year, outcome: "approved"|"rejected"|"not_resolution", title, issue, question, supporting_data}.
  * "not_resolution" cases test the gate: they must be stopped before any analysis.
  * The real test set holds citizens' resolutions, so it lives outside this public repo.
- * Calls Foundry for real and costs money: about $0.50 per case, or about $0.12 with --prior-only.
+ * Calls Foundry for real and costs money: about $0.50 per case, or about $0.10 for each part named with --only.
  *
  * Cost guards, so evals don't run casually:
  * - Without --yes it only prints the plan and the worst-case cost, and calls nothing.
- * - --sample N picks N cases spread evenly across the outcomes, for a cheap smoke run.
- * - --prior-only runs just the gate, intake and prior-positions steps, and reports what they found without a verdict.
+ * - --ids picks cases by id. --sample N picks N cases spread evenly across the outcomes, for a cheap smoke run.
+ * - --only fit runs just the gate, intake and rubric steps. --only prior swaps the rubric for the prior-positions step.
+ *   --only fit,prior runs both. The verdict is then the one the writer would start from, before any research.
  * - --max-usd (default 3) is a hard cap: the run stops before a case that could pass it.
  * - It refuses to run in CI. Run it by hand when prompts, rubric or models change.
  */
@@ -29,20 +30,23 @@ interface Case {
   note?: string;
 }
 
-const PRIOR_ONLY = process.argv.includes("--prior-only");
-// Full review: the highest seen so far is $0.73. Prior only: about 32K uncached tokens in, plus the 8K output limit.
-const WORST_CASE_USD_PER_CASE = PRIOR_ONLY ? 0.2 : 0.75;
-
 function arg(name: string, fallback?: string) {
   const i = process.argv.indexOf(name);
   return i > 0 ? process.argv[i + 1] : fallback;
 }
 
+const ONLY = arg("--only")?.split(",");
+// Full review: the highest seen so far is $0.73. Prior: about 35K uncached tokens in, plus the 8K output limit.
+// Fit: about 7K uncached tokens in, plus the 16K output limit.
+const WORST_CASE_USD_PER_CASE = ONLY ? (ONLY.includes("fit") ? 0.4 : 0) + (ONLY.includes("prior") ? 0.2 : 0) : 0.75;
+
 async function main() {
   const file = process.argv[2];
-  if (!file) throw new Error("usage: node dist/src/eval/run.js <cases.jsonl> [--sample N] [--limit N] [--max-usd 3] [--out file] [--prior-only] [--yes]");
+  if (!file) throw new Error("usage: node dist/src/eval/run.js <cases.jsonl> [--ids a,b] [--sample N] [--limit N] [--max-usd 3] [--out file] [--only fit,prior] [--yes]");
+  if (ONLY?.some((p) => p !== "fit" && p !== "prior")) throw new Error("--only takes fit, prior, or fit,prior");
   if (process.env.CI) throw new Error("Evals call paid models and are run by hand, never in CI.");
-  const all: Case[] = readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  const ids = arg("--ids")?.split(",");
+  const all = readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as Case).filter((c) => !ids || ids.includes(c.id));
   const sample = arg("--sample");
   const limit = Number(arg("--limit", String(all.length)));
   const cases = (sample ? stratified(all, Number(sample)) : all).slice(0, limit);
@@ -52,7 +56,7 @@ async function main() {
   const worst = cases.length * WORST_CASE_USD_PER_CASE;
   const counts = ["approved", "rejected", "not_resolution"].map((o) => `${cases.filter((c) => c.outcome === o).length} ${o}`).join(", ");
   console.log(`${cases.length} cases (${counts}). Worst case about $${worst.toFixed(2)}; cap $${maxUsd.toFixed(2)}.`);
-  if (worst > maxUsd) console.log(`The cap will stop the run after about ${Math.floor(maxUsd / WORST_CASE_USD_PER_CASE)} cases. Raise --max-usd to run them all.`);
+  if (worst > maxUsd) console.log("The run stops before any case that could pass the cap, so it may not reach them all.");
   if (!process.argv.includes("--yes")) {
     console.log("Nothing was run. Add --yes to call the models and spend the money.");
     return;
@@ -63,7 +67,34 @@ async function main() {
   if (years.size !== 1) throw new Error("Run one hearing year per file.");
   process.env.HEARING_YEAR = String([...years][0]);
   const { annotate, reviewResolution, totalUsd } = await import("../pipeline");
-  const { gate, intake, priorPositions } = await import("../pipeline/steps");
+  const { fit, gate, intake, priorPositions } = await import("../pipeline/steps");
+  const { startingVerdict } = await import("../pipeline/verdict");
+  const { runChecks } = await import("../lib/checks");
+
+  /** Runs the parts named with --only and works out the verdict the writer would start from. */
+  async function partial(c: Case, costs: StepCost[]) {
+    const checks = runChecks(c);
+    const g = await gate(c, costs);
+    const facts = g.decision === "resolution" ? await intake(c, costs) : null;
+    if (!facts?.is_resolution) return { verdict: "not_a_resolution", gate: g };
+    const rubric = ONLY!.includes("fit") ? await fit(c, facts, checks, costs) : null;
+    const prior = ONLY!.includes("prior") ? annotate(await priorPositions(c, facts, costs)) : [];
+    const verdict = startingVerdict(rubric ?? { rubric_findings: [], mission_fit: "", problems: [] }, checks, prior);
+    return { verdict, problems: rubric?.problems, findings: rubric?.rubric_findings, prior };
+  }
+
+  async function full(c: Case, costs: StepCost[]) {
+    const r = await reviewResolution(c, costs);
+    return {
+      verdict: r.notAResolution ? "not_a_resolution" : r.feedback!.verdict,
+      gate: r.gate,
+      summary: r.feedback?.summary,
+      improvements: r.feedback?.improvements,
+      prior: r.priorPositions.filter((p) => p.similarity !== "related"),
+      rules: r.feedback?.applicable_rules,
+      failedChecks: r.checks.filter((x) => !x.ok),
+    };
+  }
 
   let spent = 0;
   const rows: Record<string, unknown>[] = [];
@@ -75,40 +106,25 @@ async function main() {
     const started = Date.now();
     const costs: StepCost[] = [];
     try {
-      if (PRIOR_ONLY) {
-        const g = await gate(c, costs);
-        const facts = g.decision === "resolution" ? await intake(c, costs) : null;
-        const prior = facts?.is_resolution ? annotate(await priorPositions(c, facts, costs)) : [];
-        const found = !facts?.is_resolution ? "gated" : prior.some((p) => p.similarity === "same" && p.within_five_years) ? "blocked" : "not_blocked";
-        rows.push({ id: c.id, outcome: c.outcome, found, prior, steps: costs });
-        console.log(`${c.id} ${c.outcome.padEnd(8)} -> ${found.padEnd(11)} $${totalUsd(costs).toFixed(3)}`);
-        continue;
-      }
-      const r = await reviewResolution(c, costs);
-      const verdict = r.notAResolution ? "not_a_resolution" : r.feedback!.verdict;
-      // Agreement: non-resolutions must be gated; a real resolution must never be gated; an approved case
-      // shouldn't be called likely_rejected; a rejected one shouldn't be called likely_to_advance.
-      const agrees =
+      const r = await (ONLY ? partial(c, costs) : full(c, costs));
+      // Flat wrong: a non-resolution that got through, a real one that was stopped, an approved one called
+      // likely_rejected, or a rejected one called likely_to_advance.
+      const wrong =
         c.outcome === "not_resolution"
-          ? verdict === "not_a_resolution"
-          : verdict !== "not_a_resolution" && (c.outcome === "approved" ? verdict !== "likely_rejected" : verdict !== "likely_to_advance");
+          ? r.verdict !== "not_a_resolution"
+          : r.verdict === "not_a_resolution" || r.verdict === (c.outcome === "approved" ? "likely_rejected" : "likely_to_advance");
+      const usd = totalUsd(costs);
       rows.push({
         id: c.id,
         outcome: c.outcome,
-        verdict,
-        agrees,
-        usd: r.totalUsd,
-        models: Object.fromEntries(costs.map((x) => [x.step, x.model])),
+        wrong,
+        usd,
         seconds: (Date.now() - started) / 1000,
-        gate: r.gate,
-        summary: r.feedback?.summary,
-        improvements: r.feedback?.improvements,
-        prior: r.priorPositions.filter((p) => p.similarity !== "related"),
+        models: Object.fromEntries(costs.map((x) => [x.step, x.model])),
         steps: costs,
-        rules: r.feedback?.applicable_rules,
-        failedChecks: r.checks.filter((x) => !x.ok),
+        ...r,
       });
-      console.log(`${agrees ? "ok  " : "MISS"} ${c.id} ${c.outcome.padEnd(8)} -> ${verdict.padEnd(17)} $${r.totalUsd.toFixed(3)}`);
+      console.log(`${wrong ? "MISS" : "    "} ${c.id.padEnd(11)} ${c.outcome.padEnd(8)} -> ${r.verdict.padEnd(17)} $${usd.toFixed(3)}`);
     } catch (e) {
       rows.push({ id: c.id, outcome: c.outcome, error: String(e) });
       console.log(`ERR  ${c.id} ${String(e)}`);
@@ -118,14 +134,9 @@ async function main() {
   }
   writeFileSync(out, rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
 
-  if (PRIOR_ONLY) {
-    console.log(`$${spent.toFixed(2)} spent, details: ${out}`);
-    return;
-  }
-
   const scored = rows.filter((r) => "verdict" in r);
   const tally = (o: string, v: string) => scored.filter((r) => r.outcome === o && r.verdict === v).length;
-  console.log(`\n${scored.filter((r) => r.agrees).length}/${scored.length} agree with the review outcome, $${spent.toFixed(2)} spent`);
+  console.log(`\n${scored.filter((r) => r.wrong).length} of ${scored.length} flat wrong, $${spent.toFixed(2)} spent. "needs_work" never counts as wrong, so read the table too:`);
   console.log("outcome          advance  needs_work  rejected  gated");
   for (const o of ["approved", "rejected", "not_resolution"]) {
     if (!scored.some((r) => r.outcome === o)) continue;

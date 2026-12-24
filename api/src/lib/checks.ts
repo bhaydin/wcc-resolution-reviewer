@@ -10,6 +10,7 @@ export interface ResolutionInput {
 
 export interface CheckResult {
   field: keyof ResolutionInput | "all";
+  kind: "length" | "yes_no" | "whereas";
   ok: boolean;
   message: string;
 }
@@ -24,6 +25,7 @@ export function runChecks(r: ResolutionInput): CheckResult[] {
     const max = LIMITS[k];
     out.push({
       field: k,
+      kind: "length",
       ok: len <= max,
       message: len <= max ? `${len} of ${max} characters.` : `${len} characters; the form allows ${max}. Cut ${len - max}.`,
     });
@@ -32,6 +34,7 @@ export function runChecks(r: ResolutionInput): CheckResult[] {
   const isYesNo = YES_NO_START.test(q) && q.endsWith("?") && (q.match(/\?/g) ?? []).length === 1;
   out.push({
     field: "question",
+    kind: "yes_no",
     ok: isYesNo,
     message: isYesNo
       ? "Reads as a single Yes or No question."
@@ -40,6 +43,7 @@ export function runChecks(r: ResolutionInput): CheckResult[] {
   const hasWhereas = WHEREAS.test(`${r.title}\n${r.issue}\n${r.question}`);
   out.push({
     field: "all",
+    kind: "whereas",
     ok: !hasWhereas,
     message: hasWhereas
       ? "Remove \"whereas\" and \"be it resolved\" wording; the WCC asks for plain statements of the issue, background and solution."

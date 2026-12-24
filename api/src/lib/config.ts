@@ -24,6 +24,7 @@ export const config = {
   // The Spring Hearing year being reviewed for; prior positions from (hearingYear - 5) onward block a resolution.
   hearingYear: num("HEARING_YEAR", 2027),
   positionsFile: process.env.POSITIONS_FILE ?? "wcc-positions-2021-2026.csv",
+  countyFile: process.env.COUNTY_FILE ?? "county-resolutions-2021-2026.csv",
   dailySpendLimitUsd: num("DAILY_SPEND_LIMIT_USD", 10),
   perIpReviewsPerHour: num("PER_IP_REVIEWS_PER_HOUR", 5),
   // Full reviews of one resolution, first one included, that one person can run in 24 hours. See lib/repeats.ts.

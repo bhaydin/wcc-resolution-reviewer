@@ -1,8 +1,9 @@
 import { costUsd } from "../lib/config";
 import { prompt } from "../lib/prompts";
 import { Effort, modelFor, Outcome, Step, SystemBlock, Usage } from "../models";
-import { Gate, GateSchema, Feedback, FeedbackSchema, Fit, FitSchema, Intake, IntakeSchema, Positions, PositionsSchema, PriorMatch, StepCost } from "./schemas";
+import { Gate, GateSchema, Feedback, FeedbackSchema, Fit, FitSchema, Intake, IntakeSchema, Positions, PositionsSchema, PriorMatch, StepCost, Verdict } from "./schemas";
 import { CheckResult, formatForModel, ResolutionInput } from "../lib/checks";
+import { closestCountyResolutions, countyForPrompt } from "../lib/county";
 import { positionsForPrompt } from "../lib/positions";
 import type { ZodType } from "zod";
 
@@ -88,15 +89,17 @@ export function fit(text: ResolutionInput, facts: Intake, checks: CheckResult[],
   });
 }
 
-/** Prior-position check against the versioned WCC positions list. */
+/** Prior-position check against the versioned WCC positions list and earlier county resolutions. */
 export function priorPositions(text: ResolutionInput, facts: Intake, costs: StepCost[]): Promise<Positions> {
+  // The intake's own words help find a title that names the same thing differently.
+  const county = closestCountyResolutions([text.title, text.question, text.issue, facts.species_or_resource, facts.requested_action].join(" "));
   return askOrThrow("positions", costs, {
     schema: PositionsSchema,
     effort: "low",
     maxTokens: 8000,
     // About 30K tokens that only change when the positions file changes: cache it.
     system: [{ text: prompt("positions") }, { text: block("positions", positionsForPrompt()), cache: true }],
-    user: [wrap(text), block("intake", facts)].join("\n\n"),
+    user: [wrap(text), block("intake", facts), block("county_resolutions", countyForPrompt(county))].join("\n\n"),
   });
 }
 
@@ -134,6 +137,7 @@ export function writer(
   facts: Intake,
   fitResult: Fit,
   prior: { matches: PriorMatch[] },
+  verdict: Verdict,
   researchNotes: string,
   costs: StepCost[],
 ): Promise<Feedback> {
@@ -148,6 +152,7 @@ export function writer(
       block("intake", facts),
       block("prior_positions", prior),
       block("rubric_assessment", fitResult),
+      block("verdict", verdict),
       block("research", researchNotes),
     ].join("\n\n"),
   });

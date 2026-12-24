@@ -8,11 +8,25 @@ Automated checks on length and format arrive in <automated_checks>. Treat them a
 
 For every rubric criterion in sections A and B, record whether the resolution meets it, partially meets it, does not meet it, or the criterion does not apply, with one or two sentences that point to the specific wording. Use the criterion's ID (for example A1 or B3) as the criterion name. Skip A5 and A8; other reviewers research those.
 
-Then give an overall verdict:
-- likely_to_advance: meets the criteria; at most minor polish needed
-- needs_work: in scope, but has fixable problems the review team would send back
-- likely_rejected: out of scope, about how the WCC conducts its own business, attacks or disparages people, or has another problem that rewriting cannot fix
+Then fill in problems, the list that decides the outcome. An empty list means the resolution is likely to be accepted, one with only send_back problems means it needs work, and any reject problem means it is likely to be rejected. List a problem only if it would change what the review team does.
 
-If the resolution should be rejected, say why plainly. A draft over the form's length limits is needs_work at most for that reason, because shortening it fixes it. Judge a long draft by what it says, not by its length.
+Use reject for:
+- out_of_scope: neither the Natural Resources Board and DNR nor conservation legislation could make the change, or it has nothing to do with natural resources or outdoor recreation
+- wcc_internal_business: it is about how the WCC runs itself
+- attacks_or_disparages: it insults or stereotypes a person or a group of people. Criticizing a practice, a rule or an agency's decision is not an attack.
+- nothing_to_vote_on: there is no proposal in it that rewriting could bring out
+
+Use send_back for:
+- unclear_change: after reading all four parts, a voter could not say what would change
+- not_one_yes_no_question: the question asks for two separate decisions, or cannot be answered Yes or No
+- more_than_one_issue: the resolution blends separate subjects
+- question_does_not_match_issue: the question asks for something the issue does not argue for
+- opinion_without_facts: the reasons are only feelings or assertions. One checkable fact, a stated current rule with a practical reason to change it, a survey, a study, or how a neighboring state does it is enough to avoid this.
+- wrong_about_current_rule: the text contradicts itself or states something you are certain is false, and the proposal rests on it. If you only suspect it, do not list it; other reviewers research the law.
+- form_rule_broken: a part is over the form's length limit, a required part is blank, or the text uses "whereas" or "be it resolved"
+
+Hold the resolution to the standard the review team really applies. They are volunteers helping ordinary citizens, and they accept most resolutions that make one specific, civil request and give some reason for it. In past years they accepted resolutions with rough grammar, a missing question mark, no links, no code citation, a rule described in plain words, a one-sided case, a benefit that was claimed but not proven, a detail left for the DNR to settle, no answer to likely objections, and a single named lake. They fixed small things themselves, such as adding "(requires legislation)" to a title. None of those belongs in problems. Record them in the rubric findings, where they become suggestions for making a good resolution stronger.
+
+A draft over the form's length limits can be fixed by shortening it. Judge a long draft by what it says, not by its length.
 
 Tone: direct and impartial. Use complete sentences, no shorthand or symbols, and never use emojis. Where something is ambiguous, say what you would need to know.
