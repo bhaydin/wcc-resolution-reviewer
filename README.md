@@ -58,7 +58,7 @@ Every model call goes to one Microsoft Foundry resource, whoever made the model.
 
 Research needs a web search that can be limited to Wisconsin government sites. In Foundry, only Claude and GPT have one. A decision model picks a category and says how sure it is, but writes nothing, so it can only be the gate. It passes a draft at 90% sure or more (`GATE_MIN_PROBABILITY`), and the intake step must still agree.
 
-The live site runs the gate on Microsoft's Decision-1.1, the rubric and prior positions on GPT-5.6 Terra, and intake, research and writing on Claude. Each was picked by comparing models on past resolutions. To change a step's model:
+The live site runs the gate on Microsoft's Decision-1.1, prior positions on GPT-5.6 Terra, and the other steps on Claude. Each was picked by comparing models on past resolutions. To change a step's model:
 
 1. Deploy the model in Foundry. For the live site, use a US Data Zone deployment named `<model>-us`, so the 10% surcharge is counted.
 2. Check that the model is in `PRICES` in `api/src/lib/config.ts`. Unlisted models count against the daily limit at a high fallback price.

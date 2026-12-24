@@ -10,8 +10,8 @@ In Microsoft Foundry, create a project and deploy the models named in the app se
 |---|---|---|
 | Gate | `microsoft:Decision-1.1` | Decides only whether the text is a resolution; nothing else runs on a no |
 | Intake | `claude-haiku-5-5` | Small and cheap; has to agree with the gate |
-| Rubric fit | `openai:gpt-5.6-terra` | Works out the problems that decide the verdict |
-| Prior positions | `openai:gpt-5.6-terra` | Reads the positions list; same deployment as the rubric |
+| Rubric fit | `claude-opus-5-5` | Works out the problems that decide the verdict |
+| Prior positions | `openai:gpt-5.6-terra` | Reads the positions list |
 | Research | `claude-sonnet-5-6` | Uses the web search tool |
 | Writer | `claude-sonnet-5-6` | Same deployment as research is fine |
 

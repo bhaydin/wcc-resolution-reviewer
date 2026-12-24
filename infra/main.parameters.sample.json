@@ -5,7 +5,7 @@
     "foundryResourceName": { "value": "<your-foundry-resource>" },
     "modelGate": { "value": "microsoft:Decision-1.1-us" },
     "modelIntake": { "value": "claude-haiku-5-5-us" },
-    "modelFit": { "value": "openai:gpt-5.6-terra-us" },
+    "modelFit": { "value": "claude-opus-5-5-us" },
     "modelPositions": { "value": "openai:gpt-5.6-terra-us" },
     "modelResearch": { "value": "claude-sonnet-5-6-us" },
     "modelWriter": { "value": "claude-sonnet-5-6-us" },

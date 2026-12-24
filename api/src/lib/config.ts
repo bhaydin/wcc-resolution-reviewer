@@ -16,7 +16,7 @@ export const config = {
   models: {
     gate: process.env.MODEL_GATE ?? "microsoft:Decision-1.1",
     intake: process.env.MODEL_INTAKE ?? "claude-haiku-5-5",
-    fit: process.env.MODEL_FIT ?? "openai:gpt-5.6-terra",
+    fit: process.env.MODEL_FIT ?? "claude-opus-5-5",
     research: process.env.MODEL_RESEARCH ?? "claude-sonnet-5-6",
     writer: process.env.MODEL_WRITER ?? "claude-sonnet-5-6",
     positions: process.env.MODEL_POSITIONS ?? "openai:gpt-5.6-terra",
