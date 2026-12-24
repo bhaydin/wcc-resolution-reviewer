@@ -5,7 +5,7 @@ const path = require("node:path");
 const { loadPositions } = require("../dist/src/lib/positions");
 const { config } = require("../dist/src/lib/config");
 
-const read = (name) => fs.readFileSync(path.join(__dirname, "..", "prompts", `${name}.md`), "utf8").trim();
+const read = (name) => fs.readFileSync(path.join(__dirname, "..", "prompts", `${name}.md`), "utf8").replace(/\r\n/g, "\n").trim(); // Windows checkouts may use CRLF
 const web = path.join(__dirname, "..", "..", "web");
 
 const positions = loadPositions()
