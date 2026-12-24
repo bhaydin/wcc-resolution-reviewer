@@ -39,6 +39,19 @@ Run the full set only when the rubric, a prompt or a model changes, and a `--sam
 
 A case is flat wrong when an approved resolution is called "likely rejected" or a rejected one "likely to advance". "Needs work" is never counted as wrong, so a reviewer that says it every time would look perfect. Read the table of outcome against verdict: approved resolutions should land in the first column.
 
+## Comparing models for one step
+
+`run.ts` scores whole reviews. To choose a model for a single step, `compare.ts` runs that step on several models with exactly the same inputs:
+
+```bash
+node dist/src/eval/compare.js /path/to/cases.jsonl --step fit --models claude-opus-5-5,openai:gpt-5.6-terra --dir /private/folder --cap 15 --yes
+```
+
+- The first model listed is the reference. Its answers are saved as the inputs for the later steps, so run the steps in order: gate, intake, fit, positions, research, writer.
+- `--dir` holds the answers and a ledger of every call. `--cap` is the limit for everything ever spent in that folder, and a call that could pass it isn't made.
+- Answers already on file aren't bought again. `--repeat 3` asks each question three times, to see how steady a model is.
+- The answers quote citizens' resolutions, so keep the folder out of this repository.
+
 ## What the private set covers
 
 - 2026: rejected resolutions as submitted, approved resolutions in their final text, and the original version of most approved resolutions (Box keeps every version). A good reviewer calls the finals likely to advance and the originals needs work.

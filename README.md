@@ -62,7 +62,7 @@ Research needs a web search that can be limited to Wisconsin government sites. I
 
 1. Deploy the model in Foundry. For the live site, use a US Data Zone deployment named `<model>-us`, so the 10% surcharge is counted.
 2. Check that the model is in `PRICES` in `api/src/lib/config.ts`. Unlisted models count against the daily limit at a high fallback price.
-3. Run the evals with `--models <step>=<provider>:<deployment>`, then change the step's app setting.
+3. Compare models for the step with [`compare.ts`](samples/README.md#comparing-models-for-one-step), or run the evals with `--models <step>=<provider>:<deployment>`. Then change the step's app setting.
 
 A setting that names an unknown provider, or a model that can't do the step's job, fails before any model is called. To add another provider, write an adapter in `api/src/models/` that translates requests, answers, stop reasons and token usage, with no prompts or review rules in it, and register it in [`index.ts`](api/src/models/index.ts).
 

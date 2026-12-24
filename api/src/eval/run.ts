@@ -19,24 +19,9 @@
  *   "all" sets every step, and a step named after it overrides that.
  * - It refuses to run in CI. Run it by hand when prompts, rubric or models change.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import type { StepCost } from "../pipeline/schemas";
-
-interface Case {
-  id: string;
-  year: number;
-  outcome: "approved" | "rejected" | "not_resolution";
-  title: string;
-  issue: string;
-  question: string;
-  supporting_data: string;
-  note?: string;
-}
-
-function arg(name: string, fallback?: string) {
-  const i = process.argv.indexOf(name);
-  return i > 0 ? process.argv[i + 1] : fallback;
-}
+import { arg, Case, readCases } from "./cases";
 
 const ONLY = arg("--only")?.split(",");
 const GATE_ONLY = ONLY?.join() === "gate";
@@ -50,8 +35,7 @@ async function main() {
   if (ONLY && !GATE_ONLY && ONLY.some((p) => p !== "fit" && p !== "prior")) throw new Error("--only takes gate, fit, prior, or fit,prior");
   if (process.env.CI) throw new Error("Evals call paid models and are run by hand, never in CI.");
   const models = modelSettings(arg("--models"));
-  const ids = arg("--ids")?.split(",");
-  const all = readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as Case).filter((c) => !ids || ids.includes(c.id));
+  const all = readCases(file);
   const sample = arg("--sample");
   const limit = Number(arg("--limit", String(all.length)));
   const cases = (sample ? stratified(all, Number(sample)) : all).slice(0, limit);
