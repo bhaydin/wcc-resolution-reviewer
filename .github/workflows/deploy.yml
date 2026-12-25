@@ -42,6 +42,8 @@ jobs:
     needs: api
     steps:
       - uses: actions/checkout@v4
+      - name: Stop if a page still has a placeholder
+        run: '! grep -rn "class=\"todo\"" web --include=*.html'
       - name: Deploy Static Web App
         uses: Azure/static-web-apps-deploy@v1
         with:

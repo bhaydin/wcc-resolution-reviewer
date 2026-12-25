@@ -4,82 +4,124 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Citizen Resolution Reviewer</title>
+  <meta name="description" content="Check a Wisconsin Conservation Congress citizen resolution before you submit it. Free feedback on the rules, earlier positions and wording.">
+  <link rel="canonical" href="https://wcc-resolutions.haydin.ai/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Citizen Resolution Reviewer">
+  <meta property="og:title" content="Citizen Resolution Reviewer">
+  <meta property="og:description" content="Check a Wisconsin Conservation Congress citizen resolution before you submit it. Free feedback on the rules, earlier positions and wording.">
+  <meta property="og:url" content="https://wcc-resolutions.haydin.ai/">
+  <meta property="og:image" content="https://wcc-resolutions.haydin.ai/img/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two people in a canoe on a northern lake at sunrise, with the words Citizen Resolution Reviewer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="notice" role="note">
-    Independent volunteer project. Not affiliated with, reviewed by, or endorsed by the Wisconsin Conservation Congress or the Wisconsin DNR.
-  </div>
-  <main>
-    <h1>Citizen Resolution Reviewer</h1>
-    <p class="lede">Check your resolution before you submit it on the 2027 online form. The fields below match the form. You'll get feedback on how likely it is to be accepted, any prior WCC position on the same issue, the rules that apply, and a suggested rewrite that fits the form's limits. If your draft is longer than the form allows, paste it in anyway.</p>
-    <p class="lede">Online submissions are due by midnight, February 8, 2027. You or a designee must present the resolution at your county Spring Hearing on April 12, 2027.</p>
-
-    <form id="form">
-      <div class="field">
-        <label for="title">Resolution title</label>
-        <p class="hint">Names the issue without steering the reader to a conclusion.</p>
-        <input id="title" data-max="250" required>
-        <span class="count" data-for="title"></span>
+  <a class="skip" href="#main">Skip to the main content</a>
+  <aside class="notice" aria-label="Notice">Independent project. Not an official Wisconsin Conservation Congress or Wisconsin DNR site.</aside>
+  <header class="site">
+    <a class="brand" href="index.html"><img src="img/favicon.svg" alt="" width="36" height="36">Citizen Resolution Reviewer</a>
+    <nav aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="sample.html">Sample review</a>
+      <a href="index.html#questions">Questions</a>
+      <a class="go" href="review.html">Review my resolution</a>
+    </nav>
+  </header>
+  <main id="main" class="home">
+    <section class="hero">
+      <div class="wrap">
+        <h1>Check your citizen resolution before you send it in</h1>
+        <p>Paste your draft and find out whether the Wisconsin Conservation Congress is likely to accept it, what to fix, and how to word it for the official form. It's free, and there's no account.</p>
+        <p class="actions"><a class="button" href="review.html">Review my resolution</a> <a class="button plain" href="sample.html">See a sample review</a></p>
       </div>
-      <div class="field">
-        <label for="issue">Issue</label>
-        <p class="hint">The concern, why it has statewide impact, the current rule and why it should change, and your supporting facts. Plain statements, no "whereas".</p>
-        <textarea id="issue" rows="10" data-max="2000" required></textarea>
-        <span class="count" data-for="issue"></span>
-      </div>
-      <div class="field">
-        <label for="question">Proposed resolution</label>
-        <p class="hint">One Yes or No question. If it needs a new law, start with "Would you support legislation to".</p>
-        <textarea id="question" rows="3" data-max="1000" required></textarea>
-        <span class="count" data-for="question"></span>
-      </div>
-      <div class="field">
-        <label for="supporting_data">Supporting data <span class="optional">(optional)</span></label>
-        <p class="hint">Links to facts, studies or data.</p>
-        <textarea id="supporting_data" rows="2" data-max="500"></textarea>
-        <span class="count" data-for="supporting_data"></span>
-      </div>
-      <p class="privacy">Don't include your name or contact details here; those go on the official form. Your text is sent to an AI model for review. This site keeps a record of every request: the text you submit, the feedback returned, your IP address, and a cookie that identifies your browser. It compares each submission with earlier ones, to notice when the same resolution comes back. Records may be disclosed if required by law, including under a public records request.</p>
-      <div class="ways">
-        <div class="way">
-          <h2>Review it here</h2>
-          <p>Takes a minute or two. Checks the rubric, prior WCC positions and current rules, with a few quick searches. Every review costs this site money, and there's a daily limit that everyone shares.</p>
-          <button id="submit" type="submit">Review my resolution</button>
-        </div>
-        <div class="way">
-          <h2>Use your own AI</h2>
-          <p>Have your own Claude, ChatGPT, Gemini or Grok account? Get a prompt with the same rubric and prior positions. With deep research turned on, it can dig further than this site does. Your text stays in your browser.</p>
-          <button id="own-ai-open" type="button" class="secondary">Get the prompt</button>
-        </div>
-      </div>
-    </form>
-
-    <section id="own-ai" class="card" hidden>
-      <h2 tabindex="-1">Run the review in your own AI</h2>
-      <ol>
-        <li>Copy the prompt. It includes whatever you've typed in the form above.</li>
-        <li>Open
-          <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude</a>,
-          <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>,
-          <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini</a> or
-          <a href="https://grok.com/" target="_blank" rel="noopener noreferrer">Grok</a>
-          and turn on its research or deep research mode. If your plan doesn't have one, turn on web search.</li>
-        <li>Paste the prompt and send it. If it's too long to paste, download it and attach the file. Deep research often takes several minutes.</li>
-      </ol>
-      <p class="buttons"><button id="own-ai-copy" type="button">Copy the prompt</button> <button id="own-ai-save" type="button" class="secondary">Download it as a text file</button></p>
-      <label for="own-ai-prompt">The prompt</label>
-      <textarea id="own-ai-prompt" rows="12" readonly></textarea>
-      <p class="hint">This site doesn't see or keep anything you do there. Your AI may reach a different answer from this site's, so check every rule it cites.</p>
     </section>
 
-    <section id="status" aria-live="polite"></section>
-    <section id="result" hidden></section>
+    <section class="dates" aria-label="Key dates for 2027">
+      <dl class="wrap">
+        <div><dt>February 8, 2027</dt><dd>Online resolutions are due by midnight.</dd></div>
+        <div><dt>April 12, 2027</dt><dd>You or someone you choose presents it at your county's Spring Hearing, 6 to 9 p.m.</dd></div>
+        <div><dt>April 12 to 14, 2027</dt><dd>The public weighs in online, starting at 6 p.m. on the 12th.</dd></div>
+      </dl>
+    </section>
+
+    <section id="how" class="wrap">
+      <h2>From rough draft to ready in three steps</h2>
+      <ol class="steps">
+        <li><h3>Paste your draft</h3><p>The boxes match the official form: a title, the issue, one Yes or No question, and any links. Rough or too long is fine.</p></li>
+        <li><h3>Wait a minute or two</h3><p>AI models compare it with the WCC's published criteria, look for earlier positions on the same issue, and search Wisconsin government sites for the rules that apply.</p></li>
+        <li><h3>Fix it and submit it</h3><p>You get a list of fixes and a suggested rewrite to work from. Then you send your final version through the <a href="https://survey123.arcgis.com/share/695385b738df44459d9cd0856b27a87e">official form</a>. This site never submits anything for you.</p></li>
+      </ol>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>What gets a resolution turned down or sent back</h2>
+        <p class="lede">These come from the WCC's 2027 submission process and form. The review checks your draft against each one it can.</p>
+        <ul class="reasons">
+          <li><h3>The WCC already took a position</h3><p>If it did so on the same issue in the last five years, the resolution is rejected.</p></li>
+          <li><h3>It only matters locally</h3><p>The concern has to have statewide impact, so say who else it affects.</p></li>
+          <li><h3>It isn't one Yes or No question</h3><p>The form asks for a single question people can vote on.</p></li>
+          <li><h3>It's opinion without facts</h3><p>Name the current rule, say why it should change, and link to your evidence.</p></li>
+          <li><h3>It attacks someone</h3><p>Disparaging people who disagree means automatic rejection.</p></li>
+          <li><h3>Nobody presents it</h3><p>You or your representative must be at your county's hearing on April 12.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap split">
+      <div>
+        <h2>Have your own AI account? Use that instead</h2>
+        <p>Get a prompt with the same review criteria and the earlier WCC positions closest to your topic, and run it in Claude, ChatGPT, Gemini or Grok. It can research longer than this site does, and you can repeat it as often as your plan allows.</p>
+        <p>It also works if you only have an idea and no draft yet.</p>
+        <p><a class="button plain" href="review.html#own-ai">Get the prompt</a></p>
+      </div>
+      <div>
+        <h2>Look under the hood</h2>
+        <p>The code is public. So are the review criteria, the instructions each AI step gets, and the WCC documents they come from.</p>
+        <ul class="links">
+          <li><a href="https://github.com/bhaydin/wcc-resolution-reviewer">Source code on GitHub</a></li>
+          <li><a href="https://github.com/bhaydin/wcc-resolution-reviewer/blob/main/api/prompts/rubric.md">The review criteria</a></li>
+          <li><a href="https://github.com/bhaydin/wcc-resolution-reviewer/tree/main/sources">The WCC documents behind them</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="questions" class="band">
+      <div class="wrap narrow">
+        <h2>Questions people ask</h2>
+        <details><summary>What is a citizen resolution?</summary><p>It's a written proposal from a Wisconsin resident to change how the state manages its natural resources. People vote on it in the author's county at the yearly Spring Hearings. The Wisconsin Conservation Congress (WCC) is the elected citizen body that advises the Natural Resources Board and the DNR.</p></details>
+        <details><summary>Does a good result here mean mine will be accepted?</summary><p>No. Volunteer WCC delegates review every resolution and make that decision. This site gives you an AI's best guess, and it can be wrong in either direction.</p></details>
+        <details><summary>What happens after I submit it?</summary><p>WCC delegates check it against the criteria and contact you if something needs to change. You present it at your county's hearing on April 12, and people there and online vote on it. If your county supports it, it moves on to a WCC committee. A yes vote is advice to the state, not a new rule.</p></details>
+        <details><summary>Why does the site sometimes say it's full?</summary><p>Every review costs money to run, so there's a daily limit that everyone shares. When it's used up, you can come back the next day or use the prompt with your own AI account.</p></details>
+        <details><summary>What do you keep?</summary><p>Your draft, the feedback, your IP address and a cookie ID, with no end date. Those records might have to be released under a public records request. <a href="privacy.html">Privacy and tracking</a> has the details.</p></details>
+        <details><summary>Can I talk to a person?</summary><p>Yes. The DNR's <a href="https://dnr.wisconsin.gov/about/wcc/springhearing">Spring Hearings page</a> lists the WCC delegates who help authors with resolutions.</p></details>
+      </div>
+    </section>
+
+    <section id="who" class="wrap narrow">
+      <h2>Who runs this</h2>
+      <p>Brian Haydin built this site and runs it as a private citizen. Brian is also a volunteer WCC delegate and is listed by the DNR as a contact for resolution review.</p>
+      <p>This site isn't part of that role. Using it won't help or hurt your resolution with the review team, and a result here isn't a decision by Brian, the WCC or the DNR.</p>
+      <p>Questions, problems or a review that got something wrong: <span class="todo">[contact address to come]</span></p>
+    </section>
   </main>
-  <footer>
-    AI-generated feedback can be wrong. Check every rule it cites before you rely on it, and follow the official WCC submission instructions.
-    Independent volunteer project, not an official WCC or DNR tool.
+  <footer class="site">
+    <div class="wrap">
+      <p>AI feedback can be wrong. Check every rule it cites, and follow the official WCC submission instructions.</p>
+      <nav aria-label="Footer">
+        <a href="terms.html">Terms of use</a>
+        <a href="terms.html#acceptable-use">Acceptable use</a>
+        <a href="privacy.html">Privacy and tracking</a>
+        <a href="index.html#who">Who runs this</a>
+        <a href="https://github.com/bhaydin/wcc-resolution-reviewer">Source code on GitHub</a>
+      </nav>
+      <p>An independent project, not an official WCC or DNR site. Neither one reviews or endorses it.</p>
+    </div>
   </footer>
-  <script type="module" src="app.js"></script>
 </body>
 </html>

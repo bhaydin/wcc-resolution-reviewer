@@ -7,6 +7,7 @@ import * as spend from "../src/lib/spend";
 import * as repeats from "../src/lib/repeats";
 import * as pipeline from "../src/pipeline";
 import { ipKey } from "../src/lib/tables";
+import { TERMS_VERSION } from "../src/lib/terms";
 import { isStale, ReviewJob, status, submit, work } from "../src/functions/review";
 
 const good = { title: "Panfish limit", issue: "x".repeat(200), question: "Would you support a limit?", supporting_data: "" };
@@ -50,8 +51,8 @@ function ctx() {
   const c = { log() {}, error() {}, extraOutputs: { set: (_: unknown, job: ReviewJob) => jobs.push(job) } };
   return { c: c as unknown as InvocationContext, jobs };
 }
-const post = (body: unknown, from: { ip?: string; cookie?: string } = {}) =>
-  new HttpRequest({ method: "POST", url: "https://x/api/review", headers: { "x-forwarded-for": `${from.ip ?? "203.0.113.9"}:1234`, ...(from.cookie ? { cookie: from.cookie } : {}) }, body: { string: JSON.stringify(body) } });
+const post = (body: object, from: { ip?: string; cookie?: string } = {}) =>
+  new HttpRequest({ method: "POST", url: "https://x/api/review", headers: { "x-forwarded-for": `${from.ip ?? "203.0.113.9"}:1234`, ...(from.cookie ? { cookie: from.cookie } : {}) }, body: { string: JSON.stringify({ acceptedTerms: TERMS_VERSION, ...body }) } });
 function poll(url: string, key?: string) {
   const [day, id] = url.split("/").slice(-2);
   return status(new HttpRequest({ method: "GET", url: `https://x${url}`, params: { day, id }, headers: key ? { "x-review-key": key } : {} }), ctx().c);
@@ -78,6 +79,7 @@ test("a review is queued, worked, then sent back exactly as saved", async () => 
   assert.equal(rec.status, "reviewed");
   assert.equal(rec.ip, "203.0.113.9");
   assert.deepEqual(rec.input, good);
+  assert.equal(rec.acceptedTerms, TERMS_VERSION);
   assert.equal(rec.totalUsd, 0.25);
   assert.equal(spent, 0.25);
   assert.ok(!("key" in (res.jsonBody as object)));
@@ -220,4 +222,21 @@ test("a review that failed doesn't count as reviewed", async () => {
 test("if the repeat check itself fails, the review still runs", async () => {
   mock.method(repeats, "recentReviews", async () => { throw new Error("table down"); });
   assert.equal((await submit(post(good), ctx().c)).status, 202);
+});
+
+test("nothing is reviewed until the current terms are agreed to", async () => {
+  for (const acceptedTerms of [undefined, true, "2020-01-01"]) {
+    const { c, jobs } = ctx();
+    const res = await submit(post({ ...good, acceptedTerms }), c);
+    assert.equal(res.status, 400);
+    assert.match((res.jsonBody as { error: string }).error, /agree to the terms/);
+    assert.equal(jobs.length, 0);
+  }
+});
+
+test("a full day is marked so the page can offer another way", async () => {
+  spent = config.dailySpendLimitUsd;
+  const res = await submit(post(good), ctx().c);
+  assert.equal(res.status, 503);
+  assert.equal((res.jsonBody as { reason: string }).reason, "daily_cap");
 });
