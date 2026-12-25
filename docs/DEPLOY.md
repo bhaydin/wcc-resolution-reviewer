@@ -62,6 +62,15 @@ npx -y @azure/static-web-apps-cli deploy ./web --env production
 
 Then check that calling the Function App's own hostname directly is refused. Linking it to the static site should allow only traffic that comes through the site.
 
+### Reading the logs
+
+Each review writes one line starting with `review `, with its status, cost and steps. Name the Application Insights resource this template made, `<namePrefix>-ai-...`. Foundry can add its own to the same group, and that one stays empty. A line can take five minutes to show up.
+
+```bash
+az monitor app-insights query -g rg-wcc-reviewer --app <namePrefix>-ai-<suffix> --offset 7d \
+  --analytics-query "traces | where message startswith 'review ' | project timestamp, message | order by timestamp desc"
+```
+
 ## 5. GitHub Actions (optional)
 
 Create an Entra app registration with a federated credential for this repo's `main` branch, and give it **Website Contributor** on the resource group. Then set:
