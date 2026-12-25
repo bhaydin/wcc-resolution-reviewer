@@ -71,6 +71,19 @@ az monitor app-insights query -g rg-wcc-reviewer --app <namePrefix>-ai-<suffix> 
   --analytics-query "traces | where message startswith 'review ' | project timestamp, message | order by timestamp desc"
 ```
 
+Publish the API and the site together. The page and the API both check the terms version, so a new API refuses reviews from an old page until it's refreshed.
+
+### Before the public launch
+
+1. Replace every placeholder. This lists them, and should print nothing: `grep -rn 'class="todo"' web --include=*.html`
+2. Set the web address. The pages use `https://wcc-resolutions.haydin.ai` in their link previews, and so do `web/robots.txt` and `web/sitemap.xml`. If the address is different, replace it everywhere in `web/`.
+3. Point the address at the site: add a CNAME record from it to the static site's default hostname, then add it under **Custom domains** on the Static Web App. Azure issues the certificate.
+4. Read `web/terms.html` and `web/privacy.html` against how the site is actually run: who runs it, where it's hosted, which companies' models it uses, and how long records are kept.
+
+### Changing the terms
+
+Change the version line on `web/terms.html` and `web/privacy.html`, the checkbox value in `web/review.html`, and `TERMS_VERSION` in `api/src/lib/terms.ts`. A test fails if they don't match.
+
 ## 5. GitHub Actions (optional)
 
 Create an Entra app registration with a federated credential for this repo's `main` branch, and give it **Website Contributor** on the resource group. Then set:

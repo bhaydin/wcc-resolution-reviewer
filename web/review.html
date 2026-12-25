@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review my resolution | Citizen Resolution Reviewer</title>
+  <meta name="description" content="Paste your draft citizen resolution and get feedback on the WCC criteria, earlier positions, the rules that apply and a suggested rewrite.">
+  <link rel="canonical" href="https://wcc-resolutions.haydin.ai/review.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Citizen Resolution Reviewer">
+  <meta property="og:title" content="Review my resolution | Citizen Resolution Reviewer">
+  <meta property="og:description" content="Paste your draft citizen resolution and get feedback on the WCC criteria, earlier positions, the rules that apply and a suggested rewrite.">
+  <meta property="og:url" content="https://wcc-resolutions.haydin.ai/review.html">
+  <meta property="og:image" content="https://wcc-resolutions.haydin.ai/img/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two people in a canoe on a northern lake at sunrise, with the words Citizen Resolution Reviewer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the main content</a>
+  <aside class="notice" aria-label="Notice">Independent project. Not an official Wisconsin Conservation Congress or Wisconsin DNR site.</aside>
+  <header class="site">
+    <a class="brand" href="index.html"><img src="img/favicon.svg" alt="" width="36" height="36">Citizen Resolution Reviewer</a>
+    <nav aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="sample.html">Sample review</a>
+      <a href="index.html#questions">Questions</a>
+      <a class="go" href="review.html">Review my resolution</a>
+    </nav>
+  </header>
+  <main id="main" class="page">
+    <h1>Review my resolution</h1>
+    <p class="lede">These boxes match the 2027 online form. A rough draft is fine, and so is one that's too long: the suggested rewrite will fit. <a href="sample.html">See what you'll get back.</a></p>
+
+    <form id="form">
+      <div class="field">
+        <label for="title">Resolution title</label>
+        <p class="hint" id="title-hint">Name the issue without steering the reader to a conclusion. For example: "Expanded opportunity for Deer Hunters with Disabilities"</p>
+        <input id="title" data-max="250" aria-describedby="title-hint title-count" required>
+        <span class="count" id="title-count" data-for="title"></span>
+      </div>
+      <div class="field">
+        <label for="issue">Issue</label>
+        <p class="hint" id="issue-hint">What's the problem, and why does it matter across Wisconsin? What's the current rule, and why should it change? Add the facts you have. Skip "whereas" and "be it resolved".</p>
+        <textarea id="issue" rows="11" data-max="2000" aria-describedby="issue-hint issue-count" required></textarea>
+        <span class="count" id="issue-count" data-for="issue"></span>
+      </div>
+      <div class="field">
+        <label for="question">Proposed resolution</label>
+        <p class="hint" id="question-hint">One Yes or No question. If it needs a new law, start with "Would you support legislation to".</p>
+        <textarea id="question" rows="3" data-max="1000" aria-describedby="question-hint question-count" required></textarea>
+        <span class="count" id="question-count" data-for="question"></span>
+      </div>
+      <div class="field">
+        <label for="supporting_data">Supporting data <span class="optional">(optional)</span></label>
+        <p class="hint" id="supporting_data-hint">Links to facts, studies or data.</p>
+        <textarea id="supporting_data" rows="2" data-max="500" aria-describedby="supporting_data-hint supporting_data-count"></textarea>
+        <span class="count" id="supporting_data-count" data-for="supporting_data"></span>
+      </div>
+
+      <div class="ways">
+        <div class="way main">
+          <h2>Review it here</h2>
+          <p>Takes a minute or two. Leave out your name and contact details; those go on the official form.</p>
+          <div class="agree">
+            <input id="agree" type="checkbox" value="2026-12-25" required>
+            <label for="agree">I agree to the <a href="terms.html">terms and acceptable use</a>. I understand that this site sends my text to AI models and keeps my text, the feedback, my IP address and a cookie ID indefinitely, and that those records might have to be released under a public records request. <a href="privacy.html">Privacy and tracking</a></label>
+          </div>
+          <button id="submit" type="submit">Review my resolution</button>
+        </div>
+        <div class="way">
+          <h2>Use your own AI</h2>
+          <p>Get a prompt to run in Claude, ChatGPT, Gemini or Grok. This site doesn't receive or keep your text.</p>
+          <button id="own-ai-open" type="button" class="secondary">Get the prompt</button>
+        </div>
+      </div>
+      <p class="hint">Your draft stays in this browser tab until you send it or close the tab. <button id="clear" type="button" class="link">Clear the form</button></p>
+    </form>
+
+    <section id="own-ai" class="card" hidden>
+      <h2 tabindex="-1">Run the review in your own AI</h2>
+      <ol>
+        <li>Copy the prompt. It includes whatever you've typed in the form above.</li>
+        <li>Open
+          <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude</a>,
+          <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>,
+          <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini</a> or
+          <a href="https://grok.com/" target="_blank" rel="noopener noreferrer">Grok</a>
+          and turn on its research or deep research mode. If your plan doesn't have one, turn on web search.</li>
+        <li>Paste the prompt and send it. If it's too long to paste, download it and attach the file. Deep research often takes several minutes.</li>
+      </ol>
+      <p class="buttons"><button id="own-ai-copy" type="button">Copy the prompt</button> <button id="own-ai-save" type="button" class="secondary">Download it as a text file</button></p>
+      <label for="own-ai-prompt">The prompt</label>
+      <textarea id="own-ai-prompt" rows="12" readonly></textarea>
+      <p class="hint">This site doesn't see or keep anything you do there. Your AI may reach a different answer from this site's, so check every rule it cites.</p>
+    </section>
+
+    <section id="status" aria-live="polite"></section>
+    <section id="result" aria-label="Your review" hidden></section>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <p>AI feedback can be wrong. Check every rule it cites, and follow the official WCC submission instructions.</p>
+      <nav aria-label="Footer">
+        <a href="terms.html">Terms of use</a>
+        <a href="terms.html#acceptable-use">Acceptable use</a>
+        <a href="privacy.html">Privacy and tracking</a>
+        <a href="index.html#who">Who runs this</a>
+        <a href="https://github.com/bhaydin/wcc-resolution-reviewer">Source code on GitHub</a>
+      </nav>
+      <p>An independent project, not an official WCC or DNR site. Neither one reviews or endorses it.</p>
+    </div>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

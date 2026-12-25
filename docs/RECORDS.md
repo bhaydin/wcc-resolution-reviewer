@@ -1,6 +1,6 @@
 # Request records
 
-Every call to `/api/review` leaves a record, including requests that were refused, rate-limited or not reviewed. The site tells users this on the form.
+Every call to `/api/review` leaves a record, including requests that were refused, rate-limited or not reviewed. The site tells users this on the form, where they have to agree before sending anything, and in [`web/privacy.html`](../web/privacy.html).
 
 ## What is kept
 
@@ -14,6 +14,7 @@ One JSON file per request in the storage account's `audit` container, at `YYYY/M
 | `clientId`, `newClient` | A random id from the `wcc_cid` cookie (one year, first-party, HttpOnly), so repeat use by one browser shows up |
 | `userAgent`, `referer` | Browser details |
 | `input` | The four fields exactly as submitted (or the raw body, capped at 50 KB, if it wasn't valid) |
+| `acceptedTerms` | The version of the terms the person agreed to. A review only runs if it matches `TERMS_VERSION` in `api/src/lib/terms.ts` |
 | `status`, `httpStatus` | `reviewed`, `not_a_resolution`, `invalid_input`, `already_reviewed`, `rate_limited`, `daily_cap`, `paused` or `error`; `queued` or `working` while a review is under way |
 | `response` | Exactly what the site sent back. A review runs in the background, so if the user closes the page early, the response is saved but may never have been shown |
 | `resultKey` | Random secret that lets the browser that asked, and no one else, fetch the response |
@@ -47,4 +48,4 @@ Reading records needs a Storage Blob Data Reader role on the account. Only the F
 
 Records are kept indefinitely, IP addresses included. The site owner decided this on 2026-12-25. Nothing is deleted automatically, and the storage account has no lifecycle rule.
 
-If this changes, add a lifecycle management rule to the storage account rather than deleting by hand, and note the new decision here.
+If this changes, add a lifecycle management rule to the storage account rather than deleting by hand, note the new decision here, and change `web/privacy.html`, the form's checkbox and the terms version to match.

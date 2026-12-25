@@ -7,6 +7,7 @@ import { findRepeats, recentReviews, rememberReview, rememberRewrite, Repeat } f
 import { reviewResolution, totalUsd } from "../pipeline";
 import type { StepCost } from "../pipeline/schemas";
 import { LIMITS, ResolutionInput } from "../lib/checks";
+import { TERMS_VERSION } from "../lib/terms";
 
 // Static Web Apps ends any API request at 45 seconds and a review can take longer, so it runs in three parts:
 //   POST /api/review             checks and records the request, queues it, answers 202 with where to look
@@ -19,7 +20,8 @@ const QUEUE = "reviews";
 const NO_STORE = { "Cache-Control": "no-store" };
 const DIDNT_FINISH = { error: "The review didn't finish. Please try again in a minute." };
 const PAUSED = { error: "The reviewer is paused right now. Please try again later." };
-const CAP_REACHED = { error: "Today's review capacity is used up. Please try again tomorrow." };
+// The page looks for this reason and offers the own-AI prompt.
+const CAP_REACHED = { error: "Today's review capacity is used up. Please try again tomorrow.", reason: "daily_cap" };
 
 // Longer than functionTimeout in host.json, so a record this old has no worker behind it.
 const WORKING_LIMIT_MS = 11 * 60_000;
@@ -113,6 +115,7 @@ export async function submit(req: HttpRequest, ctx: InvocationContext): Promise<
     input = { title: str("title"), issue: str("issue"), question: str("question"), supporting_data: str("supporting_data") };
     rec.input = input;
     confirmed = body.confirmRepeat === true;
+    if (typeof body.acceptedTerms === "string") rec.acceptedTerms = body.acceptedTerms.slice(0, 20);
   } catch {
     rec.input = { raw };
     return finish("invalid_input", 400, { error: "Send JSON with title, issue, question and supporting_data." });
@@ -127,6 +130,9 @@ export async function submit(req: HttpRequest, ctx: InvocationContext): Promise<
   }
 
   if (config.killSwitch) return finish("paused", 503, PAUSED);
+  if (rec.acceptedTerms !== TERMS_VERSION) {
+    return finish("invalid_input", 400, { error: "Please agree to the terms first. If you already ticked the box, the terms have changed: refresh the page and read the new version. Your draft will still be there." });
+  }
   if (!input.title || !input.issue || !input.question) {
     return finish("invalid_input", 400, { error: "Fill in the title, the issue and the proposed question. Supporting data is optional." });
   }
