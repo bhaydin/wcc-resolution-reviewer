@@ -45,4 +45,6 @@ Reading records needs a Storage Blob Data Reader role on the account. Only the F
 
 ## Retention
 
-Nothing is deleted automatically. If a retention period is decided later, add a lifecycle management rule to the storage account rather than deleting by hand, and note the decision here.
+Records are kept indefinitely, IP addresses included. The site owner decided this on 2026-12-25. Nothing is deleted automatically, and the storage account has no lifecycle rule.
+
+If this changes, add a lifecycle management rule to the storage account rather than deleting by hand, and note the new decision here.
