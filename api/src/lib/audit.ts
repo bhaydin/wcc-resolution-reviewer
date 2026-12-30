@@ -25,6 +25,8 @@ export interface AuditRecord {
   userAgent: string;
   referer: string;
   input: unknown;
+  /** Version of the terms the person agreed to, as sent by the page. */
+  acceptedTerms?: string;
   status:
     | "started"
     | "queued"

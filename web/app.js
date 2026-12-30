@@ -1,25 +1,7 @@
 import { buildPrompt } from "./own-ai.js";
+import { FIELDS, button, card, el, render } from "./render.js";
 
 const $ = (id) => document.getElementById(id);
-const FIELDS = ["title", "issue", "question", "supporting_data"];
-const NAMES = { title: "Title", issue: "Issue", question: "Proposed resolution", supporting_data: "Supporting data", all: "Format" };
-const LABELS = {
-  likely_to_advance: "Likely to be accepted",
-  needs_work: "Needs work before submitting",
-  likely_rejected: "Likely to be rejected",
-};
-const PRIORITY = { must: "Must fix: ", should: "Should fix: ", could: "Could improve: " };
-const SIMILARITY = { same: "Same issue", similar: "Similar issue", related: "Related" };
-
-// Everything from the API is rendered as text, never as HTML.
-function el(tag, props = {}, ...children) {
-  const n = document.createElement(tag);
-  Object.assign(n, props);
-  for (const c of children) if (c != null) n.append(c);
-  return n;
-}
-const card = (title, ...body) => el("div", { className: "card" }, title ? el("h2", { textContent: title }) : null, ...body);
-
 function updateCount(id) {
   const f = $(id);
   const max = Number(f.dataset.max);
@@ -28,10 +10,33 @@ function updateCount(id) {
   c.textContent = `${over ? "Longer than the official form allows. You can still get it reviewed, and the suggested rewrite will fit. " : ""}${f.value.length.toLocaleString()} / ${max.toLocaleString()}`;
   c.classList.toggle("over", over);
 }
+
+// Keeps the draft in this tab, so a refresh or a look at the terms doesn't lose it. Storage can be turned off; then it just isn't kept.
+const DRAFT = "wcc-draft";
+const store = {
+  load() { try { return JSON.parse(sessionStorage.getItem(DRAFT)) || {}; } catch { return {}; } },
+  save(d) { try { sessionStorage.setItem(DRAFT, JSON.stringify(d)); } catch { /* not kept */ } },
+};
+const draft = () => Object.fromEntries(FIELDS.map((f) => [f, $(f).value]));
+
+const saved = store.load();
 for (const id of FIELDS) {
-  $(id).addEventListener("input", () => updateCount(id));
+  if (typeof saved[id] === "string" && !$(id).value) $(id).value = saved[id];
+  $(id).addEventListener("input", () => {
+    updateCount(id);
+    store.save(draft());
+  });
   updateCount(id);
 }
+$("clear").addEventListener("click", () => {
+  for (const id of FIELDS) {
+    $(id).value = "";
+    updateCount(id);
+  }
+  store.save(draft());
+  refreshPrompt();
+  $("title").focus();
+});
 
 const POLL_MS = 3000;
 const GIVE_UP_MS = 16 * 60 * 1000; // The API answers for good before this.
@@ -54,7 +59,7 @@ async function waitForReview({ statusUrl, key, requestId }) {
   const started = Date.now();
   let misses = 0;
   while (Date.now() - started < GIVE_UP_MS) {
-    if (Date.now() - started > 90_000) $("status").textContent = "Still working. Some reviews take a few minutes. Keep this page open.";
+    if (Date.now() - started > 90_000) setBusyText("Still working. Some reviews take a few minutes. Keep this page open.");
     try {
       res = await fetch(statusUrl, { headers: { "x-review-key": key } });
       data = await res.json();
@@ -69,28 +74,51 @@ async function waitForReview({ statusUrl, key, requestId }) {
   throw new Error(`The review is taking too long. Please try again later. Reference: ${requestId}`);
 }
 
-const draft = () => Object.fromEntries(FIELDS.map((f) => [f, $(f).value]));
-
 $("form").addEventListener("submit", (e) => {
   e.preventDefault();
-  const body = draft();
-  show("Reviewing. This can take a minute or two while it checks the rubric, prior WCC positions and current rules. Keep this page open.", () => runReview(body), body);
+  const body = { ...draft(), acceptedTerms: $("agree").value };
+  show("Reviewing. This usually takes a minute or two while it checks the WCC's criteria, earlier positions and current rules. Keep this page open.", () => runReview(body), body);
 });
+
+let ticking;
+/** Shows that a review is under way, with the time so far. Only the message is read out by screen readers. */
+function busy(message) {
+  const time = el("span", { className: "time", textContent: "0:00" });
+  time.setAttribute("aria-hidden", "true");
+  const started = Date.now();
+  ticking = setInterval(() => {
+    const s = Math.floor((Date.now() - started) / 1000);
+    time.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  }, 1000);
+  $("status").className = "busy";
+  $("status").replaceChildren(el("span", { className: "spin" }), el("p", { textContent: message }), time);
+  $("status").scrollIntoView({ block: "center" });
+}
+const setBusyText = (text) => {
+  const p = $("status").querySelector("p");
+  if (p && p.textContent !== text) p.textContent = text;
+};
+const TITLE = document.title;
 
 /** Runs one request and shows its outcome. `body` is what was sent, in case the author wants to send it again. */
 async function show(message, request, body) {
   const status = $("status");
   const result = $("result");
-  status.className = "";
-  status.textContent = message;
+  busy(message);
+  document.title = "Reviewing…";
   result.hidden = true;
   result.replaceChildren();
   $("own-ai").hidden = true;
   $("submit").disabled = true;
   try {
     const { res, data } = await request();
+    document.title = "Done: your review";
+    idle();
+    if (data.reason === "daily_cap") {
+      renderFull();
+      return;
+    }
     if (data.alreadyReviewed) {
-      status.textContent = "";
       renderRepeat(data, body);
       return;
     }
@@ -99,9 +127,13 @@ async function show(message, request, body) {
       status.textContent = data.message;
       return;
     }
-    status.textContent = data.requestId ? `Reference: ${data.requestId}` : "";
-    render(data);
+    render(result, data, ownAiButton("Get the prompt"));
+    result.append(el("p", { className: "buttons" }, button("Print or save as PDF", () => window.print(), "secondary")),
+      el("p", { className: "hint", textContent: `Print or save this now if you want to keep it. Reference: ${data.requestId}` }));
+    reveal();
   } catch (err) {
+    idle();
+    document.title = TITLE;
     status.className = "error";
     status.replaceChildren(err.message, " ", ownAiButton("Use your own AI instead"));
   } finally {
@@ -109,18 +141,23 @@ async function show(message, request, body) {
   }
 }
 
-function button(text, onClick, className = "") {
-  const b = el("button", { type: "button", textContent: text, className });
-  b.addEventListener("click", onClick);
-  return b;
+const idle = () => {
+  clearInterval(ticking);
+  $("status").className = "";
+  $("status").replaceChildren();
+};
+function reveal() {
+  $("result").hidden = false;
+  $("result").scrollIntoView();
 }
 const ownAiButton = (text) => button(text, openOwnAi, "secondary");
+
+const option = (title, text, action) => el("div", { className: "option" }, el("h3", { textContent: title }), el("p", { textContent: text }), action);
 
 /** Shown instead of a review when this resolution has already had one. */
 function renderRepeat({ reviewedAt, canReview, statusUrl, key, requestId }, body) {
   const day = new Date(reviewedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
   const mine = Boolean(statusUrl);
-  const option = (title, text, action) => el("div", { className: "option" }, el("h3", { textContent: title }), el("p", { textContent: text }), action);
   $("result").append(card("This resolution has already been reviewed",
     el("p", { textContent: mine
       ? `You had a resolution very close to this one reviewed here on ${day}. Another full review costs this site as much as the first, and it uses up part of a daily limit that everyone shares.`
@@ -133,8 +170,19 @@ function renderRepeat({ reviewedAt, canReview, statusUrl, key, requestId }, body
       ? option("Run another full review here", "Please do this only if you've made real changes, or if this is a different resolution.",
         button("Yes, review it again", () => show("Reviewing again. This can take a minute or two. Keep this page open.", () => runReview({ ...body, confirmRepeat: true }), body), "secondary"))
       : el("p", { className: "hint", textContent: "This resolution has had all the full reviews it can get here today. You can run another one tomorrow." })));
-  $("result").hidden = false;
-  $("result").scrollIntoView({ behavior: "smooth" });
+  reveal();
+}
+
+/** Shown when today's shared limit is used up. The limit starts over at midnight UTC, so say when that is for the reader. */
+function renderFull() {
+  const now = new Date();
+  const opens = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1));
+  const when = `${opens.toLocaleTimeString("en-US", { hour: "numeric", timeZoneName: "short" })} ${opens.getDate() === now.getDate() ? "today" : "tomorrow"}`;
+  $("result").append(card("This site is full for today",
+    el("p", { textContent: "Each review costs money to run, so there's a daily limit that everyone shares, and it's used up. Your draft is still in the form above." }),
+    option("Check it now with your own AI", "Get a prompt with your text, the same criteria and the closest earlier WCC positions. It works in Claude, ChatGPT, Gemini or Grok.", ownAiButton("Get the prompt")),
+    option("Come back later", `Reviews open again at ${when}. Copy your draft somewhere safe if you're closing this tab.`)));
+  reveal();
 }
 
 let kit;
@@ -148,7 +196,7 @@ async function openOwnAi() {
   }
   $("own-ai").hidden = false;
   refreshPrompt();
-  $("own-ai").scrollIntoView({ behavior: "smooth" });
+  $("own-ai").scrollIntoView();
   $("own-ai").querySelector("h2").focus({ preventScroll: true });
 }
 function refreshPrompt() {
@@ -172,80 +220,6 @@ $("own-ai-save").addEventListener("click", () => {
   el("a", { href: url, download: "wcc-resolution-prompt.txt" }).click();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 });
-
-function checkList(checks) {
-  return el("ul", {}, ...checks.map((c) =>
-    el("li", { className: `check ${c.ok ? "" : "fail"}`, textContent: `${NAMES[c.field] || c.field}: ${c.message}` })));
-}
-
-function render({ feedback: fb, checks, suggestedChecks, priorPositions }) {
-  const r = $("result");
-  r.append(card(null,
-    el("span", { className: `verdict v-${fb.verdict}`, textContent: LABELS[fb.verdict] || fb.verdict }),
-    el("p", { textContent: fb.summary })));
-
-  const failed = checks.filter((c) => !c.ok);
-  if (failed.length) r.append(card("Form checks", checkList(failed)));
-
-  const relevant = priorPositions.filter((p) => p.similarity !== "related");
-  const blocking = relevant.filter((p) => p.source !== "county_resolution");
-  const county = relevant.filter((p) => p.source === "county_resolution");
-  if (blocking.length) {
-    r.append(card("Prior WCC positions",
-      el("p", { className: "hint", textContent: "The WCC rejects a resolution on the same issue it has taken a position on within the last five years. Similar questions don't block yours, and one it supported elsewhere can help your case." }),
-      ...blocking.map((p) => el("div", { className: `prior ${p.similarity === "same" && p.within_five_years ? "blocking" : ""}` },
-        el("strong", { textContent: `${p.year}, question ${p.question_no}: ${p.position}` }),
-        el("div", { textContent: p.question }),
-        el("div", { className: "hint", textContent: `${SIMILARITY[p.similarity]}${p.within_five_years ? ", within five years" : ", older than five years"}. ${p.explanation}` })))));
-  }
-
-  if (county.length) {
-    r.append(card("Earlier county resolutions",
-      el("p", { className: "hint", textContent: "Citizen resolutions voted on at county Spring Hearings in the last five years. A county vote isn't a WCC position, so it doesn't block yours. But if an earlier one asked for the same thing, reviewers will want to know what's new." }),
-      ...county.map((p) => el("div", { className: "prior" },
-        el("strong", { textContent: `${p.year}, resolution ${p.question_no}: ${p.position}` }),
-        el("div", { textContent: p.question }),
-        el("div", { className: "hint", textContent: `${SIMILARITY[p.similarity]}. ${p.explanation}${p.needs_whats_new ? " Say what has changed since then." : ""}` })))));
-  }
-
-  if (fb.improvements?.length) {
-    r.append(card("What to improve",
-      el("ol", {}, ...fb.improvements.map((i) =>
-        el("li", {},
-          el("strong", { textContent: `${PRIORITY[i.priority] || ""}${i.issue}` }), el("br"),
-          el("span", { textContent: `Why it matters: ${i.why_it_matters}` }), el("br"),
-          el("span", { textContent: `How to fix it: ${i.how_to_fix}` }))))));
-  }
-  if (fb.strengths?.length) r.append(card("What already works", el("ul", {}, ...fb.strengths.map((s) => el("li", { textContent: s })))));
-
-  if (fb.applicable_rules?.length) {
-    r.append(card("Rules that apply",
-      el("ul", {}, ...fb.applicable_rules.map((a) => {
-        const safe = /^https:\/\//.test(a.url) ? a.url : null;
-        return el("li", {},
-          safe ? el("a", { href: safe, target: "_blank", rel: "noopener noreferrer", textContent: a.citation })
-               : el("strong", { textContent: a.citation }),
-          el("span", { textContent: ` ${a.relevance}` }));
-      }))));
-  }
-  if (fb.open_questions?.length) r.append(card("Questions only you can answer", el("ul", {}, ...fb.open_questions.map((q) => el("li", { textContent: q })))));
-
-  const parts = FIELDS.filter((f) => fb.suggested[f]).map((f) => {
-    const copy = el("button", { type: "button", textContent: "Copy" });
-    copy.addEventListener("click", () => navigator.clipboard.writeText(fb.suggested[f]));
-    const check = suggestedChecks.find((c) => c.field === f);
-    return el("div", { className: "part" },
-      el("h3", {}, el("span", { textContent: `${NAMES[f]}${check ? ` (${check.message})` : ""}` }), copy),
-      el("pre", { textContent: fb.suggested[f] }));
-  });
-  r.append(card("Suggested rewrite", el("p", { className: "hint", textContent: "Fill in anything in [brackets] before you submit. Each part matches a field on the official form." }), ...parts));
-
-  if (fb.process_reminders?.length) r.append(card("Before you submit", el("ul", {}, ...fb.process_reminders.map((s) => el("li", { textContent: s })))));
-
-  r.append(card("Checking your next draft",
-    el("p", { textContent: "Once you've made changes, your own AI can check them against the same rubric as often as you like. Each full review here costs this site money." }),
-    ownAiButton("Get the prompt")));
-
-  r.hidden = false;
-  r.scrollIntoView({ behavior: "smooth" });
-}
+const openFromLink = () => location.hash === "#own-ai" && openOwnAi();
+addEventListener("hashchange", openFromLink);
+openFromLink();

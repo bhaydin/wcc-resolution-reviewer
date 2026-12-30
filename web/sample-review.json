@@ -1,0 +1,138 @@
+{
+  "draft": {
+    "title": "Stop lead tackle from killing our loons",
+    "issue": "Loons and swans are dying from lead sinkers. Everybody knows this is happening and nobody does anything about it. Most anglers I talk to at the landing have no idea that there are other kinds of tackle. There should be signs up so people can make a better choice before they put their boat in the water.",
+    "question": "Should the DNR put up signs about lead tackle, and should stores have to sell other kinds?",
+    "supporting_data": ""
+  },
+  "review": {
+    "feedback": {
+      "verdict": "needs_work",
+      "summary": "The idea fits the WCC's mission, and the WCC has supported similar requests. As written, it would probably be sent back, because it asks two questions at once and gives no evidence. Both are quick to fix.",
+      "strengths": [
+        "The concern reaches lakes across Wisconsin, not just one landing.",
+        "Signs are practical and could be put up without changing a fishing rule."
+      ],
+      "improvements": [
+        {
+          "priority": "must",
+          "issue": "Ask one question, not two",
+          "why_it_matters": "The form takes a single Yes or No question. A voter who wants signs but not a rule for stores has no way to answer yours.",
+          "how_to_fix": "Keep the question about signs. If you also want a rule for stores, make it a separate resolution. You can submit two a year."
+        },
+        {
+          "priority": "must",
+          "issue": "Back up the claim about loons and swans",
+          "why_it_matters": "The WCC says a resolution based only on opinion is unlikely to advance.",
+          "how_to_fix": "Replace \"everybody knows\" with facts. The DNR's own pages document these deaths, and the suggested rewrite uses them."
+        },
+        {
+          "priority": "should",
+          "issue": "Make the title neutral",
+          "why_it_matters": "The title should name the issue without pushing the reader toward an answer.",
+          "how_to_fix": "Name the subject and the place, for example \"Information about lead fishing tackle at state boat landings\"."
+        },
+        {
+          "priority": "should",
+          "issue": "Say that you aren't asking for a ban",
+          "why_it_matters": "In 2025 the WCC rejected question 47, which would have phased out lead. Voters may assume yours does the same.",
+          "how_to_fix": "Add a sentence saying the proposal would not restrict any tackle."
+        }
+      ],
+      "applicable_rules": [
+        {
+          "citation": "Wis. Admin. Code NR 1.91",
+          "url": "https://docs.legis.wisconsin.gov/code/admin_code/nr/001/1/91",
+          "relevance": "sets the state's standards for public boating access, which covers the landings where the signs would go."
+        }
+      ],
+      "suggested": {
+        "title": "Information about lead fishing tackle at state boat landings",
+        "issue": "Lead fishing tackle can poison birds that swallow it. The Wisconsin DNR has documented deaths from lead in common loons, trumpeter swans and other birds. In a DNR study, about 30 percent of the dead loons examined from 2006 to 2008 had died of lead poisoning, and lead fishing tackle was found in every one of those birds.\n\nLoons pick up small stones from lake bottoms to help them digest food, and many lead weights are the same size.\n\nThe DNR encourages anglers to choose lead-free tackle, but the choice is voluntary and many anglers don't know about it. At [name of landing], I have talked with [number] anglers who had not heard that alternatives exist.\n\nSigns at state-owned boat landings would reach anglers across Wisconsin as they get ready to fish. This proposal would not ban or restrict any tackle.",
+        "question": "Do you support the DNR posting signs at state-owned boat landings that explain how lead tackle harms loons and swans and what lead-free tackle is available?",
+        "supporting_data": "https://dnr.wisconsin.gov/topic/Hunt/FishingHuntingLeadFree\nhttps://dnr.wisconsin.gov/topic/wildlifehabitat/disease/Leadtoxicity\nhttps://dnr.wisconsin.gov/sites/default/files/topic/Fishing/FishHealth_PbExposureinWIBirds.pdf"
+      },
+      "open_questions": [
+        "Which landings have you visited, and how many anglers did you talk with?",
+        "Do you know of a lake group or business that would help pay for signs?"
+      ],
+      "process_reminders": [
+        "Submit online by midnight on February 8, 2027.",
+        "You or your representative must present it at your county Spring Hearing on Monday, April 12, 2027."
+      ]
+    },
+    "checks": [],
+    "suggestedChecks": [
+      {
+        "field": "title",
+        "kind": "length",
+        "ok": true,
+        "message": "60 of 250 characters."
+      },
+      {
+        "field": "issue",
+        "kind": "length",
+        "ok": true,
+        "message": "810 of 2000 characters."
+      },
+      {
+        "field": "question",
+        "kind": "length",
+        "ok": true,
+        "message": "156 of 1000 characters."
+      },
+      {
+        "field": "supporting_data",
+        "kind": "length",
+        "ok": true,
+        "message": "223 of 500 characters."
+      }
+    ],
+    "priorPositions": [
+      {
+        "source": "wcc_position",
+        "year": 2024,
+        "question_no": "28",
+        "position": "Advance",
+        "question": "Do you support DNR including information on lead alternatives and the impact that lead ammunition and fishing tackle have on our ecosystems and public health in hunter education courses and hunting and fishing regulation materials?",
+        "similarity": "similar",
+        "explanation": "It asked for lead information in hunter education and regulation booklets. Yours asks for signs at landings, so it helps your case.",
+        "within_five_years": true,
+        "needs_whats_new": false
+      },
+      {
+        "source": "wcc_position",
+        "year": 2023,
+        "question_no": "54",
+        "position": "Advance",
+        "question": "Do you support the WCC working with the DNR, the Natural Resources Board and our state legislature to implement a statewide ban on lead jigs and sinkers weighing 1oz or less?",
+        "similarity": "similar",
+        "explanation": "It asked for a ban on small lead jigs and sinkers. Yours asks only for information, which is a smaller step.",
+        "within_five_years": true,
+        "needs_whats_new": false
+      },
+      {
+        "source": "wcc_position",
+        "year": 2025,
+        "question_no": "47",
+        "position": "Reject",
+        "question": "Would you support phasing out uses of lead so that it is not left behind on our lands and in our waters?",
+        "similarity": "similar",
+        "explanation": "It asked to phase out lead everywhere, and the WCC turned it down. Say clearly that yours bans nothing.",
+        "within_five_years": true,
+        "needs_whats_new": false
+      },
+      {
+        "source": "county_resolution",
+        "year": 2023,
+        "question_no": "130623",
+        "position": "supported in Dane County, 538 to 58",
+        "question": "Include educational material on lead in all hunter education and fishing / hunting literature produced by the WI DNR",
+        "similarity": "similar",
+        "explanation": "Several counties voted on this in 2023. It covered printed materials, not signs.",
+        "within_five_years": true,
+        "needs_whats_new": false
+      }
+    ]
+  }
+}

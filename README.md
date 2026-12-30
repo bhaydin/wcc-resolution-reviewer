@@ -69,7 +69,7 @@ A setting that names an unknown provider, or a model that can't do the step's jo
 | Folder | Contents |
 |---|---|
 | `sources/` | The WCC documents the rules come from, versioned: originals, text, positions CSV |
-| `web/` | Static front end (plain HTML/CSS/JS, no build step). `own-ai.json`, `wcc-positions.txt` and `county-resolutions.txt` are written by `npm run build` in `api/`; commit them when the rubric, the own-AI prompt or the positions change |
+| `web/` | The public site (plain HTML/CSS/JS, no build step): front page, review form, sample review, terms and privacy. The header and footer are repeated in each page, and a test keeps them the same. The sample review in `sample-review.json` is written by hand. `own-ai.json`, `wcc-positions.txt` and `county-resolutions.txt` are written by `npm run build` in `api/`; commit them when the rubric, the own-AI prompt or the positions change |
 | `api/` | Azure Functions v4 app in TypeScript; the review pipeline |
 | `api/prompts/` | System prompts and the rubric |
 | `infra/` | Bicep for every Azure resource plus the budget |
