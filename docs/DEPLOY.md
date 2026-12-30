@@ -76,7 +76,7 @@ Publish the API and the site together. The page and the API both check the terms
 ### Before the public launch
 
 1. Replace every placeholder. This lists them, and should print nothing: `grep -rn 'class="todo"' web --include=*.html`
-2. Set the web address. The pages use `https://wcc-resolutions.haydin.ai` in their link previews, and so do `web/robots.txt` and `web/sitemap.xml`. If the address is different, replace it everywhere in `web/`.
+2. Set the web address. The pages use `https://resolve.haydin.ai` in their link previews, and so do `web/robots.txt` and `web/sitemap.xml`. If the address is different, replace it everywhere in `web/`.
 3. Point the address at the site: add a CNAME record from it to the static site's default hostname, then add it under **Custom domains** on the Static Web App. Azure issues the certificate.
 4. Read `web/terms.html` and `web/privacy.html` against how the site is actually run: who runs it, where it's hosted, which companies' models it uses, and how long records are kept.
 

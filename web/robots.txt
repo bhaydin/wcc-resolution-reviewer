@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /api/
 
-Sitemap: https://wcc-resolutions.haydin.ai/sitemap.xml
+Sitemap: https://resolve.haydin.ai/sitemap.xml
