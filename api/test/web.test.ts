@@ -19,7 +19,7 @@ test("every page has the same notice, header and footer", () => {
 test("links between pages lead somewhere", () => {
   for (const [name, html] of Object.entries(pages)) {
     for (const [, target] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-      if (/^(https:|\/$)/.test(target)) continue;
+      if (/^(https:|mailto:|\/$)/.test(target)) continue;
       const [file, id] = target.split("#");
       assert.ok(existsSync(join(WEB, file)), `${name} links to ${target}`);
       if (id) assert.ok((file ? pages[file] : html).includes(`id="${id}"`), `${name} links to ${target}`);
